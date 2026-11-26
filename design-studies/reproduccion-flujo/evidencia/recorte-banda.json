@@ -1,0 +1,77 @@
+{
+  "captura": "/home/joshrm/Proyectos/Joyan-landing-v2/design-studies/reproduccion-flujo/capturas/Boo-reposo.png",
+  "out": "/home/joshrm/Proyectos/Joyan-landing-v2/design-studies/reproduccion-flujo/capturas/Boo-banda-2x.png",
+  "espacio": {
+    "id": "Boo",
+    "nombre": "el surco",
+    "ventana": {
+      "x": 124,
+      "y": -84
+    }
+  },
+  "bandaCentroCuadro": {
+    "x": 570,
+    "y": 543
+  },
+  "recorte": {
+    "left": 450,
+    "top": 463,
+    "width": 240,
+    "height": 160,
+    "zoom": 2
+  },
+  "coloresDistintos": 35,
+  "coloresMasFrecuentes": [
+    {
+      "rgb": "6,11,13",
+      "pct": 67.43
+    },
+    {
+      "rgb": "26,55,66",
+      "pct": 6.35
+    },
+    {
+      "rgb": "13,26,31",
+      "pct": 6.32
+    },
+    {
+      "rgb": "10,19,23",
+      "pct": 3.75
+    },
+    {
+      "rgb": "18,36,43",
+      "pct": 3.75
+    },
+    {
+      "rgb": "36,76,91",
+      "pct": 2.33
+    },
+    {
+      "rgb": "8,14,17",
+      "pct": 1.52
+    },
+    {
+      "rgb": "7,13,16",
+      "pct": 1.13
+    }
+  ],
+  "tintaPct": 3.33,
+  "peldanosCielo": "0/1/2/3",
+  "comparacion": {
+    "archivo": "/home/joshrm/Proyectos/Joyan-landing-v2/design-studies/reproduccion-flujo/capturas/banda-2x-comparacion.png",
+    "izquierda": "Boo · el surco · ventana 124,-84 · recorte 450,463",
+    "derecha": "Ori · la ribera · ventana -40,-20 · recorte 772,327",
+    "capturaDerecha": "/home/joshrm/Proyectos/Joyan-landing-v2/design-studies/constelaciones-candidatas/cards/capturas/espacios/01-Ori-la-ribera.png",
+    "estadisticosIzquierda": {
+      "coloresDistintos": 23,
+      "tintaPct": 3.31,
+      "masFrecuente": "6,11,13"
+    },
+    "estadisticosDerecha": {
+      "coloresDistintos": 20,
+      "tintaPct": 5.24,
+      "masFrecuente": "6,11,13"
+    },
+    "peldanosAlterno": "0/1/2/3"
+  }
+}

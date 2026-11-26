@@ -1,0 +1,117 @@
+{
+  "id": "Boo",
+  "pasos": [
+    {
+      "paso": "0 Sujeto + 1 Geometría",
+      "script": "etapa-01-figura.mjs",
+      "args": [
+        "Boo"
+      ],
+      "archivo": "etapa-0-1.json",
+      "segundos": 0
+    },
+    {
+      "paso": "2 Capas · 3 Isométrico · 4 Dither · 5 Enlaces · 6 Datos",
+      "script": "medir-escena.mjs",
+      "args": [
+        "Boo"
+      ],
+      "archivo": "etapa-2-3-4-5-6.json",
+      "segundos": 8
+    },
+    {
+      "paso": "captura reposo",
+      "script": "capturar.mjs",
+      "args": [
+        "--state",
+        "reposo",
+        "--out",
+        "/home/joshrm/Proyectos/Joyan-landing-v2/design-studies/reproduccion-flujo/capturas/Boo-reposo.png"
+      ],
+      "archivo": "captura-reposo.json",
+      "segundos": 1.4
+    },
+    {
+      "paso": "captura mitad",
+      "script": "capturar.mjs",
+      "args": [
+        "--state",
+        "mitad",
+        "--out",
+        "/home/joshrm/Proyectos/Joyan-landing-v2/design-studies/reproduccion-flujo/capturas/Boo-mitad.png"
+      ],
+      "archivo": "captura-mitad.json",
+      "segundos": 1.5
+    },
+    {
+      "paso": "captura foco",
+      "script": "capturar.mjs",
+      "args": [
+        "--state",
+        "foco",
+        "--out",
+        "/home/joshrm/Proyectos/Joyan-landing-v2/design-studies/reproduccion-flujo/capturas/Boo-foco.png"
+      ],
+      "archivo": "captura-foco.json",
+      "segundos": 1.5
+    },
+    {
+      "paso": "captura 390 (cuadro estrecho)",
+      "script": "capturar.mjs",
+      "args": [
+        "--state",
+        "reposo",
+        "--width",
+        "390",
+        "--out",
+        "/home/joshrm/Proyectos/Joyan-landing-v2/design-studies/reproduccion-flujo/capturas/Boo-390-cuadro.png"
+      ],
+      "archivo": "captura-390-cuadro.json",
+      "segundos": 1.4
+    },
+    {
+      "paso": "captura 390 (reducida)",
+      "script": "capturar.mjs",
+      "args": [
+        "--state",
+        "reposo",
+        "--downscale",
+        "390",
+        "--out",
+        "/home/joshrm/Proyectos/Joyan-landing-v2/design-studies/reproduccion-flujo/capturas/Boo-390-reducida.png"
+      ],
+      "archivo": "captura-390-reducida.json",
+      "segundos": 1.5
+    },
+    {
+      "paso": "4 recorte 2× de la banda (y el mismo recorte en Ori, aprobada)",
+      "script": "recorte-banda.mjs",
+      "args": [
+        "--out",
+        "/home/joshrm/Proyectos/Joyan-landing-v2/design-studies/reproduccion-flujo/capturas/Boo-banda-2x.png",
+        "--contra",
+        "Ori",
+        "--captura-contra",
+        "/home/joshrm/Proyectos/Joyan-landing-v2/design-studies/constelaciones-candidatas/cards/capturas/espacios/01-Ori-la-ribera.png",
+        "--out-contra",
+        "/home/joshrm/Proyectos/Joyan-landing-v2/design-studies/reproduccion-flujo/capturas/banda-2x-comparacion.png"
+      ],
+      "archivo": "recorte-banda.json",
+      "segundos": 1.4
+    },
+    {
+      "paso": "1 · la figura se lee a 390",
+      "script": "leer-a-390.mjs",
+      "args": [],
+      "archivo": "leer-a-390.json",
+      "segundos": 0.1
+    },
+    {
+      "paso": "7 Verificación",
+      "script": "verificar.mjs",
+      "args": [],
+      "archivo": "etapa-7.json",
+      "segundos": 9.5
+    }
+  ]
+}

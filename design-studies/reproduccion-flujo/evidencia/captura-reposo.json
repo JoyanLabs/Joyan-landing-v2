@@ -1,0 +1,471 @@
+{
+  "id": "Boo",
+  "state": "reposo",
+  "node": 2,
+  "shim": true,
+  "out": "/home/joshrm/Proyectos/Joyan-landing-v2/design-studies/reproduccion-flujo/capturas/Boo-reposo.png",
+  "viewport": [
+    1440,
+    900
+  ],
+  "bytes": 173099,
+  "sha256": "2756ca984efe379e9990f85950b725ffe121f6c201623ef972acc6133100002e",
+  "wallMs": 1051,
+  "live": {
+    "state": "reposo",
+    "focusNode": -1,
+    "focusPlane": null,
+    "settled": true,
+    "still": true,
+    "stillFrame": {
+      "frame": 100,
+      "frames": 720,
+      "seconds": 1.6666666666666667,
+      "p": 0.1388888888888889
+    },
+    "treatment": {
+      "far": "base",
+      "mid": "base",
+      "near": "base"
+    },
+    "backPlane": null,
+    "espacio": {
+      "id": "Boo",
+      "declarado": true,
+      "nombre": "el surco",
+      "ventana": {
+        "x": 124,
+        "y": -84
+      },
+      "clima": "#1B2118",
+      "mezcla": 0.14,
+      "limite": {
+        "x": 140,
+        "y": 88
+      },
+      "ground": [
+        9,
+        14,
+        15
+      ],
+      "tone": 0.05101647058823529,
+      "css": "rgb(9, 14, 15)"
+    },
+    "leaves": {
+      "sky": {
+        "width": 2305,
+        "height": 1440,
+        "cell": 5,
+        "cols": 461,
+        "rows": 288,
+        "overscan": 1.6,
+        "steps": 25542,
+        "histogram": [
+          699,
+          6540,
+          5929,
+          6329,
+          4645,
+          1375,
+          24,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "wash": {
+        "width": 1440,
+        "height": 900,
+        "cell": 3,
+        "cols": 480,
+        "rows": 300,
+        "transparent": true,
+        "steps": 42424,
+        "histogram": [
+          0,
+          6563,
+          9714,
+          11678,
+          10923,
+          3439,
+          94,
+          11,
+          2,
+          0,
+          0,
+          0
+        ]
+      },
+      "focusedWash": {
+        "width": 1440,
+        "height": 900,
+        "desaturate": 0.1
+      },
+      "ink": {
+        "hex": "#E7F2EC",
+        "inSky": 0,
+        "inWash": 0
+      }
+    },
+    "hashes": {
+      "sky": "60fdc0d5d8441cb583d5551cedb127955d43dc9fbc4bddfbb310cbc041f623dd",
+      "wash": "458941c746a45a59269c0999b69532ad576e1a8777a8bcb7cb00c9c9f77dd01b",
+      "focusedWash": "d767879a598548597abcb4ce82cdea69eaf803d52a51b67a0896442d7fd0e8d9",
+      "vignette": "5f4c9544b45068e3a13d5ee253d7abd1f6a1221594b5f9eeb08b283fa898e35f"
+    },
+    "planes": {
+      "far": {
+        "treatment": "base",
+        "transform": "translate(0 0) scale(1)",
+        "filter": "saturate(1) blur(0px)",
+        "ink": "1",
+        "tone": "1",
+        "blur": "0px",
+        "opacity": "1"
+      },
+      "mid": {
+        "treatment": "base",
+        "transform": "translate(0 0) scale(1)",
+        "filter": "saturate(1) blur(0px)",
+        "ink": "1",
+        "tone": "1",
+        "blur": "0px",
+        "opacity": "1"
+      },
+      "near": {
+        "treatment": "base",
+        "transform": "translate(0 0) scale(1)",
+        "filter": "saturate(1) blur(0px)",
+        "ink": "1",
+        "tone": "1",
+        "blur": "0px",
+        "opacity": "1"
+      }
+    },
+    "transforms": {
+      "skyCamera": {
+        "transform": "none",
+        "filter": "none",
+        "opacity": "1",
+        "visibility": "visible"
+      },
+      "washCamera": {
+        "transform": "none",
+        "filter": "none",
+        "opacity": "1",
+        "visibility": "visible"
+      },
+      "sky": {
+        "transform": "none",
+        "filter": "none",
+        "opacity": "1",
+        "visibility": "visible"
+      },
+      "skyFocus": {
+        "transform": "none",
+        "filter": "none",
+        "opacity": "0",
+        "visibility": "visible"
+      },
+      "wash": {
+        "transform": "none",
+        "filter": "none",
+        "opacity": "1",
+        "visibility": "visible"
+      },
+      "figure": {
+        "transform": "translate(0 0) scale(1)"
+      },
+      "near": {
+        "transform": "translate(0 0) scale(1)"
+      },
+      "planes": {
+        "far": {
+          "transform": "translate(0 0) scale(1)",
+          "filter": "saturate(1) blur(0px)",
+          "opacity": "1"
+        },
+        "mid": {
+          "transform": "translate(0 0) scale(1)",
+          "filter": "saturate(1) blur(0px)",
+          "opacity": "1"
+        },
+        "near": {
+          "transform": "translate(0 0) scale(1)",
+          "filter": "saturate(1) blur(0px)",
+          "opacity": "1"
+        }
+      },
+      "nodes": [
+        [
+          1306.08,
+          685.5300000000001
+        ],
+        [
+          1256.832,
+          671.04
+        ],
+        [
+          1125.3600000000001,
+          660.51
+        ],
+        [
+          1028.592,
+          480.05999999999995
+        ],
+        [
+          1029.312,
+          354.15000000000003
+        ],
+        [
+          883.8720000000001,
+          315.71999999999997
+        ],
+        [
+          796.3199999999999,
+          424.44000000000005
+        ],
+        [
+          953.28,
+          531.45
+        ],
+        [
+          964.08,
+          754.02
+        ],
+        [
+          1102.176,
+          226.71000000000004
+        ],
+        [
+          1109.9520000000002,
+          128.16
+        ],
+        [
+          1061.28,
+          127.97999999999999
+        ]
+      ]
+    },
+    "geometry": {
+      "world": [
+        480,
+        300
+      ],
+      "frame": [
+        1440,
+        900
+      ],
+      "figure": {
+        "scale": 3,
+        "x": 0,
+        "y": 0
+      },
+      "zoom": 1.28,
+      "rates": [
+        0.78,
+        0.89,
+        1
+      ],
+      "parallax": {
+        "sky": 0.18,
+        "wash": 0.52,
+        "figure": 1
+      },
+      "transitionMs": 1200,
+      "returnMs": 7000,
+      "hitPx": 26,
+      "selectionScale": 1.12
+    },
+    "links": {
+      "total": 13,
+      "pulses": 52,
+      "copies": 4,
+      "visible": 26
+    },
+    "nodes": [
+      {
+        "index": 0,
+        "plane": "far",
+        "world": [
+          435.36,
+          228.51000000000002
+        ],
+        "screen": [
+          1306.08,
+          685.5300000000001
+        ],
+        "coreR": 1.4,
+        "lit": false,
+        "selected": false
+      },
+      {
+        "index": 1,
+        "plane": "mid",
+        "world": [
+          418.944,
+          223.68
+        ],
+        "screen": [
+          1256.832,
+          671.04
+        ],
+        "coreR": 1.4,
+        "lit": false,
+        "selected": false
+      },
+      {
+        "index": 2,
+        "plane": "near",
+        "world": [
+          375.12,
+          220.17
+        ],
+        "screen": [
+          1125.3600000000001,
+          660.51
+        ],
+        "coreR": 1.7,
+        "lit": false,
+        "selected": false
+      },
+      {
+        "index": 3,
+        "plane": "far",
+        "world": [
+          342.86400000000003,
+          160.01999999999998
+        ],
+        "screen": [
+          1028.592,
+          480.05999999999995
+        ],
+        "coreR": 1.7,
+        "lit": false,
+        "selected": false
+      },
+      {
+        "index": 4,
+        "plane": "mid",
+        "world": [
+          343.104,
+          118.05000000000001
+        ],
+        "screen": [
+          1029.312,
+          354.15000000000003
+        ],
+        "coreR": 1.7,
+        "lit": false,
+        "selected": false
+      },
+      {
+        "index": 5,
+        "plane": "near",
+        "world": [
+          294.624,
+          105.24
+        ],
+        "screen": [
+          883.8720000000001,
+          315.71999999999997
+        ],
+        "coreR": 1.7,
+        "lit": false,
+        "selected": false
+      },
+      {
+        "index": 6,
+        "plane": "far",
+        "world": [
+          265.44,
+          141.48000000000002
+        ],
+        "screen": [
+          796.3199999999999,
+          424.44000000000005
+        ],
+        "coreR": 1.7,
+        "lit": false,
+        "selected": false
+      },
+      {
+        "index": 7,
+        "plane": "mid",
+        "world": [
+          317.76,
+          177.15
+        ],
+        "screen": [
+          953.28,
+          531.45
+        ],
+        "coreR": 1.4,
+        "lit": false,
+        "selected": false
+      },
+      {
+        "index": 8,
+        "plane": "near",
+        "world": [
+          321.36,
+          251.34
+        ],
+        "screen": [
+          964.08,
+          754.02
+        ],
+        "coreR": 1.4,
+        "lit": false,
+        "selected": false
+      },
+      {
+        "index": 9,
+        "plane": "far",
+        "world": [
+          367.392,
+          75.57000000000001
+        ],
+        "screen": [
+          1102.176,
+          226.71000000000004
+        ],
+        "coreR": 1.7,
+        "lit": false,
+        "selected": false
+      },
+      {
+        "index": 10,
+        "plane": "mid",
+        "world": [
+          369.98400000000004,
+          42.72
+        ],
+        "screen": [
+          1109.9520000000002,
+          128.16
+        ],
+        "coreR": 1.7,
+        "lit": false,
+        "selected": false
+      },
+      {
+        "index": 11,
+        "plane": "near",
+        "world": [
+          353.76,
+          42.66
+        ],
+        "screen": [
+          1061.28,
+          127.97999999999999
+        ],
+        "coreR": 1.7,
+        "lit": false,
+        "selected": false
+      }
+    ]
+  }
+}

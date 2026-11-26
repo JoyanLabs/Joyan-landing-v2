@@ -1,0 +1,164 @@
+{
+  "id": "Boo",
+  "etapa0": {
+    "id": "Boo",
+    "abbr": "Boo",
+    "nombre": "Boötes",
+    "glosa": "El Boyero",
+    "declarados": {
+      "nodes": 12,
+      "segments": 13
+    },
+    "derivados": {
+      "nodes": 12,
+      "segments": 13
+    },
+    "coincide": true,
+    "validateCard": [],
+    "enlacesEntreNodos": true,
+    "designacionesRADec": true
+  },
+  "etapa1": {
+    "mundo": "480 × 300 unidades, 3 px por unidad",
+    "encuadre": {
+      "escala": 3,
+      "offsetX": 0,
+      "offsetY": 0
+    },
+    "ventanaFigura": {
+      "x0": 0.5,
+      "y0": 0.12,
+      "x1": 0.96,
+      "y1": 0.86
+    },
+    "planos": [
+      {
+        "i": 0,
+        "plano": "far",
+        "mag": 0.817,
+        "px": [
+          1306,
+          686
+        ]
+      },
+      {
+        "i": 1,
+        "plano": "mid",
+        "mag": 0.844,
+        "px": [
+          1257,
+          671
+        ]
+      },
+      {
+        "i": 2,
+        "plano": "near",
+        "mag": 0.978,
+        "px": [
+          1125,
+          661
+        ]
+      },
+      {
+        "i": 3,
+        "plano": "far",
+        "mag": 0.878,
+        "px": [
+          1029,
+          480
+        ]
+      },
+      {
+        "i": 4,
+        "plano": "mid",
+        "mag": 0.929,
+        "px": [
+          1029,
+          354
+        ]
+      },
+      {
+        "i": 5,
+        "plano": "near",
+        "mag": 0.883,
+        "px": [
+          884,
+          316
+        ]
+      },
+      {
+        "i": 6,
+        "plano": "far",
+        "mag": 0.856,
+        "px": [
+          796,
+          424
+        ]
+      },
+      {
+        "i": 7,
+        "plano": "mid",
+        "mag": 0.841,
+        "px": [
+          953,
+          531
+        ]
+      },
+      {
+        "i": 8,
+        "plano": "near",
+        "mag": 0.814,
+        "px": [
+          964,
+          754
+        ]
+      },
+      {
+        "i": 9,
+        "plano": "far",
+        "mag": 0.928,
+        "px": [
+          1102,
+          227
+        ]
+      },
+      {
+        "i": 10,
+        "plano": "mid",
+        "mag": 0.889,
+        "px": [
+          1110,
+          128
+        ]
+      },
+      {
+        "i": 11,
+        "plano": "near",
+        "mag": 0.875,
+        "px": [
+          1061,
+          128
+        ]
+      }
+    ],
+    "conteoPlanos": {
+      "far": 4,
+      "mid": 4,
+      "near": 4
+    },
+    "todosDentroReposo": true,
+    "nodosFueraEnFoco": [],
+    "enlaceMasCorto": {
+      "px1440": 48.7,
+      "px390": 13.2
+    },
+    "enlaceMasLargo": {
+      "px1440": 215.1,
+      "px390": 58.3
+    },
+    "peorEnlace390": {
+      "i": 11,
+      "px": 13.18
+    }
+  }
+}

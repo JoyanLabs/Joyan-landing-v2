@@ -1,0 +1,284 @@
+{
+  "id": "Boo",
+  "espacio": {
+    "nombre": "el surco",
+    "ventana": {
+      "x": 124,
+      "y": -84
+    },
+    "clima": "#1B2118"
+  },
+  "etapa7": {
+    "reproducibilidad": {
+      "procesos": 2,
+      "shaA": "2756ca984efe379e9990f85950b725ffe121f6c201623ef972acc6133100002e",
+      "shaB": "2756ca984efe379e9990f85950b725ffe121f6c201623ef972acc6133100002e",
+      "byteAByte": true,
+      "hojasIdenticas": true,
+      "hojas": {
+        "sky": "60fdc0d5d8441cb583d5551cedb127955d43dc9fbc4bddfbb310cbc041f623dd",
+        "wash": "458941c746a45a59269c0999b69532ad576e1a8777a8bcb7cb00c9c9f77dd01b",
+        "focusedWash": "d767879a598548597abcb4ce82cdea69eaf803d52a51b67a0896442d7fd0e8d9",
+        "vignette": "5f4c9544b45068e3a13d5ee253d7abd1f6a1221594b5f9eeb08b283fa898e35f"
+      },
+      "espacioReportado": {
+        "id": "Boo",
+        "declarado": true,
+        "nombre": "el surco",
+        "ventana": {
+          "x": 124,
+          "y": -84
+        },
+        "clima": "#1B2118",
+        "mezcla": 0.14,
+        "limite": {
+          "x": 140,
+          "y": 88
+        },
+        "ground": [
+          9,
+          14,
+          15
+        ],
+        "tone": 0.05101647058823529,
+        "css": "rgb(9, 14, 15)"
+      }
+    },
+    "conYSinEspacio": {
+      "conEspacio": "2756ca984efe379e9990f85950b725ffe121f6c201623ef972acc6133100002e",
+      "sinEspacio": "c9c8c587075e4dbc8f5f346a9b5622d90505ac7a9dde50bfeee0ac8ed38a35f1",
+      "distintos": true,
+      "espacioHeredado": {
+        "id": "Boo",
+        "declarado": false,
+        "nombre": "el encuadre de la vara",
+        "ventana": {
+          "x": 0,
+          "y": 0
+        },
+        "clima": null,
+        "mezcla": 0,
+        "limite": {
+          "x": 140,
+          "y": 88
+        },
+        "ground": [
+          6,
+          11,
+          13
+        ],
+        "tone": 0.03953490196078431,
+        "css": "rgb(6, 11, 13)"
+      }
+    },
+    "noPlana": {
+      "reposoVsFoco": {
+        "pixelesPct": 17.65,
+        "celdasPct": 31.43,
+        "celdasConTinta": 45265,
+        "totalCeldas": 144000
+      },
+      "nodoEnfocado": 2,
+      "planoSujeto": "near",
+      "documento": {
+        "celdasPct": 45.1,
+        "pixelesPct": 11.5,
+        "origen": "《docs/PROCESO-ESCENAS.md》 §Medido en la etapa 3"
+      }
+    },
+    "materialEsElDeLaVara": {
+      "peldanosMios": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "peldanosVara": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "escaleraIdentica": true,
+      "coloresMios": 34,
+      "coloresDelMaterial": 37,
+      "coloresFueraDelMaterial": [],
+      "subconjuntoDelMaterial": true,
+      "celdasRecortadas": {
+        "left": 432,
+        "top": 270,
+        "width": 1440,
+        "height": 900
+      }
+    },
+    "estructuraDelCampo": {
+      "instrumento": "propio (región de banda = lámina del cielo al 50 % de su pico; pintada = luma > ground + 1,5 sobre el fondo compuesto)",
+      "reproducida": {
+        "bandaAdentro": 1,
+        "campoAfuera": 0.103,
+        "separacion": 9.7,
+        "pasaBanda": true,
+        "pasaFuera": false,
+        "pasaSeparacion": true,
+        "campoUniforme": false
+      },
+      "encuadreDeLaVara": {
+        "bandaAdentro": 1,
+        "campoAfuera": 0.117,
+        "separacion": 8.5,
+        "pasaBanda": true,
+        "pasaFuera": false,
+        "pasaSeparacion": true,
+        "campoUniforme": false
+      }
+    },
+    "figuraPintada": {
+      "pixelesDeTintaDeLaFigura": 666,
+      "pctDelCuadro": 0.051
+    },
+    "comparacionConLaVara": {
+      "cuadro": [
+        1440,
+        900
+      ],
+      "origenRejilla": "/home/joshrm/Proyectos/Joyan-landing-v2/design-studies/constelaciones-candidatas/cards/capturas/espacios/rejilla-3x2.png",
+      "piezas": [
+        {
+          "id": "Ori",
+          "espacio": "la ribera",
+          "origen": "aprobada",
+          "archivo": "/tmp/gpDuG7wp/gaJBCfpy/reproduccion-flujo-vara-5oGYrO/tile-0.png",
+          "bytes": 205857,
+          "sha256": "2377c8655746be8b6679ed39a2aa0087f29c4227b37b8dd382b4dd0c9f62c40f",
+          "tamano": [
+            1440,
+            900
+          ],
+          "luminanciaMediaPct": 5.26,
+          "pico": 239,
+          "centroBanda": {
+            "u": 0.457,
+            "v": 0.338
+          }
+        },
+        {
+          "id": "Lyr",
+          "espacio": "la bóveda",
+          "origen": "aprobada",
+          "archivo": "/tmp/gpDuG7wp/gaJBCfpy/reproduccion-flujo-vara-5oGYrO/tile-1.png",
+          "bytes": 155453,
+          "sha256": "369c1096d546e6ca6404e5ac02f5150176b43e2a4e6ecead73b69dc1695d0f87",
+          "tamano": [
+            1440,
+            900
+          ],
+          "luminanciaMediaPct": 5.05,
+          "pico": 239,
+          "centroBanda": {
+            "u": 0.338,
+            "v": 0.291
+          }
+        },
+        {
+          "id": "Cru",
+          "espacio": "el sur bajo",
+          "origen": "aprobada",
+          "archivo": "/tmp/gpDuG7wp/gaJBCfpy/reproduccion-flujo-vara-5oGYrO/tile-2.png",
+          "bytes": 132670,
+          "sha256": "73d4f7a94f52e6d4d4513e7c15186cc9ca0347bf502efafe6a4db178464f1b65",
+          "tamano": [
+            1440,
+            900
+          ],
+          "luminanciaMediaPct": 4.91,
+          "pico": 239,
+          "centroBanda": {
+            "u": 0.214,
+            "v": 0.229
+          }
+        },
+        {
+          "id": "Sge",
+          "espacio": "el tiro corto",
+          "origen": "aprobada",
+          "archivo": "/tmp/gpDuG7wp/gaJBCfpy/reproduccion-flujo-vara-5oGYrO/tile-3.png",
+          "bytes": 136683,
+          "sha256": "cc251d5e09aee81eb404f29ae9821713f67ceabc965977e9e6d3566f12aced97",
+          "tamano": [
+            1440,
+            900
+          ],
+          "luminanciaMediaPct": 5.05,
+          "pico": 239,
+          "centroBanda": {
+            "u": 0.231,
+            "v": 0.23
+          }
+        },
+        {
+          "id": "Cyg",
+          "espacio": "la corriente",
+          "origen": "aprobada",
+          "archivo": "/tmp/gpDuG7wp/gaJBCfpy/reproduccion-flujo-vara-5oGYrO/tile-4.png",
+          "bytes": 145190,
+          "sha256": "312c3ee64f4871fa6c36491164257398629634b93e7e8e1811a8d8c4edd1f01e",
+          "tamano": [
+            1440,
+            900
+          ],
+          "luminanciaMediaPct": 5.01,
+          "pico": 239,
+          "centroBanda": {
+            "u": 0.293,
+            "v": 0.257
+          }
+        },
+        {
+          "id": "Sco",
+          "espacio": "el polvo",
+          "origen": "aprobada",
+          "archivo": "/tmp/gpDuG7wp/gaJBCfpy/reproduccion-flujo-vara-5oGYrO/tile-5.png",
+          "bytes": 167312,
+          "sha256": "758d76bc521f2b56e55bc118426f004dd4ae8f397fdca6512130c66610d11d94",
+          "tamano": [
+            1440,
+            900
+          ],
+          "luminanciaMediaPct": 5.13,
+          "pico": 239,
+          "centroBanda": {
+            "u": 0.305,
+            "v": 0.28
+          }
+        },
+        {
+          "id": "Boo",
+          "espacio": "el surco",
+          "origen": "reproducida",
+          "archivo": "/home/joshrm/Proyectos/Joyan-landing-v2/design-studies/reproduccion-flujo/capturas/Boo-reposo.png",
+          "bytes": 173099,
+          "sha256": "2756ca984efe379e9990f85950b725ffe121f6c201623ef972acc6133100002e",
+          "tamano": [
+            1440,
+            900
+          ],
+          "luminanciaMediaPct": 5.15,
+          "pico": 239,
+          "centroBanda": {
+            "u": 0.331,
+            "v": 0.311
+          }
+        }
+      ]
+    },
+    "montana": {
+      "archivo": "/home/joshrm/Proyectos/Joyan-landing-v2/design-studies/reproduccion-flujo/capturas/comparacion-vara.png",
+      "tiles": 7,
+      "tamanoTile": [
+        720,
+        450
+      ],
+      "escala": 0.5
+    }
+  }
+}

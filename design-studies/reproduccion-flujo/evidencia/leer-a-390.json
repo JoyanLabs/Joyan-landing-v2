@@ -1,0 +1,55 @@
+{
+  "id": "Boo",
+  "lecturaA_cuadroEstrecho": {
+    "archivo": "/home/joshrm/Proyectos/Joyan-landing-v2/design-studies/reproduccion-flujo/capturas/Boo-390-cuadro.png",
+    "tamano": [
+      390,
+      244
+    ],
+    "esExactamenteUnaEsquinaDelCuadro": true,
+    "lumaMediaCuadroEstrecho": {
+      "mediaPct": 7.06,
+      "maximo": 196
+    },
+    "lumaMismaRegionEnElCuadro": {
+      "mediaPct": 7.06,
+      "maximo": 196
+    },
+    "minXDeUnNodoEnPx": 796,
+    "veredicto": "la escena viva no tiene cuadro de 390: abre a 1440 y el viewport estrecho recorta una esquina sin figura"
+  },
+  "lecturaB_reducida": {
+    "archivo": "/home/joshrm/Proyectos/Joyan-landing-v2/design-studies/reproduccion-flujo/capturas/Boo-390-reducida.png",
+    "enlaceMasCorto": {
+      "index": 11,
+      "plano": "mid",
+      "px": 13.18
+    },
+    "enlaceMasLargo": {
+      "index": 7,
+      "plano": "mid",
+      "px": 58.26
+    },
+    "nucleoMasChico": {
+      "index": 0,
+      "big": false,
+      "diametroPx": 2.27
+    },
+    "enlacesBajoPiso": 0,
+    "enlaces390": [
+      13.2,
+      13.9,
+      26.8,
+      28.9,
+      34.1,
+      35.7,
+      37.8,
+      39.8,
+      40.7,
+      50.5,
+      51.4,
+      55.5,
+      58.3
+    ]
+  }
+}

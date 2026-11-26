@@ -1,0 +1,546 @@
+{
+  "id": "Boo",
+  "etapa2_capas": {
+    "capas": [
+      "cielo: presente",
+      "lavado: presente",
+      "figura (3 planos): presente",
+      "viñeta: presente",
+      "núcleos: presente"
+    ],
+    "faltantes": [],
+    "detalle": {
+      "cielo": {
+        "el": true,
+        "hoja": 1613,
+        "pintura": {
+          "celdas": 1625904,
+          "lumaMedia": 12.05,
+          "vacia": false
+        },
+        "transform": "none"
+      },
+      "lavado": {
+        "el": true,
+        "hoja": 1456,
+        "pintura": {
+          "celdas": 1333696,
+          "lumaMedia": 0.15,
+          "vacia": false
+        },
+        "transform": "none"
+      },
+      "figura": {
+        "el": true,
+        "trazos": 13,
+        "viewBox": "0 0 480 300"
+      },
+      "vineta": {
+        "el": true,
+        "hoja": 360,
+        "pintura": {
+          "celdas": 81000,
+          "lumaMedia": 6.27,
+          "vacia": false
+        }
+      },
+      "nucleos": {
+        "grupos": 3,
+        "estrellas": 12,
+        "nucleos": 12,
+        "anillos": 12,
+        "halos": 12
+      },
+      "copia": {
+        "el": true
+      }
+    },
+    "hojas": 9
+  },
+  "etapa3_isometrico": {
+    "reposo": {
+      "planes": {
+        "far": {
+          "treatment": "base",
+          "transform": "translate(0 0) scale(1)",
+          "filter": "saturate(1) blur(0px)"
+        },
+        "mid": {
+          "treatment": "base",
+          "transform": "translate(0 0) scale(1)",
+          "filter": "saturate(1) blur(0px)"
+        },
+        "near": {
+          "treatment": "base",
+          "transform": "translate(0 0) scale(1)",
+          "filter": "saturate(1) blur(0px)"
+        }
+      }
+    },
+    "foco": {
+      "enfocado": 2,
+      "planoSujeto": "near",
+      "settled": true,
+      "planoLejano": "far",
+      "planes": {
+        "far": {
+          "treatment": "back",
+          "transform": "translate(19.11829920000001 8.239366666666664) scale(0.9518749999999999)",
+          "filter": "saturate(0.42) blur(0.8px)",
+          "opacity": "1"
+        },
+        "mid": {
+          "treatment": "middle",
+          "transform": "translate(9.559149599999994 4.119683333333329) scale(0.9759375)",
+          "filter": "saturate(0.6) blur(0px)",
+          "opacity": "1"
+        },
+        "near": {
+          "treatment": "focus",
+          "transform": "translate(0 0) scale(1)",
+          "filter": "saturate(1) blur(0px)",
+          "opacity": "1"
+        }
+      },
+      "camaras": {
+        "sky": {
+          "transform": "none",
+          "filter": "none",
+          "opacity": "1",
+          "visibility": "visible"
+        },
+        "wash": {
+          "transform": "none",
+          "filter": "none",
+          "opacity": "1",
+          "visibility": "visible"
+        },
+        "figura": {
+          "transform": "translate(-111.2337408 -47.938133333333326) scale(1.28)"
+        }
+      }
+    },
+    "punteroNoMueveNada": true,
+    "hoveredSoloIlumina": 2
+  },
+  "etapa4_dither": {
+    "celdaCielo": {
+      "celda": 5,
+      "overscan": 1.6,
+      "hoja": [
+        461,
+        288
+      ]
+    },
+    "celdaLavado": {
+      "celda": 3,
+      "hoja": [
+        480,
+        300
+      ]
+    },
+    "hoja1a1": {
+      "canvasCielo": [
+        1613,
+        1008
+      ],
+      "hojaCieloEnPx": [
+        2305,
+        1440
+      ],
+      "canvasLavado": [
+        1456,
+        916
+      ],
+      "hojaLavadoEnPx": [
+        1440,
+        900
+      ]
+    },
+    "alfasDelLavado": 32,
+    "alfasCielo": [
+      255
+    ],
+    "tonosDelCielo": 8,
+    "tonosDelLavado": 8,
+    "celdasConPeldanoCielo": 25542,
+    "celdasConPeldanoLavado": 42424,
+    "coloresDistintosCielo": 34,
+    "coloresDistintosLavado": 52,
+    "muestraColoresCielo": [
+      {
+        "rgb": "6,11,13",
+        "pct": 89.31
+      },
+      {
+        "rgb": "10,19,23",
+        "pct": 1.27
+      },
+      {
+        "rgb": "18,36,43",
+        "pct": 1.27
+      },
+      {
+        "rgb": "8,14,16",
+        "pct": 1.02
+      },
+      {
+        "rgb": "13,20,23",
+        "pct": 1.02
+      },
+      {
+        "rgb": "13,26,31",
+        "pct": 0.94
+      }
+    ],
+    "sieteTonosDeLaCasa": false
+  },
+  "etapa5_enlaces": {
+    "reposo": {
+      "porPlano": {
+        "far": {
+          "trazos": 8,
+          "anchoPx": [
+            0.8
+          ],
+          "opacidad": [
+            0,
+            0.55
+          ],
+          "invisibles": 1,
+          "noEscalado": true
+        },
+        "mid": {
+          "trazos": 4,
+          "anchoPx": [
+            1.1
+          ],
+          "opacidad": [
+            0.75
+          ],
+          "invisibles": 0,
+          "noEscalado": true
+        },
+        "near": {
+          "trazos": 1,
+          "anchoPx": [
+            1.5
+          ],
+          "opacidad": [
+            1
+          ],
+          "invisibles": 0,
+          "noEscalado": true
+        }
+      },
+      "escalera": [
+        [
+          0.8
+        ],
+        [
+          1.1
+        ],
+        [
+          1.5
+        ]
+      ],
+      "total": 13,
+      "pulso": {
+        "total": 13,
+        "pulses": 52,
+        "copies": 4,
+        "visible": 26
+      },
+      "senal": true
+    },
+    "foco": {
+      "porPlano": {
+        "far": {
+          "trazos": 8,
+          "anchoPx": [
+            0.8
+          ],
+          "opacidad": [
+            0.066,
+            0.55
+          ],
+          "invisibles": 4,
+          "noEscalado": true
+        },
+        "mid": {
+          "trazos": 4,
+          "anchoPx": [
+            1.1
+          ],
+          "opacidad": [
+            0.09,
+            0.75
+          ],
+          "invisibles": 0,
+          "noEscalado": true
+        },
+        "near": {
+          "trazos": 1,
+          "anchoPx": [
+            1.5
+          ],
+          "opacidad": [
+            1
+          ],
+          "invisibles": 0,
+          "noEscalado": true
+        }
+      },
+      "escalera": [
+        [
+          0.8
+        ],
+        [
+          1.1
+        ],
+        [
+          1.5
+        ]
+      ],
+      "total": 13,
+      "pulso": {
+        "total": 13,
+        "pulses": 52,
+        "copies": 4,
+        "visible": 19
+      },
+      "senal": true
+    },
+    "ciclo": {
+      "cuadros": [
+        0,
+        60,
+        120,
+        180,
+        240,
+        300
+      ],
+      "apagadosPorCuadro": [
+        [
+          12
+        ],
+        [
+          12
+        ],
+        [],
+        [
+          12
+        ],
+        [
+          12
+        ],
+        [
+          12
+        ]
+      ],
+      "senalPorCuadro": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "enlacesSiempreApagados": [],
+      "bajoPisoDePercepcion": [],
+      "porEnlace": [
+        {
+          "index": 0,
+          "plane": "far",
+          "opacidades": [
+            0.55,
+            0.55,
+            0.55,
+            0.55,
+            0.55,
+            0.55
+          ],
+          "maximo": 0.55
+        },
+        {
+          "index": 1,
+          "plane": "mid",
+          "opacidades": [
+            0.75,
+            0.75,
+            0.75,
+            0.75,
+            0.75,
+            0.75
+          ],
+          "maximo": 0.75
+        },
+        {
+          "index": 2,
+          "plane": "far",
+          "opacidades": [
+            0.55,
+            0.55,
+            0.55,
+            0.55,
+            0.55,
+            0.55
+          ],
+          "maximo": 0.55
+        },
+        {
+          "index": 3,
+          "plane": "far",
+          "opacidades": [
+            0.55,
+            0.55,
+            0.55,
+            0.55,
+            0.55,
+            0.55
+          ],
+          "maximo": 0.55
+        },
+        {
+          "index": 4,
+          "plane": "mid",
+          "opacidades": [
+            0.75,
+            0.75,
+            0.75,
+            0.75,
+            0.75,
+            0.75
+          ],
+          "maximo": 0.75
+        },
+        {
+          "index": 5,
+          "plane": "far",
+          "opacidades": [
+            0.55,
+            0.55,
+            0.55,
+            0.55,
+            0.55,
+            0.55
+          ],
+          "maximo": 0.55
+        },
+        {
+          "index": 6,
+          "plane": "far",
+          "opacidades": [
+            0.55,
+            0.55,
+            0.55,
+            0.55,
+            0.55,
+            0.55
+          ],
+          "maximo": 0.55
+        },
+        {
+          "index": 7,
+          "plane": "mid",
+          "opacidades": [
+            0.75,
+            0.75,
+            0.75,
+            0.75,
+            0.75,
+            0.75
+          ],
+          "maximo": 0.75
+        },
+        {
+          "index": 8,
+          "plane": "near",
+          "opacidades": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "maximo": 1
+        },
+        {
+          "index": 9,
+          "plane": "far",
+          "opacidades": [
+            0.55,
+            0.55,
+            0.55,
+            0.55,
+            0.55,
+            0.55
+          ],
+          "maximo": 0.55
+        },
+        {
+          "index": 10,
+          "plane": "far",
+          "opacidades": [
+            0.55,
+            0.55,
+            0.55,
+            0.55,
+            0.55,
+            0.55
+          ],
+          "maximo": 0.55
+        },
+        {
+          "index": 11,
+          "plane": "mid",
+          "opacidades": [
+            0.75,
+            0.75,
+            0.75,
+            0.75,
+            0.75,
+            0.75
+          ],
+          "maximo": 0.75
+        },
+        {
+          "index": 12,
+          "plane": "far",
+          "opacidades": [
+            0,
+            0,
+            0.5313,
+            0,
+            0,
+            0
+          ],
+          "maximo": 0.5313
+        }
+      ]
+    }
+  },
+  "etapa6_datos": {
+    "impreso": {
+      "abbr": "Boo",
+      "name": "Boötes",
+      "meaning": "El Boyero",
+      "counts": "12 nodos · 13 segmentos",
+      "credit": "figura y datos: d3-celestial (Olaf Frohn) · BSD-3-Clause · J2000",
+      "hint": "clic en un nodo · Escape para volver",
+      "srOnly": "Un cielo de puntos horneado por el motor y una constelación vectorial. Activa un nodo para acercarte a su grupo de enlaces. Pulsa Escape o Volver a la constelación para regresar. No representa datos ni mediciones.",
+      "ground": "rgb(9, 14, 15)"
+    },
+    "esperado": {
+      "abbr": "Boo",
+      "name": "Boötes",
+      "meaning": "El Boyero",
+      "counts": "12 nodos · 13 segmentos"
+    },
+    "coincideConteo": true,
+    "atribucion": true,
+    "sinPromesaDeProducto": true
+  },
+  "erroresDePagina": []
+}
