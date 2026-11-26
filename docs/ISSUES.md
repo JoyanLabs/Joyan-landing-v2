@@ -121,3 +121,32 @@ Enmiendas v1.2 con los 10+7 huecos. Evidencia: `odd/tasks/i16-validacion-skill.m
 ### I-21 · WU19 #7 — textura en zonas planas — **nueva, abierta, requiere decisión humana**
 Pares planos 0,7760 (P3, documentado en `docs/AUDITORIA-ESCENAS.md`). Es dither del motor: tocarlo re-mide el
 pin que WU104/WU108 cuidan. No se cierra por omisión.
+
+## Bloque del motor (2026-11-05) — mejoras que pertenecen al repo del motor
+
+Aprobado por la dirección sobre la escena viva validada (material de v1 + figura del catálogo). Son mejoras
+de **capas y fondo**: el camino es la plantilla con variantes, no retoques de la escena aprobada.
+
+### E-1 · Fondos con más carácter — **abierta**
+Jugar con fondos distintos conservando el dithering: más de una familia de atmósfera (banda direccional,
+nube, vacío con polvo). La receta del material no se reescribe; se varía encuadre y composición de capas.
+
+### E-2 · Capas y nebulosas adicionales — **abierta**
+Añadir capas y nebulosas por espacio para dar profundidad y sensación de que cada constelación está en un
+lugar distinto. Cada capa declara su velocidad de paralaje y cómo se desenfoca.
+
+### E-3 · Efectos por espacio — **abierta**
+El evento viajero demostró ser el instrumento del nudo. Faltan otros efectos con reglas propias (estela del
+puntero, deriva lenta del campo cuando está ocioso) y su verificación de quietud.
+
+### E-4 · Fuerza del clima — **abierta, decisión de dirección tomada, pendiente de ejecutar en el motor**
+`CLIMA_MEZCLA = 0,14` (medido Δ 0,67–1,30 %) es muy discreto a simple vista. La dirección quiere leerlo de un
+vistazo: llevarlo a ~0,22 y re-medir que el campo siga en 4–6 %. No se aplicó acá como cambio suelto — es
+mejora del motor y se mide en su verificador.
+
+### E-5 · Desenfoque por planos al enfocar — **abierta**
+El blur por planos de v1 todavía no está integrado en la escena del catálogo. Es la próxima pieza de la
+plantilla: el plano más lejano al nodo enfocado pierde nitidez, el del sujeto se afirma, `Escape` devuelve.
+
+### E-6 · Salida a asset — **abierta**
+El mismo campo debe producir PNG de alta para usar como asset, sin segunda receta. Un solo proceso, dos salidas.
