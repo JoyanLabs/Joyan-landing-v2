@@ -1,6 +1,6 @@
 # Brief para imágenes de productos Joyan
 
-**Corte: 2026-11-05.** Encargo reutilizable para un agente generador de imágenes. La dirección parte del hero de la landing; su adaptación a cada producto es una propuesta para revisar, no una identidad de producto ya aprobada. Fuente de contexto: [identidad visual actual](IDENTIDAD-VISUAL-ACTUAL.md).
+**Corte: 2026-11-26.** Encargo reutilizable para un agente generador de imágenes. La dirección parte del hero de la landing; su adaptación a cada producto es una propuesta para revisar, no una identidad de producto ya aprobada. Fuente de contexto: [identidad visual actual](IDENTIDAD-VISUAL-ACTUAL.md).
 
 ## Antes de generar
 

@@ -54,7 +54,7 @@ verificar paralaje, idle a 12 Hz, transición de 1200 ms, traza del enlace, vuel
 
 ## Log
 
-- **L1** (2026-11-05, verbatim): «vake sobre los issues que comentas que faltan me gustaria trabajarlos y tambien
+- **L1** (2026-11-26, verbatim): «vake sobre los issues que comentas que faltan me gustaria trabajarlos y tambien
   trabajar en mejorar y validar correctamente la skill de joyan escenas antes de pasarle a angie las tareas ,
   osea todo debe de estar listo lo que anotamos para que angiue pruebe trabajando en una escena , sonbre images
   y eso no te preocupes eso sera en otra sesion no aqui solo queria el promt para hacerlo con el contexto del

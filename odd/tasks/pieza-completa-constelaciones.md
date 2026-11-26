@@ -143,7 +143,7 @@ Se separa `engine` (biblioteca) de `page` (consumidor).
 | T8 | Rehacer la base con la receta híbrida de v1: masa, campo escaso, bolsillo y anillo | S11-S14 | worker | feat(engine) |
 | T9 | Validar la composición: una constelación con campo uniforme **falla** el chequeo | S11 | worker | feat(engine) |
 
-## Segunda iteración — sobre `design-studies/v1/` (2026-11-05)
+## Segunda iteración — sobre `design-studies/v1/` (2026-11-26)
 
 **Genghe queda descartado como base.** La dirección eligió `design-studies/v1/` como vara y pidió construir
 encima. El modelo de datos (`scripts/scene-src/constellation.mjs`), las cuatro conductas de enlace y el chequeo
@@ -165,7 +165,7 @@ umbrales. La primera entrega de Genghe cumplió todo y se rechazó igual.
 
 ## Log
 
-- **L1** (2026-11-05, verbatim): «vale mira , no me gusto nada el resultado de la skill quizas no debamos de hacer
+- **L1** (2026-11-26, verbatim): «vale mira , no me gusto nada el resultado de la skill quizas no debamos de hacer
   una skill si no trabajar en un worflow mejor desarrollado determinista en algunas partes o no se algo diferente
   ya que bueno este repo es de la pagina pero este motor nos puede servir para mas cosas tambien o bueno varias
   cosas no solo web , pero bueno la skill el resultado no me gusto nada y con respecto a el desenfoque todos me
@@ -175,7 +175,7 @@ umbrales. La primera entrega de Genghe cumplió todo y se rechazó igual.
   cosa me interesa interactuar luego con todo este campo estelar osea otra constelacion podria estar mas alla y
   deberia el movimiento moverse hasta ahi y cosas asi quizas debamos de trabajar el eemplo completo mas completo
   para luego pensar en el worflow reproducioble o reglas»
-- **L2** (2026-11-05, verbatim): «si me gusta todo lo quer recomendaste yodo esta bien y tambien mencionar que
+- **L2** (2026-11-26, verbatim): «si me gusta todo lo quer recomendaste yodo esta bien y tambien mencionar que
   estas lineas arman la constelacion , luego otra constelacion en la lejania puede tambien tener su animacion y
   cuando accedaos a ella cambie a algo diferente o cuando interactuemos con las estrellas tambien o quizas algunos
   nodos de estrellas tienen que ver porque cuando seleccione en 1 me hable de algo y en el de alado sea una segunda
@@ -186,7 +186,7 @@ umbrales. La primera entrega de Genghe cumplió todo y se rechazó igual.
   su pqeueño logo o identificador visual , luego en la constelacion cada estrella cuando interactue con ella puedo
   ver algo sobre el proyecto etc entonce asi cosas asi ytodas tus recomendaciones e investiga mas como podemos
   hacer algo asi»
-- **L3** (2026-11-05, verbatim): «vale y mira otra cosa importante que estaba bien en la escena con capas del
+- **L3** (2026-11-26, verbatim): «vale y mira otra cosa importante que estaba bien en la escena con capas del
   unicornio donde estabas probando eso del difuinado ahi las escenas el fondo espacial como esas nebuloass eso le
   daba cuerpo y con la interaccion se sentia profundo aqui comoo dices ese capo es tplano y esta gfeo , asi que
   debemos de volver a iterara porque el resultado de la escena de el unicorio de joyan es la que me gusto mas y
@@ -195,7 +195,7 @@ umbrales. La primera entrega de Genghe cumplió todo y se rechazó igual.
   gusto ver tambien como se hizo lo de los nodos y eso ese estilo bajo eso queria iterar , y lo de este ejemplo de
   Genghe mm si esta bien hacerlo mejor priomero confirma e si sabes de que es lo que me gusto y si tienes listo
   eso»
-- **L4** (2026-11-05, verbatim): «como recomiendes osea como lo que stabamos viendo y trabajando en design studies
+- **L4** (2026-11-26, verbatim): «como recomiendes osea como lo que stabamos viendo y trabajando en design studies
   v1 creo que era el ejemplo no ? tambien levantalo para que te peuda validar que eso es a lo que me refiero porfa»
   → se adopta el **híbrido** y se levanta la comparación de las tres piezas.
 

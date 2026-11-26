@@ -3,7 +3,7 @@
  *
  * El fondo de la carta viva se hornea con el material de la vara, leído en
  * lectura desde `design-studies/v1/hero-field.mjs`. La disposición del
- * 2026-11-05 quitó de aquí la receta propia —escena propia, escalera propia,
+ * 2026-11-26 quitó de aquí la receta propia —escena propia, escalera propia,
  * región del modelo, alfa en cuatro peldaños—: eran reglas que el motor de la
  * vara ya sabe aplicar y que aplicadas en casa fabricaron un material distinto
  * del aprobado. Queda una sola receta en el repo para el fondo de la carta.
@@ -21,7 +21,7 @@
  *
  * Lo que sigue siendo del modelo aprobado es la INTERACCIÓN, no el material: la
  * viñeta conserva su forma y su hueco para el texto y sólo toma de la vara el
- * color del ground (2026-11-05: la paleta del catálogo deja de teñir el fondo).
+ * color del ground (2026-11-26: la paleta del catálogo deja de teñir el fondo).
  * Las hojas no reciben ningún filtro: `blurMaxPx` sigue siendo la cota de la que
  * ninguna capa horneada recibe filtro, porque el desenfoque del plano lejano es
  * CSS sobre la hoja vectorial y los campos están horneados.
@@ -341,7 +341,7 @@ function desaturated(sheet) {
  * Son las hojas de la vara; la viñeta es la capa aprobada del modelo con el
  * color del ground de la vara.
  * @param {object} c la constelación del catálogo (sólo su viñeta; el fondo ya no
- *   sale de su paleta — disposición del 2026-11-05)
+ *   sale de su paleta — disposición del 2026-11-26)
  * @param {{width:number, height:number, espacio?:object}} frame el cuadro de la
  *   pieza y, si lo hay, el ESPACIO: su ventana desplaza el encuadre del cielo y
  *   del lavado; su clima tiñe el ground. Sin espacio es la escena de siempre.

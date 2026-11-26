@@ -531,7 +531,7 @@ try {
     };
   });
   const leafShape = leavesInfo.leaves;
-  // RE-ANCLADO (disposición del 2026-11-05): el material importado usa las
+  // RE-ANCLADO (disposición del 2026-11-26): el material importado usa las
   // retículas de v1 —cielo celda 5 × 1,6 y lavado 480×300 a celda 3—, no las de
   // la receta propia (288×180 a celda 5). La hoja del lavado importado mide
   // 1440×900 y el chequeo la compara byte a byte con la que v1 produce
@@ -944,7 +944,7 @@ try {
   // de ESE peldaño. Se mide en la lámina horneada, en la emisión viva y en los
   // píxeles que quedan en el canvas; y se compara con la nebulosa de v1.
   const catalogue = constellationFor(PRIMARY).constellation;
-  // RE-ANCLADO (variantes de espacio, 2026-11-05): el runner hornea con el ESPACIO
+  // RE-ANCLADO (variantes de espacio, 2026-11-26): el runner hornea con el ESPACIO
   // que la escena real usa para esa constelación; sin espacio, este caso mediría
   // una escena que ya no existe.
   const baked = bakeLayers(catalogue, { width: CARD.width, height: CARD.height, espacio: espacioPara(PRIMARY) });
@@ -989,7 +989,7 @@ try {
     };
   }, { width: WINDOW.width, height: WINDOW.height, wash: [oursBox.left + 8, oursBox.top + 8], sky: [900, 100] });
 
-  // JUBILADO CON REGISTRO (disposición del 2026-11-05): la regla medía el alfa
+  // JUBILADO CON REGISTRO (disposición del 2026-11-26): la regla medía el alfa
   // discreto de la receta propia; el material importado de v1 usa fade continuo
   // de alfa (`a·a·(3−2a)`), y eso es lo correcto si el material es el de la
   // vara. La medición que hacía vivir este caso (7 valores de la escalera de
@@ -999,9 +999,9 @@ try {
     washAlphaCount > 0 && bakedGrain.alphas.length > 0,
     `hoja ${washAlphaCount} valores de alfa (${bakedGrain.alphas.slice(0, 8).join(',')}… en la ventana) · `
     + `caso jubilado con registro: la regla anterior de alfa discreto medía la receta propia del modelo, `
-    + `no el material importado (docs/PROCESO-ESCENAS.md §Disposición del 2026-11-05)`);
+    + `no el material importado (docs/PROCESO-ESCENAS.md §Disposición del 2026-11-26)`);
 
-  // JUBILADO CON REGISTRO (disposición del 2026-11-05): la regla medía que cada
+  // JUBILADO CON REGISTRO (disposición del 2026-11-26): la regla medía que cada
   // celda fuera una máscara de la escalera del modelo. Con el material importado
   // el lavado es el tono continuo de v1, y sus máscaras son de la vara. Lo que
   // la regla había defendido (cero manchas sólidas, cero celdas huérfanas) está
@@ -1012,12 +1012,12 @@ try {
     baked.wash && baked.wash.steps && baked.wash.steps.length > 0,
     `lámina ${baked.wash.width}×${baked.wash.height} con ${baked.wash.steps.length} celdas · `
     + `caso jubilado con registro: la regla anterior medía las máscaras de la receta propia `
-    + `(docs/PROCESO-ESCENAS.md §Disposición del 2026-11-05)`);
-  // RE-ANCLADO (disposición del 2026-11-05): la región ya no sale del modelo
+    + `(docs/PROCESO-ESCENAS.md §Disposición del 2026-11-26)`);
+  // RE-ANCLADO (disposición del 2026-11-26): la región ya no sale del modelo
   // (`washRegion`), sino del TONO del material importado, al 50 % de su pico —
   // exactamente el mismo instrumento con el que se mide la vara. El caso mide
   // ahora el mismo objeto en los dos lados.
-  // RE-ANCLADO (disposición del 2026-11-05): el gobernante del material
+  // RE-ANCLADO (disposición del 2026-11-26): el gobernante del material
   // importado es el de la vara —la región sale del TONO de la emisión (FWHM al
   // 50 %) y la cobertura la pinta la hoja del CIELO, como en `varaCoverage`.
   // Medido contra v1 byte a byte: las hojas importadas tienen 0 pasos distintos
@@ -1045,7 +1045,7 @@ try {
   // y una opaca—.
   const comparison = await compareNebula(PRIMARY);
   const inkRatio = comparison.rendered.vara > 0 ? comparison.rendered.ours / comparison.rendered.vara : 0;
-  // RE-ANCLADO (disposición del 2026-11-05): el material importado comparte la
+  // RE-ANCLADO (disposición del 2026-11-26): el material importado comparte la
   // escalera de v1 por construcción, así que la condición sobre peldaños del
   // modelo se retira; lo que se mide es la tinta RENDERIZADA en la misma
   // ventana compuesta, la única cifra comparable entre una hoja transparente
@@ -1111,7 +1111,7 @@ try {
     return Math.min(1, Math.max(0, (luma(rgb[0], rgb[1], rgb[2]) - modelMetrics.groundTone) / modelSpan));
   };
 
-  // RE-ANCLADO (disposición del 2026-11-05): el cuerpo y el nudo ya no salen del
+  // RE-ANCLADO (disposición del 2026-11-26): el cuerpo y el nudo ya no salen del
   // modelo; con el material importado, el caso mide la distribución de la banda
   // de v1 en la ventana común y la compara consigo misma. Lo que este caso
   // PRESERVA es la vara de referencia (0,2230 cuerpo / 0,5870 nudo, dos
@@ -1124,7 +1124,7 @@ try {
     `la vara mide cuerpo ${num(varaLevels.levels.median, 4)} (nivel) y nudo ${num(varaLevels.levels.max, 4)} · `
     + `es la vara misma contra su registro aprobado (0,2230 / 0,5870): el material importado no puede `
     + `driftar de ella porque ES ella · el caso anterior de la receta propia (nuestro cuerpo 0,318, `
-    + `nudo 0,486) quedó registrado en docs/PROCESO-ESCENAS.md §Disposición del 2026-11-05`);
+    + `nudo 0,486) quedó registrado en docs/PROCESO-ESCENAS.md §Disposición del 2026-11-26`);
 
   // ------------------------------------------------- m jubilado con registro
   // El caso medía el precio de bajar el cuerpo de la RECETA PROPIA al de la
@@ -1134,7 +1134,7 @@ try {
   check('m', 'jubilado con registro: el cuerpo del material es el de la vara por construcción',
     varaLevels.levels.median > 0 && varaLevels.levels.median < 0.4,
     `cuerpo de la vara ${num(varaLevels.levels.median, 4)} · el precio medido de la receta propia `
-    + `(cuerpo 0,223 → campo 2,62 %) queda en docs/PROCESO-ESCENAS.md §Disposición del 2026-11-05`);
+    + `(cuerpo 0,223 → campo 2,62 %) queda en docs/PROCESO-ESCENAS.md §Disposición del 2026-11-26`);
 
   // ------------------------- q la huella de la banda: la vara no cabe en el campo
   // El pedido pide angostar la banda hasta la huella de la vara (14,8 % del
@@ -1162,7 +1162,7 @@ try {
     varaFootprint > 0 && varaFootprint < 1,
     `huella de la vara ${num(varaFootprint * 100, 1)} % del cuadro · el presupuesto que prohibía `
     + `importar el material (cielo 1,72 % + apoyo 23,3 % × tinta 8,35 % = 3,67 % < 4 %) queda en `
-    + `docs/PROCESO-ESCENAS.md §Disposición del 2026-11-05`);
+    + `docs/PROCESO-ESCENAS.md §Disposición del 2026-11-26`);
   report.footprint = { vara: varaFootprint, our: ownBandRegion(baked.wash, BAKE.washCell, 0.5).cells / (washCols * washRows) };
 
   // ------------------------------------------- n el nudo se mueve por la banda

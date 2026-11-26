@@ -4,7 +4,7 @@ Este documento es el encargo completo para que **Angie produzca una escena sola*
 que nadie le explique el proyecto de viva voz. Es también la prueba final del método: si el encargo no alcanza,
 el que está mal es el documento.
 
-**Corte: 2026-11-05.** Skill: `archive/joyan-escenas/SKILL.md` (v1.4). Referencias vivas de la receta procedural:
+**Corte: 2026-11-26.** Skill: `archive/joyan-escenas/SKILL.md` (v1.4). Referencias vivas de la receta procedural:
 `design-studies/visual-directions/skill-validation/run-3/scene-traza.mjs`.
 
 ---

@@ -238,7 +238,7 @@ genial cuando hacía click en un nodo»). Lo que se pide es lo contrario: **riqu
 - Al enfocar: el plano del nodo **se afirma**; los planos intermedios **siguen visibles** con un tratamiento
   distinto (atenuado/desaturado suave); el plano **más lejano** recibe el desenfoque.
 - Prohibido resolverlo ocultando capas: la gracia es ver que hay mundo detrás.
-- **Retención de luminancia de cada plano trasero al enfocar: ≥ 40 %. MEDIDA 2026-11-05.** El protocolo está
+- **Retención de luminancia de cada plano trasero al enfocar: ≥ 40 %. MEDIDA 2026-11-26.** El protocolo está
   cerrado en [`odd/tasks/difuminado-por-planos.md`](../odd/tasks/difuminado-por-planos.md) §Protocolo de
   medición: luminancia WCAG linealizada, comparación foco/base por plano con máscara propia (`α > 0,5`), misma
   emisión en los dos estados; la opacidad CSS no sustituye la medición. Se mide en
@@ -257,7 +257,7 @@ genial cuando hacía click en un nodo»). Lo que se pide es lo contrario: **riqu
 demostró un juez ciego—, así que la afirmación anterior era falsa. En el plano más lejano el anillo comparte
   su desenfoque de 0,8 px: eso es profundidad, no atenuación.
 
-## Base canónica: `design-studies/v1/` (2026-11-05)
+## Base canónica: `design-studies/v1/` (2026-11-26)
 
 **Todo lo que se construya de acá en adelante parte de esta pieza.** La dirección la eligió como vara después de
 rechazar una reconstrucción que cumplía todos los umbrales y aun así se veía plana. La pieza es
@@ -275,7 +275,7 @@ Lo que la hace ser la vara, y que no se negocia al construir encima:
 | Interacción con foco | click/tap/teclado en un nodo: cámara, planos y desenfoque |
 | Enlaces vivos | los 52 enlaces no están siempre sólidos: respiran, se trazan, pesan por plano y se afinan en foco |
 
-**Enlaces (segunda iteración, 2026-11-05).** Cada enlace toma una de cuatro conductas, definidas una sola vez y
+**Enlaces (segunda iteración, 2026-11-26).** Cada enlace toma una de cuatro conductas, definidas una sola vez y
 sin DOM (`design-studies/v1/link-behaviours.mjs`, medida por `scripts/checks/check-link-behaviours.mjs`, 22 reglas
 y 5 casos negativos):
 
@@ -298,7 +298,7 @@ que ya no queda un brillo en una capa de atrás que se separe al ver los planos 
 su propio `glow` en **su mismo plano**, presente siempre y respirando con su fase. La emisión sigue byte-idéntica
 a `lab/`; la imagen no, y eso está declarado en el código.
 
-**Decisión del desenfoque (2026-11-05):** se queda la lectura **sutil** — **0,8 px** sobre el plano más
+**Decisión del desenfoque (2026-11-26):** se queda la lectura **sutil** — **0,8 px** sobre el plano más
 alejado del nodo enfocado, con los otros dos atenuados y desaturados. Se compararon en vivo dos alternativas
 (desenfoque fuerte sobre el plano más cercano al nodo; fondo fijo suave) y **se descartaron**; el código de las
 variantes se eliminó para que no queden tres respuestas donde hay una.

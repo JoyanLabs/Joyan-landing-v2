@@ -42,7 +42,7 @@ medición y la verificación.
 
 ## Evidencia
 
-### T1 · Medición del estado previo — 2026-11-05
+### T1 · Medición del estado previo — 2026-11-26
 
 `scripts/checks/check-plane-retention.mjs --label before`, Chromium 153, `design-studies/v1/`. Estados: base en
 `t = STILL_SECONDS` (1,667 s) y foco por la ruta real de la pieza (`activate()`), transición de 1200 ms
@@ -62,7 +62,7 @@ terminada, emisión fijada al mismo still en los dos estados.
 un incumplimiento: era la falta de protocolo y de medición. Se dice así y no se presenta la mejora como un
 salto numérico.
 
-### T2 · El tratamiento como sistema — 2026-11-05
+### T2 · El tratamiento como sistema — 2026-11-26
 
 `design-studies/v1/v1.css` y `v1.mjs`. Una escalera declarada por plano con cuatro variables
 (`--plane-ink`, `--plane-tone`, `--plane-blur`, `--plane-rings`): el plano del nodo afirma (1 / 1 / 0 px),
@@ -72,7 +72,7 @@ el intermedio atenúa y desatura suave (0,96 / 0,6 / 0 px), el más lejano toma 
 El desempate del orden de profundidad resuelve hacia el plano más profundo del stack, para que el desenfoque
 nunca caiga en el plano más cercano.
 
-### T3 · Re-medición independiente — 2026-11-05
+### T3 · Re-medición independiente — 2026-11-26
 
 Corrida del orquestador (`--label verify`): **exit 0**, mismos números que la corrida del worker dentro de
 ruido de medición (cielo 0,865 · lavado 1,398 · nodo mid 1,053 · nodo near 1,107). Contraste de la copia:
@@ -81,7 +81,7 @@ idéntico a los 400 ms. Ningún plano oculto: alfa máximo > 0 en todos.
 
 ## Log
 
-- **L1** (2026-11-05, verbatim): «vake sobre los issues que comentas que faltan me gustaria trabajarlos y tambien
+- **L1** (2026-11-26, verbatim): «vake sobre los issues que comentas que faltan me gustaria trabajarlos y tambien
   trabajar en mejorar y validar correctamente la skill de joyan escenas antes de pasarle a angie las tareas ,
   osea todo debe de estar listo lo que anotamos para que angiue pruebe trabajando en una escena , sonbre images
   y eso no te preocupes eso sera en otra sesion no aqui solo queria el promt para hacerlo con el contexto del

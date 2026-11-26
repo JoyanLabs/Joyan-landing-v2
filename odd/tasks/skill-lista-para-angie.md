@@ -33,13 +33,13 @@ sobre v1.1. Una skill cuyo último cambio nadie ejecutó sigue siendo una hipót
 
 ## Evidencia
 
-### T1 · Registro de skills — 2026-11-05
+### T1 · Registro de skills — 2026-11-26
 
 `./skills/skill-sync/assets/sync.sh` regeneró la tabla Auto-invoke de `AGENTS.md` e incorporó `joyan-escenas`
 y `scene-iteration`, que **no aparecían**; se agregaron además a la tabla de Skills Disponibles con su ruta.
 Sin esto, un agente nuevo no encuentra la skill.
 
-### T2 · Tercera corrida en frío (v1.3, escena «La traza») — 2026-11-05
+### T2 · Tercera corrida en frío (v1.3, escena «La traza») — 2026-11-26
 
 Worker sin historial, escena distinta de la anterior y con eventos (la cadena que se enciende).
 `design-studies/visual-directions/skill-validation/run-3/`.
@@ -57,7 +57,7 @@ Worker sin historial, escena distinta de la anterior y con eventos (la cadena qu
 **La corrida encontró que la enmienda de §1 fallaba**: el comando de captura **recortaba** un boceto 2:1
 (390×320 sobre un SVG 2:1). Es el tipo de defecto que sólo aparece ejecutando.
 
-### T3 · Enmiendas v1.4 — 2026-11-05
+### T3 · Enmiendas v1.4 — 2026-11-26
 
 12 huecos confirmados y corregidos en `archive/joyan-escenas/SKILL.md`:
 
@@ -75,7 +75,7 @@ Worker sin historial, escena distinta de la anterior y con eventos (la cadena qu
 11. §4 · los servidores no están levantados por defecto: comando explícito.
 12. §7 · manifiesto de encuadre obligatorio en el encargo.
 
-### T4 · Encargo de prueba — 2026-11-05
+### T4 · Encargo de prueba — 2026-11-26
 
 `docs/ENCARGO-PRUEBA-ANGIE.md`: escena «El nudo», manifiesto de encuadre, insumos, reglas, tabla de medición,
 qué no se toca y qué devolver. Es la prueba final del método: si el encargo no alcanza, el que está mal es el
@@ -83,11 +83,11 @@ documento.
 
 ## Log
 
-- **L1** (2026-11-05, verbatim): «vake sobre los issues que comentas que faltan me gustaria trabajarlos y tambien
+- **L1** (2026-11-26, verbatim): «vake sobre los issues que comentas que faltan me gustaria trabajarlos y tambien
   trabajar en mejorar y validar correctamente la skill de joyan escenas antes de pasarle a angie las tareas ,
   osea todo debe de estar listo lo que anotamos para que angiue pruebe trabajando en una escena , sonbre images
   y eso no te preocupes eso sera en otra sesion no aqui solo queria el promt para hacerlo con el contexto del
   proyecto , bueno vamos sigamos con tu recomendacion continuemos»
-- **2026-11-05 · T1–T4 cerradas.** Skills registradas en `AGENTS.md`; tercera corrida en frío sobre «La traza»
+- **2026-11-26 · T1–T4 cerradas.** Skills registradas en `AGENTS.md`; tercera corrida en frío sobre «La traza»
   con las 8 enmiendas puestas a prueba (una falló y se corrigió); v1.4 publicada con 12 huecos; encargo de
   Angie listo. La legibilidad la certificó un evaluador ciego, no el autor.

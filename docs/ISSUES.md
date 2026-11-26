@@ -122,7 +122,7 @@ Enmiendas v1.2 con los 10+7 huecos. Evidencia: `odd/tasks/i16-validacion-skill.m
 Pares planos 0,7760 (P3, documentado en `docs/AUDITORIA-ESCENAS.md`). Es dither del motor: tocarlo re-mide el
 pin que WU104/WU108 cuidan. No se cierra por omisión.
 
-## Bloque del motor (2026-11-05) — mejoras que pertenecen al repo del motor
+## Bloque del motor (2026-11-26) — mejoras que pertenecen al repo del motor
 
 Aprobado por la dirección sobre la escena viva validada (material de v1 + figura del catálogo). Son mejoras
 de **capas y fondo**: el camino es la plantilla con variantes, no retoques de la escena aprobada.

@@ -1,6 +1,6 @@
 # Identidad visual de Joyan: dirección actual
 
-Guía de lectura para adaptar a nuevas piezas el lenguaje visual explorado en la landing. **Corte: 2026-11-05.** Resume decisiones existentes; no constituye un manual de marca integral ni aprueba identidades nuevas para productos.
+Guía de lectura para adaptar a nuevas piezas el lenguaje visual explorado en la landing. **Corte: 2026-11-26.** Resume decisiones existentes; no constituye un manual de marca integral ni aprueba identidades nuevas para productos.
 
 ## Alcance y fuentes
 

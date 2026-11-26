@@ -231,7 +231,7 @@ export function varaCoverage(share = 0.5) {
 /*
  * ─── EL MATERIAL IMPORTADO, MEDIDO CON LOS INSTRUMENTOS DE LA VARA ───────────
  *
- * Desde la disposición del 2026-11-05 el fondo de la carta ES el material de la
+ * Desde la disposición del 2026-11-26 el fondo de la carta ES el material de la
  * vara, así que los casos del corredor se anclan a la región y la masa que
  * viaja de ese material, no a la región del modelo. Estas cuatro funciones son
  * las hermanas de `varaBand` / `varaCoverage` / `varaBandLevels` aplicadas a
@@ -738,7 +738,7 @@ export async function compareNebula(id = firstCatalogueId()) {
   const leaves = bakeLayers(catalogue, { width: CARD.width, height: CARD.height });
   const vara = varaSheets();
   const frame = { width: CARD.width, height: CARD.height };
-  // RE-ANCLADO (disposición del 2026-11-05): los dos materiales son el MISMO
+  // RE-ANCLADO (disposición del 2026-11-26): los dos materiales son el MISMO
   // material ahora, así que las dos ventanas tienen que ser la MISMA ventana —
   // la más densa del cielo (canal 0: luma), llevada a coordenadas del cuadro —.
   // Si cada lado tomara su propia ventana (la nuestra la del alfa del lavado,
@@ -746,7 +746,7 @@ export async function compareNebula(id = firstCatalogueId()) {
   const bandBox = densestWindow(vara.sky, 0);
   const oursBox = bandBox;
   const varaBox = { left: oursBox.left, top: oursBox.top };
-  // RE-ANCLADO (disposición del 2026-11-05): el material importado se DIBUJA
+  // RE-ANCLADO (disposición del 2026-11-26): el material importado se DIBUJA
   // como lo dibuja v1 — su hoja de lavado (1440×900, celda 3) va escalada a la
   // escala de figura de la vara (2,4), no a la celda de la tarjeta. El compuesto
   // del material importado es ahora el mismo compuesto que el de la vara, y la
