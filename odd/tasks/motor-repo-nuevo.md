@@ -76,7 +76,7 @@ joyan-scenes/
 
 | ID | Qué | Specs | Ruta | Commit |
 |---|---|---|---|---|
-| T1 | Andamiaje del repo: `git init`, `package.json` (`@joyanlabs/scenes`), `tsconfig` estricto, pnpm, estructura de carpetas, `.gitignore`, CI vacío que corre `tsc` y tests | S1 S2 S3 | padre | `chore: scaffold the scenes engine` |
+| T1 | Andamiaje del repo: `git init`, `package.json` (`@joyanlabs/motion`), `tsconfig` estricto, pnpm, estructura de carpetas, `.gitignore`, CI que corre `tsc` y tests | S1 S2 S3 | padre | **hecho `6718c4d`** en `~/Proyectos/joyan-motion` |
 | T2 | Portar `engine.mjs` + `shapes.mjs` + `overlays.mjs` a TS en `core/`, con los **golden tests por hash** puestos antes (RED) y en verde después | S3 S6 · V2 V3 | worker | `feat(core): port the compositor to TypeScript` |
 | T3 | `material/`: la receta del material aprobado como preset, más `fixtures/vara/` con su pin | S5 S6 · V3 V6 | worker | `feat(material): the approved atmosphere as a verified preset` |
 | T4 | `palettes/` + `presets/joyan/`: mecanismo tipado y la marca fuera del núcleo | S4 · V1 V5 | worker | `feat(palettes): typed palette registry, brand out of the core` |
@@ -87,8 +87,13 @@ joyan-scenes/
 | T9 | **Prueba de consumo real**: proyecto limpio fuera de ambos repos, `pnpm add`, escena visible + PNG de asset | S1 S2 · V4 | worker | `test: a clean project consumes the package` |
 | T10 | Docs: README «cómo se hace una escena en 20 líneas», ADR de arquitectura, guía para agregar una paleta y una capa | S4 S5 | worker | `docs: how to build a scene` |
 | T11 | Archivar este repo (decisión y acción de la dirección, no del agente) | S1 | humano | — |
+| T12 | Efectos: cadencia y fluidez del cometa de los enlaces (más lento, con arranque y frenado, desfasado por enlace) | S7 | worker | `feat(layers): a comet that reads as motion` |
+| T13 | Nebulosas y capas de fondo que nazcan del material cuantizado, no de gradientes ni `filter` | S7 | worker | `feat(material): nebulae from the same ladder` |
 
 ## Log
+- **L5 (2026-11-26) — el ADR y el repo.** ADR-0012 aceptado en `joyan-bastion` (PR #49 mergeado; PR #50 vuelca el estado a `accepted`; `madr-lint` y `plan-doctor` en verde). Nombre elegido por la dirección: **`joyan-motion` / `@joyanlabs/motion`**. Nace `6718c4d` con las reglas 1 y 2 como chequeos (núcleo sin marca, sin DOM, sin `Math.random`) y `docs/PORT.md` fijando el orden y la puerta de cada módulo. `package.json` queda `private: true` y `UNLICENSED` hasta que la dirección elija licencia y publique.
+- **L6 (2026-11-26) — la prueba de reproducción y lo que pidió la dirección.** El worker que siguió sólo el documento produjo Boo y registró **24 huecos**; el revisor con visión rechazó su primera ventana y la corrección salió de un barrido medido de 202 ventanas. La dirección pidió además **capa de estrellas con la estética del dithering** (en curso), **cometa más fluido** (T12) y **nebulosas** (T13).
+
 
 - **L1** — Pedido original de esta etapa: «vale bien se vieron bien, los fondos podemos jugar con mejores
   fondos o añadir otras capas o nebulosas o muchas más cosas pero está muy bien, lo del clima también sí
