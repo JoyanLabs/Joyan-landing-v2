@@ -1358,6 +1358,33 @@ try {
     + `canvas del lavado ${canvas.size[0]}×${canvas.size[1]} px`);
   await closePage(painted);
 
+  // ------------------------- a · el lavado de 12 Hz monta la ventana en las 900 filas del cuadro
+// `dynamicWash` usa `desplazarHoja` para llevar su campo a la ventana del espacio.
+// El helper recorría `rows` (filas de celdas) escribiendo en `y * rowBytes` (filas
+// de píxeles): de 900 filas montaba 299 — el tercio de arriba — y el resto quedaba
+// en cero. Medido contra HEAD: 129 filas con tinta y la más profunda en y=298; con
+// el helper corregido, 465 filas y y=896. Se corría en el worker de 12 Hz, así que
+// ninguna captura `still=1` lo mostraba. Instante fijo y puro Node: determinista.
+  const lavadoVentana = dynamicWash(catalogue, { ventana: espacioPara(PRIMARY).ventana }).update(6, false);
+  const fundoDelLavado = (hoja) => {
+    let filas = 0; let fondo = -1; let tinta = 0;
+    for (let y = 0; y < hoja.height; y += 1) {
+      let pintada = false;
+      for (let x = 0; x < hoja.width; x += 1) if (hoja.pixels[(y * hoja.width + x) * 4 + 3] > 0) { tinta += 1; pintada = true; }
+      if (pintada) { filas += 1; fondo = y; }
+    }
+    return { filas, fondo, tinta };
+  };
+  const huellaLavado = fundoDelLavado(lavadoVentana);
+  check('a', 'el lavado de 12 Hz monta la ventana del espacio en el cuadro entero',
+    huellaLavado.tinta > 0
+    && huellaLavado.filas > lavadoVentana.height / 2
+    && huellaLavado.fondo >= lavadoVentana.height - 10,
+    `lavado ${lavadoVentana.width}×${lavadoVentana.height} con la ventana `
+    + `${espacioPara(PRIMARY).ventana.x},${espacioPara(PRIMARY).ventana.y} · ${huellaLavado.tinta} px pintados en `
+    + `${huellaLavado.filas} filas, la más profunda y=${huellaLavado.fondo} · un recorrido en filas de celdas `
+    + `cortaba el cuadro en y=298`);
+
   // ------------------------------------------------------------- apoyo
   // La emisión de reposo: 12 Hz declarados (83,3 ms) en un worker, y la cámara
   // quieta. Se mide sobre la escena viva (sin `still`): la emisión avanza y la

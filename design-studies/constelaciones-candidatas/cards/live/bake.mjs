@@ -399,17 +399,28 @@ function bakeVignette(grid, cols, rows, ground = VARA_GROUND_RGB) {
  * mismo material desplazado igual, y no dos implementaciones que puedan discrepar.
  */
 function desplazarHoja(source, target, cols, rows, cell, dx, dy) {
-  const block = cell * 4; // una celda, en bytes
-  const rowBytes = cols * block;
+  const block = cell * 4; // una celda, en una fila de píxeles
+  const rowBytes = cols * cell * 4; // una fila de píxeles entera
   const x0 = Math.max(0, -dx);
   const x1 = Math.min(cols, cols - dx);
   target.fill(0);
   if (x1 <= x0) return target;
-  for (let y = 0; y < rows; y++) {
-    const sy = y + dy;
+  // Se recorre por FILA DE CELDAS y, dentro de cada una, por sus `cell` filas de
+  // píxeles: `rowBytes` es el paso de una fila de píxeles (ancho × 4), así que
+  // recorrer `rows` escribiendo en `y * rowBytes` montaba la hoja sólo en el
+  // tercio de arriba, y leer siempre `sy * cell * rowBytes` repetía la primera
+  // fila de la celda origen en las tres de destino, que es como desalinear la
+  // máscara del peldaño. Cada celda viaja entera: sus `cell` filas, en orden.
+  for (let cy = 0; cy < rows; cy++) {
+    const sy = cy + dy;
     if (sy < 0 || sy >= rows) continue;
-    const from = sy * rowBytes;
-    target.set(source.subarray(from + (x0 + dx) * block, from + (x1 + dx) * block), y * rowBytes + x0 * block);
+    for (let k = 0; k < cell; k++) {
+      const from = (sy * cell + k) * rowBytes;
+      target.set(
+        source.subarray(from + (x0 + dx) * block, from + (x1 + dx) * block),
+        (cy * cell + k) * rowBytes + x0 * block,
+      );
+    }
   }
   return target;
 }
