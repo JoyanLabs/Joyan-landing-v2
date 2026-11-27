@@ -224,3 +224,19 @@ mismo proceso determinista.
   proceso , y para que tenga mas atmosfera con la nebulosa de v1 falta lo de esa vista isometrica sigamos tu
   recomendacion de seguir hasta que igualen a esa interaccion de v1 documentando las etapas del proceso para
   hacerlo reproducibnle»
+
+- **L6 (2026-11-26) — la capa de estrellas, y el primer precedente de «capa nueva».** Pide la dirección
+  (prompt guardado, truncado al empezar): «vale si siento que faltan algunas cosas y las estrellas que pusiste no
+  tienen la estetica de dithering, osea tendria que ser una capa en la que la capa sea o tenga esta animacion de
+  estrellas pero co…». Cierre: `7858597`, con el arreglo del helper como tajada separada (`584551d`) y el runner
+  de cartas restaurado (`5f4685a`).
+  **Duración:** ~4 h con interrupciones (18:47→22:45). Dos workers: el primero agotó presupuesto dejando dos
+  casos rojos y sin veredicto visual; el segundo cerró el techo y los corredores.
+  **Lo que queda como regla de la casa:** una capa nueva nace dentro de `bakeLayers` con `varaMaterial(...)`, no
+  con un filtro CSS ni un gradiente — es lo que permite al verificador probar que es del material. El techo de
+  una capa se deriva de la escalera (`sceneMetrics(VARA_SCENE).ladder[3]`), nunca se afina a ojo: el peldaño 4
+  (luma 240/255) se leyó como confeti compitiendo con los nodos, que es lo que la dirección ya rechazó.
+  **Dos hallazgos de proceso:** (1) un verificador que corre en el worker de 12 Hz puede estar roto en silencio —
+  `desplazarHoja` montaba un tercio del cuadro y ninguna captura `still=1` lo mostraba; (2) mover un `export` de
+  un módulo horneado rompe a otro runner que nadie corrió (`check-cards`, roto desde `aa030fb`). Los cuatro
+  corredores son los cuatro, no los que dan ganas.

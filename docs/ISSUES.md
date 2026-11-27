@@ -163,3 +163,29 @@ La dirección quiere nebulosas reales y más capas, con la condición innegociab
 material cuantizado** (peldaños + bayer4), no de gradientes vectoriales ni `filter`. La capa de estrellas en
 curso es el precedente de cómo se hace: la hoja nace en `bakeLayers` con `varaMaterial(...)` para que el
 verificador pueda probar que es del material.
+
+### E-9 · Dos casos de `check-cards-live` dependen del wall-clock y fallan con carga — **abierta, bloquea la CI del motor**
+Medido el 2026-11-26 con la capa de estrellas en el árbol. El mismo árbol, cuatro corridas:
+
+| corrida | carga | `reposo · emisión a 12 Hz` | `d · transición de foco` |
+| --- | --- | --- | --- |
+| worker, máquina libre | — | ok (9,0 Hz) | ok |
+| cuatro verificadores a la vez | alta | **FALLA** (8,0 Hz, coste 36,8 ms) | ok |
+| sola, carga 2,35 | media | ok (8,7 Hz, coste 27,3 ms) | **FALLA** (finale medido 0,499981 contra 0,5) |
+
+Los dos casos miden cuadros reales de Chromium en tiempo real: el primero cuenta cuadros en una ventana de
+3,0 s contra un intervalo declarado de 83,33 ms, y el segundo muestrea la opacidad computada al final de una
+transición CSS de 1 200 ms. Con el host cargado, Chromium pierde cuadros y la muestra llega un pelín antes de
+asentarse. No es un defecto de la escena: es un verificador que no distingue «el motor está lento» de «el host
+está ocupado».
+
+**Qué hay que hacer, y dónde importa:** en el repo del motor estos casos van a correr en CI, donde la carga es
+aleatoria y el fallo se lee como regresión. Dos caminos, ambos legítimos, ninguno es mover el umbral:
+(a) medir sobre un reloj controlado (`page.clock` / `--disable-frame-rate-limit` con pasos deterministas) para
+que el caso mida la *lógica* de cadencia y no la suerte del host; (b) separar en dos casos lo que depende del
+wall-clock de lo que depende de la declaración (`intervalo declarado 83,33 ms`, `duraciones 1200 ms`,
+`61 keyframes`), que son los que no se mueven nunca.
+
+**Mientras tanto:** el árbol se declara verde sólo con la máquina quieta y el verificador corriendo solo. Un
+rojo de estos dos casos **no** se resuelve bajando el piso: se vuelve a correr sin carga y se reporta el número
+con su carga (`/proc/loadavg`) al lado.
