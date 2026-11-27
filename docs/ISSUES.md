@@ -150,3 +150,16 @@ plantilla: el plano más lejano al nodo enfocado pierde nitidez, el del sujeto s
 
 ### E-6 · Salida a asset — **abierta**
 El mismo campo debe producir PNG de alta para usar como asset, sin segunda receta. Un solo proceso, dos salidas.
+
+### E-7 · El cometa de los enlaces: velocidad y fluidez — **abierta, pide la dirección 2026-11-26**
+Texto de la dirección: «el cometa va muy rápido y no es fluido». El cometa es el sub-segmento que viaja por
+cada arista (`cards/live/live.mjs:279`, `:432`, en fracciones 0..1 como en v1), con su respaldo oscuro y el
+punto de paso. Hay que trabajar su cadencia, su curva y su相位 por enlace — y probar variantes: más lento, con
+arranque y frenado, desfasado entre enlaces para que no marchen todos a la vez, y opcionalmente sobre la capa
+horneada en vez de SVG. Es un efecto, no un contrato: se puede reemplazar entero.
+
+### E-8 · Nebulosas y capas de fondo con carácter — **abierta, refuerza E-1/E-2**
+La dirección quiere nebulosas reales y más capas, con la condición innegociable de que salgan del **mismo
+material cuantizado** (peldaños + bayer4), no de gradientes vectoriales ni `filter`. La capa de estrellas en
+curso es el precedente de cómo se hace: la hoja nace en `bakeLayers` con `varaMaterial(...)` para que el
+verificador pueda probar que es del material.
