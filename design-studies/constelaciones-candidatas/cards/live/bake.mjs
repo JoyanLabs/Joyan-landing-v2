@@ -11,12 +11,15 @@
  * Lo importado, con su origen, todo en lectura:
  *   cielo      `material('dark', cols, rows, 5, baseTone con overscan)`   v1
  *   lavado     `material('dark', 480, 300, 3, baseTone + dynamic, alfa)`  v1
+ *   estrellas  `material('dark', 480, 300, 3, polvo del modelo, alfa)`    v1
  *   emisión    `emissionPlanes('dark', seconds, dynamic)`                 v1
  *   12 Hz      `dynamicMaterial('dark')`: LUT por peldaño + bayer4        v1
  *   color base `HERO_BASES.dark`                                          v1
  * Con la retícula y el alfa de la vara, no una escalera del modelo:
  *   cielo      celda 5 sobre la ventana sobremuestreada (`overscan` 1,6)
  *   lavado     480 × 300 a celda 3, alpha = smoothstep(dynamic / 0,035)
+ *   estrellas  480 × 300 a celda 3, alpha = smoothstep(polvo / 0,035) y `amount`
+ *              recortado a la banda 3 de la escalera de la vara (ver `STARS`)
  *   enfocado   10 % hacia la luma, la mezcla de la LUT enfocada de v1
  *
  * Lo que sigue siendo del modelo aprobado es la INTERACCIÓN, no el material: la
@@ -38,7 +41,9 @@
  * miden los casos n y p.
  */
 
-import { hexToRgb, luma, tone } from '../../../../scripts/scene-src/engine.mjs';
+import {
+  compensate, hashNoise, hexToRgb, luma, rasterize, sceneMetrics, stepFor, tone,
+} from '../../../../scripts/scene-src/engine.mjs';
 import { constellationLayers } from '../../../../scripts/scene-src/constellation.mjs';
 import {
   EMISSIONS,
@@ -47,7 +52,7 @@ import {
   emissionPlanes,
   material as varaMaterial,
 } from '../../../v1/hero-field.mjs';
-import { FRAMES, STILL_FRAME, stillSeconds } from './depth.mjs';
+import { CYCLE_SECONDS, FRAMES, STILL_FRAME, stillSeconds } from './depth.mjs';
 
 /** La emisión del material: la única que la carta viva conoce. */
 export const VARA = 'dark';
@@ -95,6 +100,343 @@ export const BAKE = Object.freeze({
 });
 
 const clamp01 = (value) => (value < 0 ? 0 : value > 1 ? 1 : value);
+const TAU = Math.PI * 2;
+
+// ---------------------------------------------------------------- las estrellas
+/*
+ * LA CAPA DE ESTRELLAS — el polvo del modelo, impreso con el material de la vara.
+ *
+ * La escena viva no tenía cielo de puntos: las láminas que salían de `bakeLayers`
+ * eran el cielo y el lavado del material importado y la viñeta del modelo, y el
+ * modelo SÍ producía una capa de estrellas (`constellationLayers().sky`, los tres
+ * tiers `DUST` de `scripts/scene-src/constellation.mjs:137-139` con su bolsillo,
+ * su anillo, su banda láctea y su clima) que la carta nunca consumía. Ésta es esa
+ * capa, horneada por la misma puerta que hornea el cielo y el lavado —`material`
+ * del motor de la vara—, así que sus peldaños, sus índices y su máscara NO son
+ * una receta de acá: los decide el motor con la escalera de la vara.
+ *
+ * Lo importado, con su origen:
+ *   la hoja      `material('dark', 480, 300, 3, polvo, true, alfa)`        v1
+ *   el alfa      el mismo smoothstep del lavado sobre `VARA_WASH_FLOOR`    v1
+ *   el titileo   la puerta y la amplitud de `twinkleTone` (0,25 · 0,35+0,9·tw),
+ *                con ciclos ENTEROS por loop como la vara                  v1
+ *   la retícula  la del lavado (480 × 300 a celda 3): una estrella es un punto
+ *                de la misma retícula en la que está el lavado, no una rejilla
+ *                propia
+ *   la densidad  y el brillo son los del modelo: `density` 0,048, los tiers
+ *                `DUST` y el `keep` de la atmósfera, leídos de
+ *                `constellationLayers().sky`
+ *
+ * La hoja nace adentro de `bakeLayers` (`starsSheetAt`), con `steps`, `indices` e
+ * `histogram` hechos por el motor — es lo que permite verificar que es del
+ * material —, y el cuadro de 12 Hz (`dynamicStars`) es una prima de
+ * `dynamicWash`: la misma puerta por celda, la misma `desplazarHoja` para la
+ * ventana del espacio y el mismo worker. Ninguna tinta propia, ningún `filter`.
+ */
+// ------------------------------------------------------------------ el techo
+/*
+ * EL TECHO DE LA CAPA: la banda 3 de la escalera del material.
+ *
+ * La hoja la decide el motor, pero el `amount` que le da esta capa es el polvo
+ * del modelo, y el polvo llega hasta 1,06: con ese nivel el motor pinta el
+ * peldaño 4 — el disco inscrito, cobertura π/4, alfa 255 — sobre un cielo cuyo
+ * lavado no pasa del peldaño 3 en la ventana de las estrellas. Ésa es la razón
+ * por la que la capa se leía como confeti y no como puntos de retícula, y por la
+ * que el caso `g` de `check-cards-live` perdió la nitidez del plano lejano: los
+ * píxeles del peldaño 4 son los de mayor energía de alta frecuencia del cuadro y
+ * el `blur(0,8px)` de la hoja vectorial no los toca (la capa es un canvas
+ * horneado con `image-rendering: pixelated`), así que la varianza del laplaciano
+ * del fondo subía hasta igualar la de la base.
+ *
+ * LA COTA NO ES UN NÚMERO DE ACÁ: es la escalera de la casa. `stepFor`
+ * (`scripts/scene-src/engine.mjs:369-377`) toma el mayor `s` con
+ * `level >= ladder[s]` y, si el nivel cae ENTRE `ladder[s]` y `ladder[s+1]`,
+ * sube a `s+1` en las celdas cuya posición del bayer4 pasa el umbral. O sea: un
+ * nivel de la banda del peldaño 3 ya pinta el peldaño 4 en las celdas más
+ * favoritas del dither. El nivel más alto que NUNCA pinta el peldaño 4 es,
+ * entonces, la cota superior de la banda 3: `ladder[3]`, con la convención de
+ * índice del motor — cinco peldaños de cobertura (`LADDER`,
+ * `scripts/scene-src/shapes.mjs:62`, normalizada por `rampLadder`), índices 0..4
+ * y 0 = celda vacía —, la que `sceneMetrics` devuelve como `ladder`.
+ *
+ * De la cota al `amount` va un camino monótono y único: `amount` →
+ * `EMISSIONS.dark.toneColor` → `tone` → nivel sobre la paleta del material, la
+ * MISMA línea que `material` de la vara (`design-studies/v1/hero-field.mjs:114-116`).
+ * Como es no-decreciente, el techo se busca por bisección sobre ese camino: no
+ * hay coeficiente a mano ni ajuste a ojo, y el número queda determinado por la
+ * escalera y la paleta de la vara.
+ */
+
+/** Los cinco peldaños de la escalera con la que el motor decide cada celda. */
+const ESCALERA = sceneMetrics(VARA_SCENE).ladder;
+/** El peldaño más alto que la capa de estrellas puede pintar. Es la regla de la
+ * casa para esta capa: el polvo se imprime bajo el techo del lavado. */
+const PELDANO_ESTRELLAS = 3;
+
+/** Los tonos de la paleta del material, en la misma forma que usa `material`. */
+const TONES_DEL_MATERIAL = VARA_SCENE.palette.map((stop) => tone(hexToRgb(stop)));
+const NIVEL_MIN = Math.min(...TONES_DEL_MATERIAL);
+const NIVEL_SPAN = Math.max(...TONES_DEL_MATERIAL) - NIVEL_MIN;
+
+/**
+ * El nivel que el motor va a convertir en peldaño para un `amount` de la capa:
+ * el color que la vara da para ese amount y su tono normalizado contra la
+ * paleta del material. Réplica exacta de las tres líneas que `material` de la
+ * vara ejecuta por celda (`hero-field.mjs:114-116`) — por eso el techo buscado
+ * acá es el peldaño que el motor va a elegir allá.
+ */
+function nivelDelMaterial(amount) {
+  return (tone(vara.toneColor(amount)) - NIVEL_MIN) / NIVEL_SPAN;
+}
+
+/**
+ * El `amount` más alto cuyo nivel sigue por debajo de la cota superior de la
+ * banda del peldaño pedido. Bisección sobre un camino monótono
+ * (`nivelDelMaterial`): 60 pasos doblan el intervalo y se devuelve el borde
+ * inferior, el que SÍ satisface la cota. No depende de ningún calibrado.
+ */
+function amountDeLaBanda(peldano) {
+  const cota = ESCALERA[peldano];
+  if (!(cota > 0)) throw new Error(`amountDeLaBanda: la escalera del material no tiene peldaño ${peldano}`);
+  let bajo = 0;
+  let alto = 1;
+  if (nivelDelMaterial(alto) < cota) return alto;
+  for (let at = 0; at < 60; at += 1) {
+    const medio = (bajo + alto) / 2;
+    if (nivelDelMaterial(medio) < cota) bajo = medio; else alto = medio;
+  }
+  return bajo;
+}
+
+export const STARS = Object.freeze({
+  /** La retícula: la del lavado. No es un parámetro. */
+  cols: WASH_WORLD[0],
+  rows: WASH_WORLD[1],
+  cell: BAKE.washCell,
+  /** El peldaño más alto que la capa pinta, por construcción: 3 de los cinco de
+   * la escalera del motor. El polvo del modelo llega al 1,06, que es peldaño 4
+   * (el disco inscrito, alfa 255): recortarlo a la banda 3 es lo que hace que la
+   * capa se lea como puntos de retícula y no como confeti, y que el plano lejano
+   * conserve la nitidez que mide el caso `g` de `check-cards-live`. De dónde sale
+   * la cota: §EL TECHO DE LA CAPA, arriba. */
+  peldano: PELDANO_ESTRELLAS,
+  /** La puerta y la amplitud del titileo, las de `twinkleTone` de la vara. */
+  puerta: 0.25,
+  base: 0.35,
+  ganancia: 0.9,
+  /** Los ciclos por loop de cada estrella: 2..5, los de la vara. Enteros, para
+   * que el cierre del loop sea el mismo instante y no un corte. */
+  ciclos: Object.freeze([2, 5]),
+  /** Las dos semillas del hash del motor: cadencia y fase de cada estrella. */
+  semilla: 20261127,
+});
+
+/**
+ * El `amount` máximo de la capa: el resultado de la búsqueda monótona sobre el
+ * camino de nivel del material, con la cota superior de la banda de
+ * `STARS.peldano` (`ladder[3]` de la escalera de la vara). Es un número
+ * DERIVADO — cambiar la paleta o la escalera de la vara lo cambia— y es el único
+ * tope que se aplica a las estrellas: ninguna tinta, ninguna opacidad y ningún
+ * peldaño propios.
+ */
+export const ESTRELLAS_TECHO = amountDeLaBanda(STARS.peldano);
+
+/**
+ * El polvo que va a la hoja, leído de la capa `sky` del modelo ya construido (la
+ * MISMA llamada que hace `bakeLayers` para la viñeta: mismo objeto, misma
+ * retícula, ninguna segunda simulación del campo). `pico` es el tope de su
+ * escalera de polvo: las celdas que lo alcanzan son las que titilan, el
+ * equivalente del tier 3 de la vara (`scene-constelacion2.mjs:109-115`), y son
+ * ~0,2 % del cuadro, no una quinta parte del campo parpadeando.
+ */
+function polvoDeEstrellas(layers) {
+  const { cols, rows, sky } = layers;
+  let pico = 0;
+  for (let at = 0; at < sky.length; at += 1) if (sky[at] > pico) pico = sky[at];
+  const indices = [];
+  for (let at = 0; at < sky.length; at += 1) if (sky[at] > 0) indices.push(at);
+  return { cols, rows, sky, pico, indices: Int32Array.from(indices) };
+}
+
+/**
+ * El titileo de una estrella: la curva de `twinkleTone` de la vara —puerta 0,25,
+ * amplitud 0,35 + 0,9·tw— con ciclos ENTEROS por loop (2..5, los de la vara), de
+ * modo que en `t = 0` y en `t = 12 s` la estrella está en el mismo punto. La
+ * cadencia y la fase salen de `hashNoise` del motor: el motor no tiene
+ * `Math.random` y esta capa tampoco.
+ * @returns {number} 0 (apagada) o el factor que multiplica el tono de la estrella
+ */
+export function titileo(x, y, seconds) {
+  const cadencia = hashNoise(x + 3, y + 7, STARS.semilla);
+  const fase = hashNoise(x + 11, y + 5, STARS.semilla + 1) * TAU;
+  const [min, max] = STARS.ciclos;
+  const ciclos = min + Math.floor(cadencia * (max - min + 1));
+  const tw = 0.5 + 0.5 * Math.sin(TAU * ciclos * (seconds / CYCLE_SECONDS) + fase);
+  return tw > STARS.puerta ? STARS.base + STARS.ganancia * tw : 0;
+}
+
+/**
+ * El tono que el motor va a convertir en peldaño para una celda de la hoja:
+ * el polvo del modelo en (x+vx, y+vy) — la MISMA lectura desplazada con la que
+ * `washSheetAt` lleva el campo del espacio al cuadro — y, en las celdas del tope
+ * de la escalera, multiplicado por el titileo de la vara. El titileo se mide en
+ * la coordenada de ORIGEN de la estrella: la ventana desplaza el campo, no le
+ * cambia a cada estrella su fase.
+ */
+function tonoEstrella(polvo, x, y, seconds, ventana) {
+  const sx = x + ventana.x;
+  const sy = y + ventana.y;
+  if (sx < 0 || sy < 0 || sx >= polvo.cols || sy >= polvo.rows) return 0;
+  return amountEstrella(polvo, sx, sy, seconds);
+}
+
+/**
+ * El `amount` que la hoja le pide al motor por una celda de polvo: el valor del
+ * modelo en su coordenada de ORIGEN, con el titileo de la vara puesto sólo en la
+ * celda más cargada de la escalera de polvo, y recortado a `ESTRELLAS_TECHO` —
+ * la banda 3 de la escalera del material (§EL TECHO DE LA CAPA). Es UNA sola
+ * función para las dos puertas de la capa (`starsSheetAt`, que hornea con
+ * `varaMaterial`, y `dynamicStars`, que pinta la LUT del worker): los dos
+ * cuadros tienen que ser los mismos píxeles y los dos tienen que respetar el
+ * mismo techo, o el caso `a` de `check-cards-live` los encuentra distintos.
+ *
+ * El recorte es sobre el `amount`, no sobre el peldaño: el peldaño lo sigue
+ * eligiendo el motor con su nivel, su bayer4 y su máscara.
+ */
+function amountEstrella(polvo, sx, sy, seconds) {
+  const dust = polvo.sky[sy * polvo.cols + sx];
+  if (!(dust > 0)) return 0;
+  return Math.min(dust === polvo.pico ? dust * titileo(sx, sy, seconds) : dust, ESTRELLAS_TECHO);
+}
+
+/** El alfa de una estrella: el mismo smoothstep continuo del lavado sobre el
+ * umbral del material (`VARA_WASH_FLOOR`), aplicado al tono del polvo. No hay
+ * una escalera de opacidad propia: la escalera la pone el peldaño del motor. */
+function alfaEstrella(tono) {
+  const a = Math.min(1, tono / VARA_WASH_FLOOR);
+  return a * a * (3 - 2 * a);
+}
+
+/**
+ * La hoja de estrellas del espacio, en un instante. La construye ENTERA el motor
+ * (`varaMaterial`, la puerta con la que la vara hornea su cielo y su lavado):
+ * `steps`, `indices` e `histogram` son las decisiones de la escalera de la vara
+ * sobre el tono del polvo, y los colores son las paradas de su paleta.
+ *
+ * @param {object} c la constelación del catálogo (de ella sale el polvo)
+ * @param {number} [seconds] el instante del ciclo
+ * @param {{x:number, y:number}} [ventana] la ventana del espacio, en celdas
+ * @param {object} [polvo] el polvo ya leído, para no volver a construir el layout
+ */
+export function starsSheetAt(c, seconds = stillSeconds(), ventana = SIN_ESPACIO.ventana, polvo = polvoDeEstrellas(
+  constellationLayers(c, { cols: STARS.cols, rows: STARS.rows, index: stillIndex(c) }),
+)) {
+  const tone = (x, y) => tonoEstrella(polvo, x, y, seconds, ventana);
+  return varaMaterial(VARA, polvo.cols, polvo.rows, STARS.cell, tone, true, (x, y) => alfaEstrella(tone(x, y)));
+}
+
+/**
+ * Las máscaras de cobertura de la escalera, rasterizadas por el motor a la celda
+ * pedida: la MISMA construcción que hace `material` de la vara por dentro
+ * (`hero-field.mjs:118-124`) — la escalera la aporta `sceneMetrics` de la ESCENA
+ * del material (no la de una escena blanca y negra: el número de peldaños y su
+ * cobertura pertenecen a la paleta de la vara) y el raster lo produce
+ * `rasterize` sobre una escena de dos paradas, que es lo que devuelve la máscara.
+ * Se calculan una vez por hoja viva, no por celda ni por cuadro.
+ */
+function mascarasPeldano(cell, metrics) {
+  const blancoYNegro = { palette: ['#000000', '#ffffff'], ground: 0 };
+  return metrics.coverage.map((_, step) => rasterize(
+    { cols: 1, rows: 1, steps: Uint8Array.of(step), indices: Uint8Array.of(1) }, blancoYNegro, cell,
+  ));
+}
+
+/**
+ * El cuadro de 12 Hz de la capa de estrellas: la prima de `dynamicWash`. Pinta
+ * las celdas del polvo con las puertas del motor (`toneColor` → `stepFor` →
+ * `compensate` + la máscara del peldaño) — byte a byte lo que `material` escribe
+ * por dentro, por eso el cuadro del worker y la lámina horneada del mismo
+ * instante son los mismos píxeles — y monta el resultado sobre el cuadro con
+ * `desplazarHoja`, la misma regla con la que `dynamicWash` lleva su campo a la
+ * ventana del espacio.
+ *
+ * @param {object} c la constelación del catálogo
+ * @param {{cols?:number, rows?:number, cell?:number, ventana?:{x:number, y:number}}} [options]
+ */
+export function dynamicStars(c, options = {}) {
+  const { ventana = SIN_ESPACIO.ventana, ...reticula } = options;
+  const grid = { cols: STARS.cols, rows: STARS.rows, cell: STARS.cell, ...reticula };
+  if (grid.cols !== STARS.cols || grid.rows !== STARS.rows || grid.cell !== STARS.cell) {
+    throw new Error(
+      `dynamicStars: la retícula de las estrellas es la del lavado (${STARS.cols} × ${STARS.rows} a celda ${STARS.cell}), no ${grid.cols} × ${grid.rows} a celda ${grid.cell}`,
+    );
+  }
+  const errores = ventanaValida(ventana, { x: STARS.cols, y: STARS.rows });
+  if (errores.length) throw new Error(`dynamicStars: ${errores.join(' | ')}`);
+  const polvo = polvoDeEstrellas(constellationLayers(c, { cols: STARS.cols, rows: STARS.rows, index: stillIndex(c) }));
+  const [cols, rows, cell] = [grid.cols, grid.rows, grid.cell];
+  const width = cols * cell;
+  const height = rows * cell;
+  const metrics = sceneMetrics(VARA_SCENE);
+  const inks = VARA_SCENE.palette.map((stop) => hexToRgb(stop).map((value) => Math.round(value * 255)));
+  const inksFocadas = inks.map((ink) => {
+    const l = ink[0] * 0.21 + ink[1] * 0.715 + ink[2] * 0.072;
+    return ink.map((value) => Math.round(value * (1 - BAKE.desaturate) + l * BAKE.desaturate));
+  });
+  const masks = mascarasPeldano(cell, metrics);
+  const block = cell * cell;
+  const ground = inks[VARA_SCENE.ground];
+  const scratch = new Uint8ClampedArray(width * height * 4);
+  const pixels = new Uint8ClampedArray(width * height * 4);
+  return {
+    pixels,
+    width,
+    height,
+    cols,
+    rows,
+    cell,
+    ventana: { ...ventana },
+    /** Cuántas celdas del cuadro llevan estrella (el densidad del modelo, medida). */
+    estrellas: polvo.indices.length,
+    /** Pinta el instante. `focused` usa la tinta desaturada de la vara, la misma
+     * mezcla del lavado enfocado. */
+    update(seconds, focused = false) {
+      const tabla = focused ? inksFocadas : inks;
+      for (let at = 0; at < scratch.length; at += 4) {
+        scratch[at] = ground[0];
+        scratch[at + 1] = ground[1];
+        scratch[at + 2] = ground[2];
+        scratch[at + 3] = 0;
+      }
+      for (const at of polvo.indices) {
+        const sx = at % cols;
+        const sy = (at - sx) / cols;
+        // La MISMA función que usa la lámina horneada: mismo amount, mismo nivel,
+        // mismo peldaño, mismo techo de la banda 3.
+        const amount = amountEstrella(polvo, sx, sy, seconds);
+        if (!(amount > 0)) continue;
+        const color = vara.toneColor(amount);
+        const step = stepFor(nivelDelMaterial(amount), sx, sy, 'bayer4');
+        if (!step) continue;
+        const ink = tabla[compensate(VARA_SCENE, color[0], color[1], color[2], step, metrics)];
+        const mask = masks[step];
+        const alpha = alfaEstrella(amount);
+        for (let yy = 0; yy < cell; yy += 1) {
+          for (let xx = 0; xx < cell; xx += 1) {
+            const p = ((sy * cell + yy) * width + sx * cell + xx) * 4;
+            const m = mask[((yy * cell) + xx) * 4];
+            scratch[p] = ink[0];
+            scratch[p + 1] = ink[1];
+            scratch[p + 2] = ink[2];
+            scratch[p + 3] = Math.round(m * alpha);
+          }
+        }
+      }
+      desplazarHoja(scratch, pixels, cols, rows, cell, ventana.x, ventana.y);
+      return this;
+    },
+  };
+}
 
 // ------------------------------------------------------------------ el espacio
 /*
@@ -355,10 +697,16 @@ export function bakeLayers(c, { width, height, espacio = SIN_ESPACIO } = {}) {
   const seconds = stillSeconds();
   const sky = skySheetAt(width, height, ventana);
   const wash = washSheetAt(seconds, undefined, ventana);
+  // La capa de estrellas, en la misma retícula que el lavado y con el polvo del
+  // modelo: la hoja la hornea el motor, acá sólo se le da el tono.
+  const polvo = polvoDeEstrellas(layers);
+  const stars = starsSheetAt(c, seconds, ventana, polvo);
   return {
     sky: { ...sky, transparent: false, base: VARA_GROUND_RGB, ground: VARA_GROUND_TONE },
     wash: { ...wash, transparent: true, base: VARA_GROUND_RGB, ground: VARA_GROUND_TONE },
     focusedWash: { ...desaturated(wash), transparent: true, base: VARA_GROUND_RGB, ground: VARA_GROUND_TONE },
+    stars: { ...stars, transparent: true, base: VARA_GROUND_RGB, ground: VARA_GROUND_TONE },
+    focusedStars: { ...desaturated(stars), transparent: true, base: VARA_GROUND_RGB, ground: VARA_GROUND_TONE },
     vignette: bakeVignette(layers.vignette, cols, rows, tinte.rgb),
     /** El ground que se pinta en este espacio: el del material teñido por el
      * clima. `base`/`ground` de las hojas siguen siendo la referencia del

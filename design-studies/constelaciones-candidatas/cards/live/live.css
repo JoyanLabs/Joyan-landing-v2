@@ -126,6 +126,19 @@ body {
 }
 .stage[data-focused='true'] .wash { opacity: 0.94; }
 
+/* La capa de estrellas: el polvo del modelo impreso con la escalera del material.
+   Vive en la cámara del cielo —el mismo paralaje 0,18 de la vara—, debajo de
+   `.lines` (que está en el escenario, por encima de la cámara entera). No lleva
+   ningún `filter`: la hoja llega horneada y el dither tiene que verse. */
+.stars {
+  position: absolute;
+  display: block;
+  z-index: 1;
+  pointer-events: none;
+  filter: none;
+  image-rendering: pixelated;
+}
+
 .vignette {
   position: absolute;
   inset: 0;

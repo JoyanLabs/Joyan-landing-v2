@@ -47,7 +47,7 @@
  */
 
 import { CARD, constellationFor, firstCatalogueId, validateCard } from '../data.mjs';
-import { BAKE, bakeLayers, dynamicWash } from './bake.mjs';
+import { BAKE, bakeLayers, dynamicStars, dynamicWash } from './bake.mjs';
 import { espacioPara, tieneEspacio } from './espacios.mjs';
 import {
   CYCLE_SECONDS, EMISSION_MS, FOCUS_ZOOM, FRAMES, NODE_PLANES, NODE_RATES, PARALLAX, RETURN_MS,
@@ -178,6 +178,11 @@ const sheet = (source) => {
 const skySheet = sheet(leaves.sky);
 const washSheet = sheet(leaves.wash);
 const focusedSheet = sheet(leaves.focusedWash);
+// La capa de estrellas: el polvo del modelo horneado por el motor de la vara, en
+// la retícula del lavado. La enfocada es la misma hoja con el 10 % hacia la luma
+// de la vara, el mismo tratamiento que recibe el lavado al enfocar.
+const starsSheet = sheet(leaves.stars);
+const focusedStarsSheet = sheet(leaves.focusedStars);
 /** La lámina del cuadro PEDIDO (`?frame=`): la atmósfera se hornea en ese
  * instante con la MISMA emisión que usa el worker (`dynamicWash`), así el cuadro
  * congelado enseña el instante que se pidió y no el de la pieza. Sin `frame` no
@@ -190,6 +195,15 @@ const frozenSheet = (() => {
   emission.update(frozenClock / 1000);
   return sheet(emission);
 })();
+/** La hoja de estrellas del cuadro pedido, con el MISMO titileo que usa el worker. */
+const frozenStars = (() => {
+  if (frozenClock === null) return null;
+  const stars = dynamicStars(data.constellation, {
+    cols: BAKE.washGrid[0], rows: BAKE.washGrid[1], cell: BAKE.washCell, ventana: espacio.ventana,
+  });
+  stars.update(frozenClock / 1000);
+  return sheet(stars);
+})();
 
 // ------------------------------------------------------------------- el DOM
 const stage = document.getElementById('stage');
@@ -197,6 +211,7 @@ const skyCamera = document.querySelector('.sky-camera');
 const washCamera = document.querySelector('.wash-camera');
 const skyCanvas = document.getElementById('sky');
 const washCanvas = document.getElementById('wash');
+const starsCanvas = document.getElementById('stars');
 const vignetteCanvas = document.getElementById('vignette');
 const linesSvg = document.getElementById('lines');
 const nodesSvg = document.getElementById('nodes');
@@ -222,6 +237,7 @@ function focusCopy(el) {
 const skyFocus = focusCopy(skyCanvas);
 const skyFocusCtx = skyFocus.getContext('2d', { alpha: false, willReadFrequently: true });
 const washCtx = washCanvas.getContext('2d');
+const starsCtx = starsCanvas.getContext('2d');
 const vignetteCtx = vignetteCanvas.getContext('2d');
 
 // La figura: enlaces y pulsos en una capa, nodos en otra. Las dos reciben la
@@ -429,6 +445,14 @@ function paintWash(source = frozenSheet ?? (active < 0 ? washSheet : focusedShee
   washCtx.drawImage(source, 8, 8, WORLD[0] * f.scale, WORLD[1] * f.scale);
 }
 
+/** La capa de estrellas, al destino entero: su hoja mide exactamente el cuadro de
+ * la figura, así que llega 1:1 y en (0,0) — ningún remuestreo que le quite el
+ * peldaño a los puntos. */
+function paintStars(source = frozenStars ?? (active < 0 ? starsSheet : focusedStarsSheet)) {
+  starsCtx.clearRect(0, 0, starsCanvas.width, starsCanvas.height);
+  starsCtx.drawImage(source, 0, 0);
+}
+
 /** El cometa: el sub-segmento del enlace, en fracciones 0..1, como en v1. */
 function pulsePath(link, from, to) {
   const [ax, ay] = localPoint(link.from);
@@ -526,7 +550,7 @@ function setOptics(to, instant = false) {
   const opacities = [skyFocus, washCanvas].map((el) => Number(getComputedStyle(el).opacity));
   animations.forEach((a) => a.cancel());
   stage.dataset.focused = String(active >= 0);
-  if (instant) paintWash();
+  if (instant) { paintWash(); paintStars(); }
   animations = [skyFocus, washCanvas].flatMap((el, i) => {
     const rate = i ? PARALLAX.wash : PARALLAX.sky;
     const from = layerCamera(rate);
@@ -590,9 +614,11 @@ function animateEmission() {
       if (message.generation === generation && canRun()) {
         const paintStart = performance.now();
         paintWash(message.bitmap);
+        paintStars(message.stars);
         emissionPaint = performance.now() - paintStart;
       }
       message.bitmap.close();
+      message.stars.close();
     };
     worker.onerror = () => {
       busy = false;
@@ -743,6 +769,7 @@ function seekFocus(index, p = 0.5) {
   skyFocus.style.opacity = String(0.5 * e);
   washCanvas.style.opacity = String(1 - 0.06 * e);
   paintWash(frozenSheet ?? (e > 0.02 ? focusedSheet : washSheet));
+  paintStars(frozenStars ?? (e > 0.02 ? focusedStarsSheet : starsSheet));
   paint();
 }
 
@@ -758,6 +785,16 @@ function rebuild() {
   washCanvas.style.height = `${washCanvas.height}px`;
   washCanvas.style.left = `${f.x - 8}px`;
   washCanvas.style.top = `${f.y - 8}px`;
+  // La hoja de estrellas cubre el cuadro de la figura: su retícula es la del
+  // lavado (480 × 300 a celda 3) y no lleva guarda, así que el destino es el
+  // cuadro entero, sin escala.
+  starsCanvas.width = Math.round(WORLD[0] * f.scale);
+  starsCanvas.height = Math.round(WORLD[1] * f.scale);
+  starsCanvas.style.width = `${starsCanvas.width}px`;
+  starsCanvas.style.height = `${starsCanvas.height}px`;
+  starsCanvas.style.left = `${f.x}px`;
+  starsCanvas.style.top = `${f.y}px`;
+  paintStars();
   paintWash();
   vignetteCanvas.width = leaves.vignette.width;
   vignetteCanvas.height = leaves.vignette.height;
@@ -893,6 +930,7 @@ const live = {
       sky: read(skyCanvas),
       skyFocus: read(skyFocus),
       wash: read(washCanvas),
+      stars: read(starsCanvas),
       figure: { transform: figure.getAttribute('transform') },
       near: { transform: near.getAttribute('transform') },
       planes: Object.fromEntries(NODE_PLANES.map((name) => [name, {
@@ -963,10 +1001,17 @@ const live = {
         histogram: leaves.wash.histogram,
       },
       focusedWash: { width: leaves.focusedWash.width, height: leaves.focusedWash.height, desaturate: BAKE.desaturate },
+      stars: {
+        width: leaves.stars.width, height: leaves.stars.height, cell: BAKE.washCell,
+        cols: BAKE.washGrid[0], rows: BAKE.washGrid[1], transparent: true,
+        steps: leaves.stars.steps.reduce((count, step) => count + (step > 0 ? 1 : 0), 0),
+        histogram: leaves.stars.histogram,
+      },
       ink: {
         hex: INK,
         inSky: countInk(leaves.sky.pixels),
         inWash: countInk(leaves.wash.pixels),
+        inStars: countInk(leaves.stars.pixels),
       },
     };
   },
@@ -977,6 +1022,7 @@ const live = {
       sky: await digest(leaves.sky.pixels),
       wash: await digest(leaves.wash.pixels),
       focusedWash: await digest(leaves.focusedWash.pixels),
+      stars: await digest(leaves.stars.pixels),
       vignette: await digest(leaves.vignette.pixels),
     };
   },

@@ -12,12 +12,15 @@
  * reenviarla por mensaje construiría una constelación nueva cada 83 ms.
  */
 
-import { dynamicWash } from './bake.mjs';
+import { dynamicStars, dynamicWash } from './bake.mjs';
 
 let material = null;
+let stars = null;
 let key = null;
 let canvas = null;
 let context = null;
+let starsCanvas = null;
+let starsContext = null;
 
 self.onmessage = ({ data }) => {
   const started = performance.now();
@@ -27,12 +30,23 @@ self.onmessage = ({ data }) => {
   const clave = `${data.id}:${data.ventana ? `${data.ventana.x},${data.ventana.y}` : '0,0'}`;
   if (!material || key !== clave) {
     material = dynamicWash(data.constellation, { ...data.grid, ventana: data.ventana });
+    // La capa de estrellas va en el MISMO worker y al mismo ritmo que el lavado:
+    // su retícula es la del lavado y su ventana la del espacio, así que las dos
+    // hojas animadas de la escena llegan del mismo cuadro del reloj.
+    stars = dynamicStars(data.constellation, { ...data.grid, ventana: data.ventana });
     key = clave;
     canvas = new OffscreenCanvas(material.width, material.height);
     context = canvas.getContext('2d');
+    starsCanvas = new OffscreenCanvas(stars.width, stars.height);
+    starsContext = starsCanvas.getContext('2d');
   }
   material.update(data.seconds, data.focused);
+  stars.update(data.seconds, data.focused);
   context.putImageData(new ImageData(material.pixels, material.width, material.height), 0, 0);
+  starsContext.putImageData(new ImageData(stars.pixels, stars.width, stars.height), 0, 0);
   const bitmap = canvas.transferToImageBitmap();
-  self.postMessage({ bitmap, generation: data.generation, cost: performance.now() - started }, [bitmap]);
+  const starsBitmap = starsCanvas.transferToImageBitmap();
+  self.postMessage({
+    bitmap, stars: starsBitmap, generation: data.generation, cost: performance.now() - started,
+  }, [bitmap, starsBitmap]);
 };

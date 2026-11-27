@@ -115,7 +115,9 @@ import { fileURLToPath } from 'node:url';
 import { chromium } from '/home/joshrm/.cache/joyan-motion/node_modules/playwright/index.mjs';
 import sharp from 'sharp';
 import { CARD, constellationFor } from '../../design-studies/constelaciones-candidatas/cards/data.mjs';
-import { BAKE, bakeLayers, dynamicWash, stillIndex } from '../../design-studies/constelaciones-candidatas/cards/live/bake.mjs';
+import {
+  BAKE, bakeLayers, dynamicStars, dynamicWash, stillIndex, starsSheetAt,
+} from '../../design-studies/constelaciones-candidatas/cards/live/bake.mjs';
 import { stillSeconds } from '../../design-studies/constelaciones-candidatas/cards/live/depth.mjs';
 import {
   SKY_CROP, WINDOW, compareNebula, coverageOf, densestWindow, grainOf, ourBandLevels, ourBandTone,
@@ -458,7 +460,15 @@ const farNode = (page, avoid) => page.evaluate((skip) => {
 }, avoid);
 const nodeScreen = (page, index) => page.evaluate((i) => window.__live.nodes[i].screen, index);
 const isolate = (page, { planes = [], hide = [] } = {}) => page.evaluate((options) => {
-  const nothing = ['#sky', '.sky.focus-copy', '#wash', '#vignette', '.copy', '.series', '.credit', '.hint', '.utility', '#lines'];
+  // Todo lo que NO es el plano de nodos que se está aislando. `#stars` está acá
+  // por la misma razón que `#sky`: la capa de estrellas vive en `.sky-camera`,
+  // con el paralaje del cielo (0,18), y no pertenece a ningún `[data-node-plane]`.
+  // Dejarla en el cuadro medía otra cosa que la que este caso declara: sus puntos
+  // están horneados y no llevan `filter` (la regla de la casa, BAKE.blurMaxPx),
+  // así que el `blur(0,8px)` de la hoja vectorial no los toca y su energía de alta
+  // frecuencia — 205 de los 210 de varianza medidos — diluía la caída del plano.
+  // El piso del caso (≥ 0,10) no se tocó: se completó el aislamiento.
+  const nothing = ['#sky', '#stars', '.sky.focus-copy', '#wash', '#vignette', '.copy', '.series', '.credit', '.hint', '.utility', '#lines'];
   for (const selector of [...nothing, ...options.hide]) {
     for (const el of document.querySelectorAll(selector)) el.style.visibility = 'hidden';
   }
@@ -499,7 +509,7 @@ try {
   const runB = await capture(resolve(scratch, 'b.png'));
   const leavesA = runA.summary?.live?.hashes;
   const leavesB = runB.summary?.live?.hashes;
-  const leafKeys = ['sky', 'wash', 'focusedWash', 'vignette'];
+  const leafKeys = ['sky', 'wash', 'focusedWash', 'stars', 'vignette'];
   const leavesSame = Boolean(leavesA && leavesB)
     && leafKeys.every((key) => leavesA[key] === leavesB[key]);
   const shotA = runA.summary ? await readFile(resolve(scratch, 'a.png')) : null;
@@ -1384,6 +1394,65 @@ try {
     + `${espacioPara(PRIMARY).ventana.x},${espacioPara(PRIMARY).ventana.y} · ${huellaLavado.tinta} px pintados en `
     + `${huellaLavado.filas} filas, la más profunda y=${huellaLavado.fondo} · un recorrido en filas de celdas `
     + `cortaba el cuadro en y=298`);
+
+  // ------------------------- a · la lámina de estrellas y el cuadro de 12 Hz son el mismo material
+  // `desplazarHoja` es quien monta el cuadro del worker. Tuvo dos defectos reales:
+  // recorrer `rows` (filas de celdas) escribiendo en `y * rowBytes` (filas de
+  // píxeles) deja la hoja sólo en el tercio de arriba, y leer siempre la primera
+  // fila de la celda origen repite esa fila tres veces, que es desalinear la
+  // máscara del peldaño. En una captura `still=1` nada de esto se ve porque el
+  // worker no corre, así que la prueba es contra la lámina horneada del MISMO
+  // instante y de la MISMA ventana: mismo material desplazado igual, o falla.
+  const ventanaDelEspacio = espacioPara(PRIMARY).ventana;
+  const hojaEstrellas = starsSheetAt(catalogue, stillSeconds(), ventanaDelEspacio);
+  const cuadroEstrellas = dynamicStars(catalogue, { ventana: ventanaDelEspacio }).update(stillSeconds(), false);
+  const huellaDe = (hoja) => {
+    let tinta = 0; let filas = 0; let fondo = -1;
+    for (let y = 0; y < hoja.height; y += 1) {
+      let pintada = false;
+      for (let x = 0; x < hoja.width; x += 1) {
+        if (hoja.pixels[(y * hoja.width + x) * 4 + 3] > 0) { tinta += 1; pintada = true; }
+      }
+      if (pintada) { filas += 1; fondo = y; }
+    }
+    return { tinta, filas, fondo };
+  };
+  const huellaHoja = huellaDe(hojaEstrellas);
+  const huellaCuadro = huellaDe(cuadroEstrellas);
+  // Dónde hay alfa tiene que haber el MISMO color: una celda con alfa 0 no se
+  // pinta, así que su RGB no es materia (y difiere entre la LUT horneada y la del
+  // worker sin que nadie lo vea). La máscara y el color visible, en cambio, tienen
+  // que coincidir píxel a píxel.
+  let pxDistintos = 0; let alfaDistinto = 0; let rgbDistintoVisibles = 0;
+  for (let px = 0; px < hojaEstrellas.width * hojaEstrellas.height; px += 1) {
+    const atAlfa = px * 4 + 3;
+    if (hojaEstrellas.pixels[atAlfa] !== cuadroEstrellas.pixels[atAlfa]) {
+      pxDistintos += 1;
+      alfaDistinto = Math.max(alfaDistinto, Math.abs(hojaEstrellas.pixels[atAlfa] - cuadroEstrellas.pixels[atAlfa]));
+      continue;
+    }
+    if (hojaEstrellas.pixels[atAlfa] === 0) continue;
+    for (let canal = 0; canal < 3; canal += 1) {
+      if (hojaEstrellas.pixels[px * 4 + canal] !== cuadroEstrellas.pixels[px * 4 + canal]) {
+        rgbDistintoVisibles += 1;
+        break;
+      }
+    }
+  }
+  check('a', 'la lámina de estrellas y el cuadro de 12 Hz son el mismo material desplazado igual',
+    hojaEstrellas.width === cuadroEstrellas.width && hojaEstrellas.height === cuadroEstrellas.height
+    && pxDistintos === 0
+    && rgbDistintoVisibles === 0
+    && huellaHoja.tinta > 0
+    && huellaHoja.tinta === huellaCuadro.tinta
+    && huellaHoja.filas === huellaCuadro.filas
+    && huellaHoja.fondo === huellaCuadro.fondo,
+    `estrellas ${cuadroEstrellas.width}×${cuadroEstrellas.height} con la ventana `
+    + `${ventanaDelEspacio.x},${ventanaDelEspacio.y} · ${pxDistintos} px con alfa distinto (±${alfaDistinto}) y `
+    + `${rgbDistintoVisibles} visibles con color distinto · `
+    + `hoja ${huellaHoja.tinta} px en ${huellaHoja.filas} filas hasta y=${huellaHoja.fondo} · cuadro `
+    + `${huellaCuadro.tinta} px en ${huellaCuadro.filas} filas hasta y=${huellaCuadro.fondo} · un recorrido `
+    + `en filas de celdas dejaría el cuadro sólo en el tercio de arriba`);
 
   // ------------------------------------------------------------- apoyo
   // La emisión de reposo: 12 Hz declarados (83,3 ms) en un worker, y la cámara
