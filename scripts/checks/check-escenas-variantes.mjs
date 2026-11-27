@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * LOS ESPACIOS — la misma plantilla, seis cielos distintos, medido.
+ * LOS ESPACIOS — la misma plantilla, un cielo distinto por espacio declarado, medido.
  * ============================================================================
  * `docs/PROCESO-ESCENAS.md` §Validación de la dirección aprueba la escena viva
  * con el material de v1 y deja el camino: la escena es una PLANTILLA con
@@ -38,7 +38,7 @@
  *     la ventana y el clima del registro, no tiene errores de consola, y todos
  *     sus nodos caen en pantalla.
  *   6 LA FAMILIA SIGUE SIENDO LA MISMA
- *     la escalera de peldaños que usan las hojas es idéntica en los seis
+ *     la escalera de peldaños que usan las hojas es idéntica en todos los declarados
  *     espacios y en el encuadre de la vara, las paradas del lavado son LAS
  *     MISMAS y ningún cielo trae un color fuera del rango que el material
  *     produce en su propio encuadre. Es lo que se puede exigir sin ojos: el
@@ -195,7 +195,7 @@ export async function campoCompuesto(leaves) {
 }
 
 /** Todo lo que el chequeo mide de un espacio, en un solo horneado. Se guarda por
- * (id, ventana, clima): los mismos seis espacios se vuelven a pedir caso a caso. */
+ * (id, ventana, clima): los mismos espacios declarados se vuelven a pedir caso a caso. */
 const medidasCache = new Map();
 async function medida(id, espacio) {
   const key = `${id}|${espacio.ventana?.x},${espacio.ventana?.y}|${espacio.clima ?? 'sin clima'}`;
@@ -332,8 +332,8 @@ check('2 · dos espacios distintos producen cielos recortados distintos', async 
   };
 });
 
-check('2b · la misma figura con seis ventanas da seis cielos distintos', async () => {
-  // El control que quita el confundo: si las seis láminas se midieran sobre seis
+check('2b · la misma figura con las ventanas declaradas da cielos distintos', async () => {
+  // El control que quita el confundo: si las láminas se midieran todas sobre la
   // figuras distintas, una diferencia de hash no probaría nada del encuadre. acá
   // el id es SIEMPRE el mismo y lo único que cambia es la ventana del espacio.
   const filas = await Promise.all(IDS_ESPACIOS.map((space) => medida(ID_DEFECTO, ESPACIOS[space])));
@@ -352,7 +352,7 @@ check('2b · la misma figura con seis ventanas da seis cielos distintos', async 
     pass: fallos.length === 0,
     detail: fallos.length
       ? fallos.join(' | ')
-      : `${ID_DEFECTO} con las seis ventanas declaradas: ${hashes.size} sha256 distintos del cielo recortado, ninguno igual al del encuadre de la vara`,
+      : `${ID_DEFECTO} con las ${IDS_ESPACIOS.length} ventanas declaradas: ${hashes.size} sha256 distintos del cielo recortado, ninguno igual al del encuadre de la vara`,
   };
 });
 
@@ -586,7 +586,7 @@ check('6 · la receta del material no cambió: la misma escalera y las mismas pa
     pass: fallos.length === 0,
     detail: fallos.length
       ? fallos.join(' | ')
-      : `escalera intacta: cielo peldaños [${lista(base.peldanos.cielo)}] y lavado [${lista(base.peldanos.lavado)}] en los seis espacios · `
+      : `escalera intacta: cielo peldaños [${lista(base.peldanos.cielo)}] y lavado [${lista(base.peldanos.lavado)}] en los ${IDS_ESPACIOS.length} espacios · `
         + `las ${base.colores.lavado.length} paradas del lavado son LAS MISMAS en los siete horneados · el cielo usa `
         + `${rows.map((row) => row.colores.cielo.length).join('/')} paradas contra ${base.colores.cielo.length} de la vara y todas están en las `
         + `${material.size} que el material puede pintar en su hoja`,

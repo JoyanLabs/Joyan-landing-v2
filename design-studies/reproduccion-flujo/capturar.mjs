@@ -18,7 +18,10 @@
  *   --node     índice del nodo a enfocar (defecto: el primer nodo del plano near,
  *              la misma regla que usa `cards/live/capture.mjs`)
  *   --id       el id del catálogo (defecto Boo)
- *   --no-shim  abre la escena sin enganchar el espacio (el encuadre de la casa)
+ *   --no-shim  abre la escena con el registro de la casa tal cual (hoy eso YA no
+ *              es «sin espacio»: la casa tiene la entrada de este id)
+ *   --sin-espacio   abre el mismo id con el registro de la casa MENOS su entrada,
+ *              o sea heredando `ESPACIO_DEFECTO`: el contrafáctico honesto
  *   --width    ancho del viewport; 1440 es la pieza. 390 sirve para la verificación
  *              «la figura se lee a 390» de la etapa 1.
  *   --downscale  reduce el PNG a este ancho con el navegador ya a 1440 (la otra
@@ -53,6 +56,10 @@ const base = flag('base', 'http://127.0.0.1:4403/design-studies/constelaciones-c
 const viewportWidth = Number(flag('width', CARD.width));
 const downscale = flag('downscale', null);
 const useShim = !has('no-shim');
+const SIN_ESPACIO = has('sin-espacio');
+/** Qué módulo hace de `espacios.mjs`: el espejo del estudio, el espejo sin la
+ * entrada de este id, o el registro real de la casa. */
+const MODULO_REGISTRO = useShim ? (SIN_ESPACIO ? 'espacios-sin-espacio.mjs' : 'espacios-shim.mjs') : null;
 
 const data = constellationFor(ID);
 const counted = data.constellation.nodes.length;
@@ -70,7 +77,9 @@ if (!Number.isInteger(node) || node < 0 || node >= counted) {
 // La URL del registro que la página va a pedir es la de su propio directorio;
 // el módulo que la sustituye es el de este estudio.
 const REGISTRO = new URL('espacios.mjs', base).pathname;
-const SHIM = await (await import('node:fs/promises')).readFile(resolve(here, 'escena', 'espacios-shim.mjs'), 'utf8');
+const SHIM = MODULO_REGISTRO
+  ? await (await import('node:fs/promises')).readFile(resolve(here, 'escena', MODULO_REGISTRO), 'utf8')
+  : null;
 
 const started = Date.now();
 const errors = [];
@@ -140,7 +149,8 @@ try {
     id: ID,
     state,
     node,
-    shim: useShim,
+    shim: MODULO_REGISTRO,
+    sinEspacio: SIN_ESPACIO,
     out,
     viewport: [viewportWidth, Math.round((viewportWidth * CARD.height) / CARD.width)],
     bytes: bytes.length,

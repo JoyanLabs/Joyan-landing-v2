@@ -5,66 +5,66 @@
     "id": "Boo",
     "nombre": "el surco",
     "ventana": {
-      "x": 124,
-      "y": -84
+      "x": -132,
+      "y": 0
     }
   },
   "bandaCentroCuadro": {
-    "x": 570,
-    "y": 543
+    "x": 1068,
+    "y": 386
   },
   "recorte": {
-    "left": 450,
-    "top": 463,
+    "left": 948,
+    "top": 306,
     "width": 240,
     "height": 160,
     "zoom": 2
   },
-  "coloresDistintos": 35,
+  "coloresDistintos": 1049,
   "coloresMasFrecuentes": [
     {
       "rgb": "6,11,13",
-      "pct": 67.43
+      "pct": 33.73
     },
     {
-      "rgb": "26,55,66",
-      "pct": 6.35
+      "rgb": "5,10,12",
+      "pct": 17.16
     },
     {
       "rgb": "13,26,31",
-      "pct": 6.32
+      "pct": 4.76
     },
     {
-      "rgb": "10,19,23",
-      "pct": 3.75
-    },
-    {
-      "rgb": "18,36,43",
-      "pct": 3.75
-    },
-    {
-      "rgb": "36,76,91",
-      "pct": 2.33
+      "rgb": "26,55,66",
+      "pct": 4.71
     },
     {
       "rgb": "8,14,17",
-      "pct": 1.52
+      "pct": 3.28
     },
     {
       "rgb": "7,13,16",
-      "pct": 1.13
+      "pct": 3.23
+    },
+    {
+      "rgb": "12,25,30",
+      "pct": 3.1
+    },
+    {
+      "rgb": "52,110,123",
+      "pct": 2.5
     }
   ],
-  "tintaPct": 3.33,
+  "tintaPct": 6.51,
   "peldanosCielo": "0/1/2/3",
   "comparacion": {
     "archivo": "/home/joshrm/Proyectos/Joyan-landing-v2/design-studies/reproduccion-flujo/capturas/banda-2x-comparacion.png",
-    "izquierda": "Boo · el surco · ventana 124,-84 · recorte 450,463",
+    "izquierda": "Boo · el surco · ventana -132,0 · recorte 948,306",
     "derecha": "Ori · la ribera · ventana -40,-20 · recorte 772,327",
     "capturaDerecha": "/home/joshrm/Proyectos/Joyan-landing-v2/design-studies/constelaciones-candidatas/cards/capturas/espacios/01-Ori-la-ribera.png",
     "estadisticosIzquierda": {
-      "coloresDistintos": 23,
-      "tintaPct": 3.31,
+      "coloresDistintos": 20,
+      "tintaPct": 5.9,
       "masFrecuente": "6,11,13"
     },
     "estadisticosDerecha": {

@@ -348,10 +348,88 @@ ejecutar su propia etapa 7.
 ## 7 · Regenerar
 
 ```bash
-timeout 180 node design-studies/reproduccion-flujo/producir.mjs Boo   # 10 pasos, ~27 s
+timeout 180 node design-studies/reproduccion-flujo/producir.mjs Boo   # 10 pasos, ~26 s
 timeout 180 node design-studies/reproduccion-flujo/medir-espacio.mjs --id Boo --clima '#1B2118' \
-  --candidatos "124,-84;116,-84;132,-72"                              # barrido de ventanas
+  --candidatos "-132,0;-140,0;-136,0;-128,0;-132,-16;-132,8"          # las finalistas de la corrección
+timeout 180 node design-studies/reproduccion-flujo/medir-espacio.mjs --id Boo --clima '#1B2118' \
+  --grilla -140,-88,140,88,24 --sin-clima --compact                   # la criba del dominio entero
 ```
 
 `evidencia/` y `mediciones.json` son la salida de la última corrida; nada de esto toca los verificadores ni el
 banco, y nada está commiteado.
+
+---
+
+## 8 · Corrección de la ventana tras el veredicto (2026-11-26)
+
+El §6 dejó dos cosas para el ojo de la dirección y el ojo las rechazó: el **tercio derecho del cuadro estaba
+muerto** (la figura entera flotaba sobre negro), la **banda estaba flaca en su propio pico**, y en foco la
+cabeza del cometa se recortaba contra el borde superior. La recomendación fue mover la ventana y rehornear,
+sin tocar el clima ni el material. Así se hizo.
+
+**El instrumento tuvo que crecer para poder medir la queja.** `medir-espacio.mjs` ya decía dónde estaba la
+banda, el campo y la separación; ahora dice además, sobre el mismo horneado y con la tinta de la casa
+(`max(0,(luma−13)/(255−13))`):
+
+* **campo del tercio derecho**: tinta del recorte x 70–95 % × y 12–86 % del cuadro sobre el **fondo compuesto**
+  (la figura no puede taparse su propio vacío). La barra no es un número inventado: es **lo que logra Ori en el
+  mismo recorte, medido en la misma corrida**;
+* **banda detrás de la figura**: el bolsillo es `FIGURA` de `cards/data.mjs` (x 0,50–0,96 · y 0,12–0,86). Se pide
+  el centro de la banda dentro y al menos la mitad de la región de banda dentro;
+* **banda en su pico**: el recorte 240 × 160 centrado en la banda, medido sobre la **lámina** del cielo (lámina
+  contra lámina, la convención de `cards/live/nebula-compare.mjs`), con la barra de Ori otra vez.
+
+**Barrido, no gusto:** 202 ventanas del dominio completo (±140 × ±88 a paso 24, refinado a paso 8, seis
+finalistas con el Δ del clima medido). El dominio derecho de la hoja (x ≥ 4) **no llega** a la barra de Ori en
+ningún encuadre — ahí la vara no tiene masa que dar —; la familia que cumple está en x ≈ −140…−92. Elegida
+**−132, 0**, que es la que queda más holgada de separación sin apoyarse en el límite del overscan.
+
+| magnitud (mismo instrumento) | 124,−84 (rechazada) | **−132, 0 (registrada)** | barra: Ori en el mismo recorte |
+|---|---|---|---|
+| centro de banda | 0,393 / 0,604 · fuera del bolsillo | **0,737 / 0,432 · dentro** | 0,612 / 0,457 |
+| región de banda detrás de la figura | 0,30 | **0,89** | 0,74 |
+| tinta del tercio derecho (x 70–95 %) | 0,28 % | **1,58 %** | 1,09 % |
+| tinta del recorte 240 × 160 de la banda (lámina) | 3,35 % | **5,88 %** | 5,34 % |
+| campo compuesto | 4,56 % | **4,49 %** (el más bajo de los siete, dentro de 4–6) | 4,65 % |
+| Δ del clima tomado solo | 0,91 % | **0,93 %** | 1,26 % |
+| banda registrada más cercana | 250 px (Lyr) | **139 px (Sco)** · 137 px con el caso 2c de la casa | cota 48 px |
+| peldaños del cielo | 0/1/2/3 | **0/1/2/3** | 0/1/2/3 |
+
+Con el instrumento de la etapa 7, la estructura del campo de la escena corregida mide **banda dentro 1,000 ·
+campo afuera 0,099 · separación 10,1×**, o sea más limpio que la vara con el mismo instrumento (1,000 / 0,117 /
+8,5×), y `recorte-banda.mjs` sobre la captura devuelve **6,51 % de tinta contra 5,24 % de Ori** en su propio
+recorte. Reproducibilidad byte a byte entre dos procesos: sigue. El contrafáctico (`--sin-espacio`, el mismo id
+sin su entrada en el registro) da otro PNG, así que el espacio sigue estando en la escena.
+
+**Veredicto visual del que escribe, que ahora sí recibe las imágenes.** Miradas contra las seis de
+`cards/capturas/espacios/`: **el tercio derecho está vivo** —la banda entra desde la derecha, cruza por detrás
+de la figura y sigue iluminada hasta el borde, con el bolón de polvo del extremo derecho—, y el grano es de la
+misma familia que Ori y Sco: puntos de la retícula, mismo cian sobre el suelo, mismo peldañeado en el 2×.
+Pasa como séptima. Lo que sigue distinto, y no es un defecto: la banda de Boo es una **cinta más angosta** que
+la sábana de Ori o la mitad cargada de Sco, y el bolsillo izquierdo de la copia queda un poco más vacío (de ah
+el 4,49 %, el más bajo de los siete).
+
+**Lo que NO arregla mover la ventana: la cabeza recortada en foco.** Es forma de la figura y cámara de foco, no
+encuadre del fondo, y está medido en los dos sentidos. La cámara de foco de `depth.mjs` aplica
+`translate(−111,23 −47,94) scale(1,28)`; el nodo de la cabeza (índice 11, plano near) pasa de y = 128,0 px en
+reposo a 74,0 en mitad y **20,0 en foco**, y su halo (círculo `glow`) queda con el borde superior del bounding
+box en **−9,2 px**: el halo se recorta 9 px contra el borde (el núcleo y el anillo entran enteros). Abriendo el
+mismo id **con** y **sin** espacio, las coordenadas de los doce nodos y el `transform` de la figura salen
+**idénticas**, y `espacio` no entra en más sitio que `bakeLayers`, la ventana del lavado y el reporte
+(`cards/live/live.mjs:163-188`). No se forzó: mover el fondo no mueve la figura. Si la dirección quiere que la
+cabeza respire en foco, la palanca es la cámara de foco (`depth.mjs`) o el bolsillo de la figura
+(`FIGURA.y0` en `cards/data.mjs`), y las dos son del banco, no de este estudio.
+
+**Qué tocó esta corrección.** El registro de la casa (`cards/live/espacios.mjs`, entrada `Boo`: ventana nueva y
+comentario de medición; el clima `#1B2118` y la receta del material, intactos) y cuatro archivos de este
+directorio: `medir-espacio.mjs` (los tres criterios nuevos, `--grilla`, `--sin-clima`, `--compact`),
+`espacio.mjs` (espejo de la entrada de la casa: ahora **lanza si el registro y el estudio discrepan**, antes
+lanzaba si el id ya estaba declarado, que es justo lo que dejó de ser cierto cuando la declaración viajó),
+`capturar.mjs` + `escena/espacios-sin-espacio.mjs` (el contrafáctico honesto: con la entrada en la casa,
+`--no-shim` ya no significaba «sin espacio») y `verificar.mjs` (las filas de la rejilla las fija la rejilla:
+con siete espacios son tres, no dos).
+
+**Verificadores de la casa con esto arriba:** `check-escenas-variantes` **11/11** y `check-cards-live` **26/26**.
+Los dos textos que aún dicen «seis» dentro de `scripts/checks/check-escenas-variantes.mjs` (el nombre del caso
+2b y el detalle del caso 6) son prosa del informe, no cotas: no cambian ningún umbral y están fuera de la
+superficie que esta corrección tenía permitida.

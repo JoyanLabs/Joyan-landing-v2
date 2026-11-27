@@ -1,0 +1,781 @@
+bake: BAND_EVENT apagado sobre el material importado. El camino del evento del modelo (a lo largo del lance, estela 0,11, σ 0,018) sólo cae sobre la banda del material en 21 de 61 muestras (35 %): no tiene anclaje. La masa que viaja del material importado recorre 650 celdas por ciclo (69 posiciones) y la mide el caso n; la luz que viaja por la figura es la traza aprobada de link-behaviours.
+## referencia · los 6 espacios registrados (Ori, Lyr, Cru, Sge, Cyg, Sco) · se excluye de la separación: Boo
+   barra de campo en el tercio derecho y de tinta de banda: LO QUE LOGRA Ori en el mismo recorte, medido acá
+  Ori  la ribera      ventana  -40, -20 · banda (0.612, 0.457) · trasFigura 0.74* · tercio der. tinta 1.09 % · banda 240×160 tinta 5.34 % · campo 4.65 % · Δ clima 1.26 %
+  Lyr  la bóveda      ventana   28, -56 · banda (0.561, 0.534) · trasFigura 0.52* · tercio der. tinta 0.74 % · banda 240×160 tinta 4.00 % · campo 4.66 % · Δ clima 0.67 %
+  Cru  el sur bajo    ventana  -88,  36 · banda (0.687, 0.284) · trasFigura 0.80* · tercio der. tinta 1.21 % · banda 240×160 tinta 5.75 % · campo 4.57 % · Δ clima 1.30 %
+  Sge  el tiro corto  ventana   96,  12 · banda (0.385, 0.314) · trasFigura 0.21  · tercio der. tinta 0.04 % · banda 240×160 tinta 4.32 % · campo 4.58 % · Δ clima 0.76 %
+  Cyg  la corriente   ventana   48,  60 · banda (0.425, 0.193) · trasFigura 0.09  · tercio der. tinta 0.05 % · banda 240×160 tinta 5.48 % · campo 4.52 % · Δ clima 1.26 %
+  Sco  el polvo       ventana -108, -48 · banda (0.708, 0.579) · trasFigura 0.86* · tercio der. tinta 1.41 % · banda 240×160 tinta 5.90 % · campo 4.53 % · Δ clima 0.74 %
+
+   barra (Ori, la ribera, ventana -40,-20): tercio derecho 1.09 % · recorte de banda 5.34 %
+   la figura vive en FIGURA x 0.5–0.96 · y 0.12–0.86 (cards/data.mjs): «detrás de la figura» es eso, no un gusto
+
+## candidatas para Boo
+  ventana -132,   0 · banda (0.737, 0.432) · predicción ±465 px · más cerca de Sco a 139 px · trasFigura 0.89* · tercio der. 1.58 %✓ · banda 5.88 %✓ · campo 4.49 % · Δ 0.93 % · PASA TODO
+  ventana -140,   0 · banda (0.749, 0.433) · predicción ±447 px · más cerca de Sco a 144 px · trasFigura 0.87* · tercio der. 1.59 %✓ · banda 5.84 %✓ · campo 4.48 % · Δ 0.93 % · PASA TODO
+  ventana -136,   0 · banda (0.746, 0.431) · predicción ±405 px · más cerca de Sco a 144 px · trasFigura 0.88* · tercio der. 1.59 %✓ · banda 5.88 %✓ · campo 4.49 % · Δ 0.93 % · PASA TODO
+  ventana -128,   0 · banda (0.730, 0.431) · predicción ±432 px · más cerca de Sco a 137 px · trasFigura 0.91* · tercio der. 1.56 %✓ · banda 5.89 %✓ · campo 4.50 % · Δ 0.93 % · PASA TODO
+  ventana -132, -16 · banda (0.736, 0.485) · predicción ±437 px · más cerca de Sco a  94 px · trasFigura 0.89* · tercio der. 1.58 %✓ · banda 5.84 %✓ · campo 4.50 % · Δ 0.93 % · PASA TODO
+  ventana -132,   8 · banda (0.734, 0.406) · predicción ±431 px · más cerca de Cru a 129 px · trasFigura 0.89* · tercio der. 1.56 %✓ · banda 5.87 %✓ · campo 4.49 % · Δ 0.93 % · PASA TODO
+
+## ranking (criterio 1 primero, luego campo en el tercio derecho)
+  TODO C1:sí · -140,   0 · tercio 1.59 % · banda 5.84 % · campo 4.48 % · sep 144 px · Δ 0.93
+  TODO C1:sí · -136,   0 · tercio 1.59 % · banda 5.88 % · campo 4.49 % · sep 144 px · Δ 0.93
+  TODO C1:sí · -132,   0 · tercio 1.58 % · banda 5.88 % · campo 4.49 % · sep 139 px · Δ 0.93
+  TODO C1:sí · -132, -16 · tercio 1.58 % · banda 5.84 % · campo 4.50 % · sep 94 px · Δ 0.93
+  TODO C1:sí · -128,   0 · tercio 1.56 % · banda 5.89 % · campo 4.50 % · sep 137 px · Δ 0.93
+  TODO C1:sí · -132,   8 · tercio 1.56 % · banda 5.87 % · campo 4.49 % · sep 129 px · Δ 0.93
+{
+  "id": "Boo",
+  "clima": "#1B2118",
+  "barra": {
+    "id": "Ori",
+    "ventana": {
+      "x": -40,
+      "y": -20
+    },
+    "tercioDerechoPct": 1.09,
+    "recorteBandaPct": 5.34,
+    "instrumento": "tinta de la casa max(0,(luma-13)/(255-13)) sobre el fondo compuesto; recorte de banda sobre la lámina",
+    "tercioRecorte": {
+      "x0": 0.7,
+      "x1": 0.95,
+      "y0": 0.12,
+      "y1": 0.86
+    },
+    "bolsilloFigura": {
+      "x0": 0.5,
+      "y0": 0.12,
+      "x1": 0.96,
+      "y1": 0.86
+    },
+    "cotas": {
+      "campo": [
+        4,
+        6
+      ],
+      "separacionPx": 48,
+      "deltaClimaPct": 6,
+      "bandaDentroMin": 0.5
+    }
+  },
+  "registradas": [
+    {
+      "id": "Ori",
+      "ventana": {
+        "x": -40,
+        "y": -20
+      },
+      "clima": "#0F2A31",
+      "bandaPrevista": {
+        "u": 0.533,
+        "v": 0.13
+      },
+      "banda": {
+        "u": 0.612,
+        "v": 0.457,
+        "celdas": 1448
+      },
+      "bandaTrasFigura": {
+        "bolsillo": [
+          0.5,
+          0.12,
+          0.96,
+          0.86
+        ],
+        "dentro": 0.737,
+        "centroDentro": true,
+        "pasa": true
+      },
+      "recorteBanda": {
+        "left": 761,
+        "top": 331,
+        "width": 240,
+        "height": 160,
+        "tintaPct": 5.34,
+        "coloresDistintos": 20
+      },
+      "tercioDerecho": {
+        "recorte": [
+          1008,
+          108,
+          360,
+          666
+        ],
+        "tintaPct": 1.09,
+        "meanPct": 4.9
+      },
+      "campoPct": 4.65,
+      "gridBanda": [
+        480,
+        300
+      ],
+      "deltaClimaPct": 1.26,
+      "peldanosCielo": "0/1/2/3"
+    },
+    {
+      "id": "Lyr",
+      "ventana": {
+        "x": 28,
+        "y": -56
+      },
+      "clima": "#101C2E",
+      "bandaPrevista": {
+        "u": 0.498,
+        "v": 0.129
+      },
+      "banda": {
+        "u": 0.561,
+        "v": 0.534,
+        "celdas": 653
+      },
+      "bandaTrasFigura": {
+        "bolsillo": [
+          0.5,
+          0.12,
+          0.96,
+          0.86
+        ],
+        "dentro": 0.515,
+        "centroDentro": true,
+        "pasa": true
+      },
+      "recorteBanda": {
+        "left": 688,
+        "top": 400,
+        "width": 240,
+        "height": 160,
+        "tintaPct": 4,
+        "coloresDistintos": 25
+      },
+      "tercioDerecho": {
+        "recorte": [
+          1008,
+          108,
+          360,
+          666
+        ],
+        "tintaPct": 0.74,
+        "meanPct": 4.48
+      },
+      "campoPct": 4.66,
+      "gridBanda": [
+        480,
+        300
+      ],
+      "deltaClimaPct": 0.67,
+      "peldanosCielo": "0/1/2/3"
+    },
+    {
+      "id": "Cru",
+      "ventana": {
+        "x": -88,
+        "y": 36
+      },
+      "clima": "#152420",
+      "bandaPrevista": {
+        "u": 0.533,
+        "v": 0.117
+      },
+      "banda": {
+        "u": 0.687,
+        "v": 0.284,
+        "celdas": 1313
+      },
+      "bandaTrasFigura": {
+        "bolsillo": [
+          0.5,
+          0.12,
+          0.96,
+          0.86
+        ],
+        "dentro": 0.795,
+        "centroDentro": true,
+        "pasa": true
+      },
+      "recorteBanda": {
+        "left": 870,
+        "top": 176,
+        "width": 240,
+        "height": 160,
+        "tintaPct": 5.75,
+        "coloresDistintos": 22
+      },
+      "tercioDerecho": {
+        "recorte": [
+          1008,
+          108,
+          360,
+          666
+        ],
+        "tintaPct": 1.21,
+        "meanPct": 5.04
+      },
+      "campoPct": 4.57,
+      "gridBanda": [
+        480,
+        300
+      ],
+      "deltaClimaPct": 1.3,
+      "peldanosCielo": "0/1/2/3"
+    },
+    {
+      "id": "Sge",
+      "ventana": {
+        "x": 96,
+        "y": 12
+      },
+      "clima": "#1D1B26",
+      "bandaPrevista": {
+        "u": 0.514,
+        "v": 0.132
+      },
+      "banda": {
+        "u": 0.385,
+        "v": 0.314,
+        "celdas": 1485
+      },
+      "bandaTrasFigura": {
+        "bolsillo": [
+          0.5,
+          0.12,
+          0.96,
+          0.86
+        ],
+        "dentro": 0.209,
+        "centroDentro": false,
+        "pasa": false
+      },
+      "recorteBanda": {
+        "left": 435,
+        "top": 203,
+        "width": 240,
+        "height": 160,
+        "tintaPct": 4.32,
+        "coloresDistintos": 23
+      },
+      "tercioDerecho": {
+        "recorte": [
+          1008,
+          108,
+          360,
+          666
+        ],
+        "tintaPct": 0.04,
+        "meanPct": 3.71
+      },
+      "campoPct": 4.58,
+      "gridBanda": [
+        480,
+        300
+      ],
+      "deltaClimaPct": 0.76,
+      "peldanosCielo": "0/1/2/3"
+    },
+    {
+      "id": "Cyg",
+      "ventana": {
+        "x": 48,
+        "y": 60
+      },
+      "clima": "#102A24",
+      "bandaPrevista": {
+        "u": 0.496,
+        "v": 0.119
+      },
+      "banda": {
+        "u": 0.425,
+        "v": 0.193,
+        "celdas": 1332
+      },
+      "bandaTrasFigura": {
+        "bolsillo": [
+          0.5,
+          0.12,
+          0.96,
+          0.86
+        ],
+        "dentro": 0.086,
+        "centroDentro": false,
+        "pasa": false
+      },
+      "recorteBanda": {
+        "left": 492,
+        "top": 94,
+        "width": 240,
+        "height": 160,
+        "tintaPct": 5.48,
+        "coloresDistintos": 20
+      },
+      "tercioDerecho": {
+        "recorte": [
+          1008,
+          108,
+          360,
+          666
+        ],
+        "tintaPct": 0.05,
+        "meanPct": 3.76
+      },
+      "campoPct": 4.52,
+      "gridBanda": [
+        480,
+        300
+      ],
+      "deltaClimaPct": 1.26,
+      "peldanosCielo": "0/1/2/3"
+    },
+    {
+      "id": "Sco",
+      "ventana": {
+        "x": -108,
+        "y": -48
+      },
+      "clima": "#211A16",
+      "bandaPrevista": {
+        "u": 0.482,
+        "v": 0.104
+      },
+      "banda": {
+        "u": 0.708,
+        "v": 0.579,
+        "celdas": 1230
+      },
+      "bandaTrasFigura": {
+        "bolsillo": [
+          0.5,
+          0.12,
+          0.96,
+          0.86
+        ],
+        "dentro": 0.859,
+        "centroDentro": true,
+        "pasa": true
+      },
+      "recorteBanda": {
+        "left": 900,
+        "top": 441,
+        "width": 240,
+        "height": 160,
+        "tintaPct": 5.9,
+        "coloresDistintos": 20
+      },
+      "tercioDerecho": {
+        "recorte": [
+          1008,
+          108,
+          360,
+          666
+        ],
+        "tintaPct": 1.41,
+        "meanPct": 5.22
+      },
+      "campoPct": 4.53,
+      "gridBanda": [
+        480,
+        300
+      ],
+      "deltaClimaPct": 0.74,
+      "peldanosCielo": "0/1/2/3"
+    }
+  ],
+  "candidatas": [
+    {
+      "ventana": {
+        "x": -132,
+        "y": 0
+      },
+      "clima": "#1B2118",
+      "bandaPrevista": {
+        "u": 0.477,
+        "v": 0.125
+      },
+      "banda": {
+        "u": 0.737,
+        "v": 0.432,
+        "celdas": 1141
+      },
+      "bandaTrasFigura": {
+        "bolsillo": [
+          0.5,
+          0.12,
+          0.96,
+          0.86
+        ],
+        "dentro": 0.894,
+        "centroDentro": true,
+        "pasa": true
+      },
+      "recorteBanda": {
+        "left": 941,
+        "top": 309,
+        "width": 240,
+        "height": 160,
+        "tintaPct": 5.88,
+        "coloresDistintos": 20
+      },
+      "tercioDerecho": {
+        "recorte": [
+          1008,
+          108,
+          360,
+          666
+        ],
+        "tintaPct": 1.58,
+        "meanPct": 5.41
+      },
+      "campoPct": 4.49,
+      "gridBanda": [
+        480,
+        300
+      ],
+      "deltaClimaPct": 0.93,
+      "peldanosCielo": "0/1/2/3",
+      "errorPrediccionPx": 465,
+      "minRegistrada": 139,
+      "minRegistradaId": "Sco",
+      "criterios": {
+        "c1campoDerecho": true,
+        "c1bandaDetras": true,
+        "c2campo": true,
+        "c3separacion": true,
+        "c4clima": true,
+        "c5ventana": true,
+        "pasaTodo": true,
+        "pasaEnOrden": true
+      },
+      "erroresVentana": []
+    },
+    {
+      "ventana": {
+        "x": -140,
+        "y": 0
+      },
+      "clima": "#1B2118",
+      "bandaPrevista": {
+        "u": 0.503,
+        "v": 0.13
+      },
+      "banda": {
+        "u": 0.749,
+        "v": 0.433,
+        "celdas": 1128
+      },
+      "bandaTrasFigura": {
+        "bolsillo": [
+          0.5,
+          0.12,
+          0.96,
+          0.86
+        ],
+        "dentro": 0.873,
+        "centroDentro": true,
+        "pasa": true
+      },
+      "recorteBanda": {
+        "left": 959,
+        "top": 310,
+        "width": 240,
+        "height": 160,
+        "tintaPct": 5.84,
+        "coloresDistintos": 20
+      },
+      "tercioDerecho": {
+        "recorte": [
+          1008,
+          108,
+          360,
+          666
+        ],
+        "tintaPct": 1.59,
+        "meanPct": 5.42
+      },
+      "campoPct": 4.48,
+      "gridBanda": [
+        480,
+        300
+      ],
+      "deltaClimaPct": 0.93,
+      "peldanosCielo": "0/1/2/3",
+      "errorPrediccionPx": 447,
+      "minRegistrada": 144,
+      "minRegistradaId": "Sco",
+      "criterios": {
+        "c1campoDerecho": true,
+        "c1bandaDetras": true,
+        "c2campo": true,
+        "c3separacion": true,
+        "c4clima": true,
+        "c5ventana": true,
+        "pasaTodo": true,
+        "pasaEnOrden": true
+      },
+      "erroresVentana": []
+    },
+    {
+      "ventana": {
+        "x": -136,
+        "y": 0
+      },
+      "clima": "#1B2118",
+      "bandaPrevista": {
+        "u": 0.535,
+        "v": 0.133
+      },
+      "banda": {
+        "u": 0.746,
+        "v": 0.431,
+        "celdas": 1163
+      },
+      "bandaTrasFigura": {
+        "bolsillo": [
+          0.5,
+          0.12,
+          0.96,
+          0.86
+        ],
+        "dentro": 0.879,
+        "centroDentro": true,
+        "pasa": true
+      },
+      "recorteBanda": {
+        "left": 954,
+        "top": 308,
+        "width": 240,
+        "height": 160,
+        "tintaPct": 5.88,
+        "coloresDistintos": 20
+      },
+      "tercioDerecho": {
+        "recorte": [
+          1008,
+          108,
+          360,
+          666
+        ],
+        "tintaPct": 1.59,
+        "meanPct": 5.41
+      },
+      "campoPct": 4.49,
+      "gridBanda": [
+        480,
+        300
+      ],
+      "deltaClimaPct": 0.93,
+      "peldanosCielo": "0/1/2/3",
+      "errorPrediccionPx": 405,
+      "minRegistrada": 144,
+      "minRegistradaId": "Sco",
+      "criterios": {
+        "c1campoDerecho": true,
+        "c1bandaDetras": true,
+        "c2campo": true,
+        "c3separacion": true,
+        "c4clima": true,
+        "c5ventana": true,
+        "pasaTodo": true,
+        "pasaEnOrden": true
+      },
+      "erroresVentana": []
+    },
+    {
+      "ventana": {
+        "x": -128,
+        "y": 0
+      },
+      "clima": "#1B2118",
+      "bandaPrevista": {
+        "u": 0.5,
+        "v": 0.123
+      },
+      "banda": {
+        "u": 0.73,
+        "v": 0.431,
+        "celdas": 1132
+      },
+      "bandaTrasFigura": {
+        "bolsillo": [
+          0.5,
+          0.12,
+          0.96,
+          0.86
+        ],
+        "dentro": 0.905,
+        "centroDentro": true,
+        "pasa": true
+      },
+      "recorteBanda": {
+        "left": 932,
+        "top": 308,
+        "width": 240,
+        "height": 160,
+        "tintaPct": 5.89,
+        "coloresDistintos": 16
+      },
+      "tercioDerecho": {
+        "recorte": [
+          1008,
+          108,
+          360,
+          666
+        ],
+        "tintaPct": 1.56,
+        "meanPct": 5.39
+      },
+      "campoPct": 4.5,
+      "gridBanda": [
+        480,
+        300
+      ],
+      "deltaClimaPct": 0.93,
+      "peldanosCielo": "0/1/2/3",
+      "errorPrediccionPx": 432,
+      "minRegistrada": 137,
+      "minRegistradaId": "Sco",
+      "criterios": {
+        "c1campoDerecho": true,
+        "c1bandaDetras": true,
+        "c2campo": true,
+        "c3separacion": true,
+        "c4clima": true,
+        "c5ventana": true,
+        "pasaTodo": true,
+        "pasaEnOrden": true
+      },
+      "erroresVentana": []
+    },
+    {
+      "ventana": {
+        "x": -132,
+        "y": -16
+      },
+      "clima": "#1B2118",
+      "bandaPrevista": {
+        "u": 0.547,
+        "v": 0.105
+      },
+      "banda": {
+        "u": 0.736,
+        "v": 0.485,
+        "celdas": 1137
+      },
+      "bandaTrasFigura": {
+        "bolsillo": [
+          0.5,
+          0.12,
+          0.96,
+          0.86
+        ],
+        "dentro": 0.89,
+        "centroDentro": true,
+        "pasa": true
+      },
+      "recorteBanda": {
+        "left": 940,
+        "top": 357,
+        "width": 240,
+        "height": 160,
+        "tintaPct": 5.84,
+        "coloresDistintos": 20
+      },
+      "tercioDerecho": {
+        "recorte": [
+          1008,
+          108,
+          360,
+          666
+        ],
+        "tintaPct": 1.58,
+        "meanPct": 5.4
+      },
+      "campoPct": 4.5,
+      "gridBanda": [
+        480,
+        300
+      ],
+      "deltaClimaPct": 0.93,
+      "peldanosCielo": "0/1/2/3",
+      "errorPrediccionPx": 437,
+      "minRegistrada": 94,
+      "minRegistradaId": "Sco",
+      "criterios": {
+        "c1campoDerecho": true,
+        "c1bandaDetras": true,
+        "c2campo": true,
+        "c3separacion": true,
+        "c4clima": true,
+        "c5ventana": true,
+        "pasaTodo": true,
+        "pasaEnOrden": true
+      },
+      "erroresVentana": []
+    },
+    {
+      "ventana": {
+        "x": -132,
+        "y": 8
+      },
+      "clima": "#1B2118",
+      "bandaPrevista": {
+        "u": 0.491,
+        "v": 0.127
+      },
+      "banda": {
+        "u": 0.734,
+        "v": 0.406,
+        "celdas": 1135
+      },
+      "bandaTrasFigura": {
+        "bolsillo": [
+          0.5,
+          0.12,
+          0.96,
+          0.86
+        ],
+        "dentro": 0.886,
+        "centroDentro": true,
+        "pasa": true
+      },
+      "recorteBanda": {
+        "left": 937,
+        "top": 285,
+        "width": 240,
+        "height": 160,
+        "tintaPct": 5.87,
+        "coloresDistintos": 20
+      },
+      "tercioDerecho": {
+        "recorte": [
+          1008,
+          108,
+          360,
+          666
+        ],
+        "tintaPct": 1.56,
+        "meanPct": 5.39
+      },
+      "campoPct": 4.49,
+      "gridBanda": [
+        480,
+        300
+      ],
+      "deltaClimaPct": 0.93,
+      "peldanosCielo": "0/1/2/3",
+      "errorPrediccionPx": 431,
+      "minRegistrada": 129,
+      "minRegistradaId": "Cru",
+      "criterios": {
+        "c1campoDerecho": true,
+        "c1bandaDetras": true,
+        "c2campo": true,
+        "c3separacion": true,
+        "c4clima": true,
+        "c5ventana": true,
+        "pasaTodo": true,
+        "pasaEnOrden": true
+      },
+      "erroresVentana": []
+    }
+  ]
+}

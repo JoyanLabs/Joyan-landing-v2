@@ -17,7 +17,7 @@
         "Boo"
       ],
       "archivo": "etapa-2-3-4-5-6.json",
-      "segundos": 8
+      "segundos": 8.1
     },
     {
       "paso": "captura reposo",
@@ -111,7 +111,7 @@
       "script": "verificar.mjs",
       "args": [],
       "archivo": "etapa-7.json",
-      "segundos": 9.5
+      "segundos": 9.4
     }
   ]
 }

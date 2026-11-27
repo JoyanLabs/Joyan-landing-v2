@@ -8,11 +8,11 @@
     ],
     "esExactamenteUnaEsquinaDelCuadro": true,
     "lumaMediaCuadroEstrecho": {
-      "mediaPct": 7.06,
+      "mediaPct": 7.05,
       "maximo": 196
     },
     "lumaMismaRegionEnElCuadro": {
-      "mediaPct": 7.06,
+      "mediaPct": 7.05,
       "maximo": 196
     },
     "minXDeUnNodoEnPx": 796,

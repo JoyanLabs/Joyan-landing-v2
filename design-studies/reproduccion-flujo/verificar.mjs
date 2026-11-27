@@ -149,10 +149,11 @@ try {
   };
   // Un espacio que no cambiara el PNG no estaría en la escena: «byte a byte» sólo
   // prueba algo si el otro cuadro sí cambia.
-  const sinEspacio = await capturar(['--state', 'reposo', '--no-shim', '--out', join(scratch, 'reposo-casa.png')]);
+  const sinEspacio = await capturar(['--state', 'reposo', '--sin-espacio', '--out', join(scratch, 'reposo-casa.png')]);
   informe.etapa7.conYSinEspacio = {
     conEspacio: (await firmar(join(scratch, 'reposo-a.png'))).sha256,
     sinEspacio: sinEspacio.sha256,
+    contrafactual: 'el mismo id sin su entrada en el registro (hereda ESPACIO_DEFECTO, el encuadre de la vara)',
     distintos: (await firmar(join(scratch, 'reposo-a.png'))).sha256 !== sinEspacio.sha256,
     espacioHeredado: sinEspacio.live.espacio,
   };
@@ -298,10 +299,18 @@ informe.etapa7.figuraPintada = tinta;
 // ── regla 6 · la comparación con la vara, al mismo tamaño ---------------------------
 const rejilla = await sharp(REJILLA_APROBADA).metadata();
 const cols = 3;
-const rows = 2;
+// Las filas no se fijan a mano: las fija la rejilla que `espacios-capturas.mjs`
+// produjo con el registro entero. Con seis espacios eran dos; con el séptimo
+// declarado en la casa son tres, y seguir exigiendo dos sería un examen del
+// tamaño del archivo, no de la comparación.
+const rows = Math.round((rejilla.height + GAP) / (CARD.height + GAP));
 const esperado = { width: cols * CARD.width + (cols + 1) * GAP, height: rows * CARD.height + (rows + 1) * GAP };
 if (rejilla.width !== esperado.width || rejilla.height !== esperado.height) {
-  throw new Error(`${REJILLA_APROBADA} es ${rejilla.width}×${rejilla.height}, se esperaba ${esperado.width}×${esperado.height}`);
+  throw new Error(`${REJILLA_APROBADA} es ${rejilla.width}×${rejilla.height}, se esperaba ${esperado.width}×${esperado.height} `
+    + `(${cols} columnas × ${rows} filas de ${CARD.width}×${CARD.height} con separador de ${GAP} px)`);
+}
+if (cols * rows < IDS_APROBADOS.length) {
+  throw new Error(`la rejilla tiene ${cols * rows} casillas y hacen falta ${IDS_APROBADOS.length} para las aprobadas`);
 }
 const piezas = [];
 for (let i = 0; i < IDS_APROBADOS.length; i += 1) {

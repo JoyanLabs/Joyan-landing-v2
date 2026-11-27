@@ -15,7 +15,7 @@
         "hoja": 1613,
         "pintura": {
           "celdas": 1625904,
-          "lumaMedia": 12.05,
+          "lumaMedia": 11.8,
           "vacia": false
         },
         "transform": "none"
@@ -25,7 +25,7 @@
         "hoja": 1456,
         "pintura": {
           "celdas": 1333696,
-          "lumaMedia": 0.15,
+          "lumaMedia": 0.16,
           "vacia": false
         },
         "transform": "none"
@@ -161,24 +161,24 @@
     "alfasCielo": [
       255
     ],
-    "tonosDelCielo": 8,
-    "tonosDelLavado": 8,
-    "celdasConPeldanoCielo": 25542,
-    "celdasConPeldanoLavado": 42424,
-    "coloresDistintosCielo": 34,
+    "tonosDelCielo": 7,
+    "tonosDelLavado": 9,
+    "celdasConPeldanoCielo": 23575,
+    "celdasConPeldanoLavado": 43057,
+    "coloresDistintosCielo": 26,
     "coloresDistintosLavado": 52,
     "muestraColoresCielo": [
       {
         "rgb": "6,11,13",
-        "pct": 89.31
+        "pct": 90.13
       },
       {
         "rgb": "10,19,23",
-        "pct": 1.27
+        "pct": 1.34
       },
       {
         "rgb": "18,36,43",
-        "pct": 1.27
+        "pct": 1.34
       },
       {
         "rgb": "8,14,16",
@@ -190,7 +190,7 @@
       },
       {
         "rgb": "13,26,31",
-        "pct": 0.94
+        "pct": 0.82
       }
     ],
     "sieteTonosDeLaCasa": false

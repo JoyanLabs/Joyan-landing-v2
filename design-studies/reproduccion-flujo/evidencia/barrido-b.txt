@@ -1,0 +1,76 @@
+bake: BAND_EVENT apagado sobre el material importado. El camino del evento del modelo (a lo largo del lance, estela 0,11, σ 0,018) sólo cae sobre la banda del material en 21 de 61 muestras (35 %): no tiene anclaje. La masa que viaja del material importado recorre 650 celdas por ciclo (69 posiciones) y la mide el caso n; la luz que viaja por la figura es la traza aprobada de link-behaviours.
+## referencia · los 6 espacios registrados (Ori, Lyr, Cru, Sge, Cyg, Sco) · se excluye de la separación: Boo
+   barra de campo en el tercio derecho y de tinta de banda: LO QUE LOGRA Ori en el mismo recorte, medido acá
+  Ori  la ribera      ventana  -40, -20 · banda (0.612, 0.457) · trasFigura 0.74* · tercio der. tinta 1.09 % · banda 240×160 tinta 5.34 % · campo 4.65 % · Δ clima —
+  Lyr  la bóveda      ventana   28, -56 · banda (0.561, 0.534) · trasFigura 0.52* · tercio der. tinta 0.74 % · banda 240×160 tinta 4.00 % · campo 4.66 % · Δ clima —
+  Cru  el sur bajo    ventana  -88,  36 · banda (0.687, 0.284) · trasFigura 0.80* · tercio der. tinta 1.21 % · banda 240×160 tinta 5.75 % · campo 4.57 % · Δ clima —
+  Sge  el tiro corto  ventana   96,  12 · banda (0.385, 0.314) · trasFigura 0.21  · tercio der. tinta 0.04 % · banda 240×160 tinta 4.32 % · campo 4.58 % · Δ clima —
+  Cyg  la corriente   ventana   48,  60 · banda (0.425, 0.193) · trasFigura 0.09  · tercio der. tinta 0.05 % · banda 240×160 tinta 5.48 % · campo 4.52 % · Δ clima —
+  Sco  el polvo       ventana -108, -48 · banda (0.708, 0.579) · trasFigura 0.86* · tercio der. tinta 1.41 % · banda 240×160 tinta 5.90 % · campo 4.53 % · Δ clima —
+
+   barra (Ori, la ribera, ventana -40,-20): tercio derecho 1.09 % · recorte de banda 5.34 %
+   la figura vive en FIGURA x 0.5–0.96 · y 0.12–0.86 (cards/data.mjs): «detrás de la figura» es eso, no un gusto
+
+## candidatas para Boo
+  ventana    4, -88 · banda (0.553, 0.662) · predicción ±477 px · más cerca de Lyr a 116 px · trasFigura 0.52* · tercio der. 0.74 %✗ · banda 4.80 %· · campo 4.64 % · Δ — · c1campoDerecho pasaTodo pasaEnOrden
+  ventana    4, -64 · banda (0.607, 0.563) · predicción ±406 px · más cerca de Lyr a  71 px · trasFigura 0.62* · tercio der. 0.76 %✗ · banda 4.14 %· · campo 4.67 % · Δ — · c1campoDerecho pasaTodo pasaEnOrden
+  ventana    4, -40 · banda (0.549, 0.505) · predicción ±333 px · más cerca de Lyr a  31 px · trasFigura 0.51* · tercio der. 0.78 %✗ · banda 4.91 %· · campo 4.67 % · Δ — · c1campoDerecho c3separacion pasaTodo pasaEnOrden
+  ventana    4, -16 · banda (0.546, 0.427) · predicción ±285 px · más cerca de Lyr a  99 px · trasFigura 0.52* · tercio der. 0.77 %✗ · banda 4.89 %· · campo 4.67 % · Δ — · c1campoDerecho pasaTodo pasaEnOrden
+  ventana    4,   8 · banda (0.600, 0.327) · predicción ±235 px · más cerca de Ori a 118 px · trasFigura 0.56* · tercio der. 0.68 %✗ · banda 4.21 %· · campo 4.66 % · Δ — · c1campoDerecho pasaTodo pasaEnOrden
+  ventana    4,  32 · banda (0.537, 0.273) · predicción ±140 px · más cerca de Cyg a 177 px · trasFigura 0.40* · tercio der. 0.36 %✗ · banda 5.12 %· · campo 4.63 % · Δ — · c1campoDerecho c1bandaDetras pasaTodo pasaEnOrden
+  ventana    4,  56 · banda (0.578, 0.183) · predicción ±95 px · más cerca de Cru a 181 px · trasFigura 0.32* · tercio der. 0.13 %✗ · banda 4.54 %· · campo 4.55 % · Δ — · c1campoDerecho c1bandaDetras pasaTodo pasaEnOrden
+  ventana    4,  80 · banda (0.459, 0.168) · predicción ±120 px · más cerca de Cyg a  54 px · trasFigura 0.23  · tercio der. 0.10 %✗ · banda 5.97 %✓ · campo 4.41 % · Δ — · c1campoDerecho c1bandaDetras pasaTodo pasaEnOrden
+  ventana   28, -88 · banda (0.507, 0.659) · predicción ±486 px · más cerca de Lyr a 137 px · trasFigura 0.44* · tercio der. 0.72 %✗ · banda 4.65 %· · campo 4.65 % · Δ — · c1campoDerecho c1bandaDetras pasaTodo pasaEnOrden
+  ventana   28, -64 · banda (0.556, 0.563) · predicción ±409 px · más cerca de Lyr a  27 px · trasFigura 0.51* · tercio der. 0.73 %✗ · banda 4.07 %· · campo 4.67 % · Δ — · c1campoDerecho c3separacion pasaTodo pasaEnOrden
+  ventana   28, -40 · banda (0.508, 0.500) · predicción ±335 px · más cerca de Lyr a  82 px · trasFigura 0.45* · tercio der. 0.74 %✗ · banda 4.72 %· · campo 4.68 % · Δ — · c1campoDerecho c1bandaDetras pasaTodo pasaEnOrden
+  ventana   28, -16 · banda (0.561, 0.400) · predicción ±256 px · más cerca de Ori a  90 px · trasFigura 0.52* · tercio der. 0.74 %✗ · banda 4.00 %· · campo 4.67 % · Δ — · c1campoDerecho pasaTodo pasaEnOrden
+  ventana   28,   8 · banda (0.559, 0.321) · predicción ±234 px · más cerca de Ori a 144 px · trasFigura 0.44* · tercio der. 0.53 %✗ · banda 4.05 %· · campo 4.67 % · Δ — · c1campoDerecho c1bandaDetras pasaTodo pasaEnOrden
+  ventana   28,  32 · banda (0.486, 0.273) · predicción ±150 px · más cerca de Cyg a 114 px · trasFigura 0.28  · tercio der. 0.22 %✗ · banda 5.06 %· · campo 4.63 % · Δ — · c1campoDerecho c1bandaDetras pasaTodo pasaEnOrden
+  ventana   28,  56 · banda (0.523, 0.186) · predicción ±89 px · más cerca de Cyg a 141 px · trasFigura 0.17* · tercio der. 0.08 %✗ · banda 4.61 %· · campo 4.54 % · Δ — · c1campoDerecho c1bandaDetras pasaTodo pasaEnOrden
+  ventana   28,  80 · banda (0.411, 0.168) · predicción ±128 px · más cerca de Cyg a  30 px · trasFigura 0.10  · tercio der. 0.07 %✗ · banda 5.96 %✓ · campo 4.40 % · Δ — · c1campoDerecho c1bandaDetras c3separacion pasaTodo pasaEnOrden
+  ventana   52, -88 · banda (0.469, 0.653) · predicción ±470 px · más cerca de Lyr a 170 px · trasFigura 0.39  · tercio der. 0.58 %✗ · banda 4.43 %· · campo 4.64 % · Δ — · c1campoDerecho c1bandaDetras pasaTodo pasaEnOrden
+  ventana   52, -64 · banda (0.511, 0.560) · predicción ±384 px · más cerca de Lyr a  76 px · trasFigura 0.46* · tercio der. 0.58 %✗ · banda 4.04 %· · campo 4.65 % · Δ — · c1campoDerecho c1bandaDetras pasaTodo pasaEnOrden
+  ventana   52, -40 · banda (0.468, 0.493) · predicción ±322 px · más cerca de Lyr a 139 px · trasFigura 0.39  · tercio der. 0.58 %✗ · banda 4.46 %· · campo 4.66 % · Δ — · c1campoDerecho c1bandaDetras pasaTodo pasaEnOrden
+  ventana   52, -16 · banda (0.506, 0.402) · predicción ±235 px · más cerca de Lyr a 143 px · trasFigura 0.44* · tercio der. 0.57 %✗ · banda 4.07 %· · campo 4.66 % · Δ — · c1campoDerecho c1bandaDetras pasaTodo pasaEnOrden
+  ventana   52,   8 · banda (0.508, 0.322) · predicción ±166 px · más cerca de Cyg a 167 px · trasFigura 0.37* · tercio der. 0.32 %✗ · banda 4.07 %· · campo 4.65 % · Δ — · c1campoDerecho c1bandaDetras pasaTodo pasaEnOrden
+  ventana   52,  32 · banda (0.449, 0.266) · predicción ±143 px · más cerca de Cyg a  74 px · trasFigura 0.22  · tercio der. 0.09 %✗ · banda 4.89 %· · campo 4.61 % · Δ — · c1campoDerecho c1bandaDetras pasaTodo pasaEnOrden
+  ventana   52,  56 · banda (0.476, 0.183) · predicción ±54 px · más cerca de Cyg a  74 px · trasFigura 0.10  · tercio der. 0.05 %✗ · banda 4.50 %· · campo 4.51 % · Δ — · c1campoDerecho c1bandaDetras pasaTodo pasaEnOrden
+  ventana   52,  80 · banda (0.373, 0.161) · predicción ±176 px · más cerca de Cyg a  80 px · trasFigura 0.03  · tercio der. 0.05 %✗ · banda 6.02 %✓ · campo 4.37 % · Δ — · c1campoDerecho c1bandaDetras pasaTodo pasaEnOrden
+  ventana   76, -88 · banda (0.425, 0.648) · predicción ±482 px · más cerca de Lyr a 221 px · trasFigura 0.35  · tercio der. 0.40 %✗ · banda 4.29 %· · campo 4.61 % · Δ — · c1campoDerecho c1bandaDetras pasaTodo pasaEnOrden
+  ventana   76, -64 · banda (0.462, 0.560) · predicción ±399 px · más cerca de Lyr a 144 px · trasFigura 0.43  · tercio der. 0.41 %✗ · banda 4.04 %· · campo 4.63 % · Δ — · c1campoDerecho c1bandaDetras pasaTodo pasaEnOrden
+  ventana   76, -40 · banda (0.429, 0.486) · predicción ±326 px · más cerca de Sge a 167 px · trasFigura 0.36  · tercio der. 0.40 %✗ · banda 4.23 %· · campo 4.63 % · Δ — · c1campoDerecho c1bandaDetras pasaTodo pasaEnOrden
+  ventana   76, -16 · banda (0.426, 0.408) · predicción ±273 px · más cerca de Sge a 103 px · trasFigura 0.35  · tercio der. 0.39 %✗ · banda 4.23 %· · campo 4.63 % · Δ — · c1campoDerecho c1bandaDetras pasaTodo pasaEnOrden
+  ventana   76,   8 · banda (0.421, 0.330) · predicción ±214 px · más cerca de Sge a  54 px · trasFigura 0.27  · tercio der. 0.13 %✗ · banda 4.32 %· · campo 4.62 % · Δ — · c1campoDerecho c1bandaDetras pasaTodo pasaEnOrden
+  ventana   76,  32 · banda (0.405, 0.261) · predicción ±193 px · más cerca de Sge a  56 px · trasFigura 0.17  · tercio der. 0.04 %✗ · banda 4.73 %· · campo 4.57 % · Δ — · c1campoDerecho c1bandaDetras pasaTodo pasaEnOrden
+  ventana   76,  56 · banda (0.428, 0.182) · predicción ±128 px · más cerca de Cyg a  11 px · trasFigura 0.07  · tercio der. 0.03 %✗ · banda 4.52 %· · campo 4.49 % · Δ — · c1campoDerecho c1bandaDetras c3separacion pasaTodo pasaEnOrden
+  ventana   76,  80 · banda (0.331, 0.156) · predicción ±227 px · más cerca de Cyg a 139 px · trasFigura 0.00  · tercio der. 0.03 %✗ · banda 5.97 %✓ · campo 4.35 % · Δ — · c1campoDerecho c1bandaDetras pasaTodo pasaEnOrden
+  ventana  100, -88 · banda (0.383, 0.643) · predicción ±506 px · más cerca de Lyr a 274 px · trasFigura 0.28  · tercio der. 0.31 %✗ · banda 4.18 %· · campo 4.58 % · Δ — · c1campoDerecho c1bandaDetras pasaTodo pasaEnOrden
+  ventana  100, -64 · banda (0.421, 0.553) · predicción ±400 px · más cerca de Lyr a 202 px · trasFigura 0.33  · tercio der. 0.31 %✗ · banda 3.82 %· · campo 4.60 % · Δ — · c1campoDerecho c1bandaDetras pasaTodo pasaEnOrden
+  ventana  100, -40 · banda (0.385, 0.481) · predicción ±377 px · más cerca de Sge a 150 px · trasFigura 0.28  · tercio der. 0.31 %✗ · banda 4.13 %· · campo 4.61 % · Δ — · c1campoDerecho c1bandaDetras pasaTodo pasaEnOrden
+  ventana  100, -16 · banda (0.426, 0.390) · predicción ±297 px · más cerca de Sge a  90 px · trasFigura 0.35  · tercio der. 0.29 %✗ · banda 3.67 %· · campo 4.60 % · Δ — · c1campoDerecho c1bandaDetras pasaTodo pasaEnOrden
+  ventana  100,   8 · banda (0.414, 0.318) · predicción ±212 px · más cerca de Sge a  42 px · trasFigura 0.26  · tercio der. 0.05 %✗ · banda 3.94 %· · campo 4.59 % · Δ — · c1campoDerecho c1bandaDetras c3separacion pasaTodo pasaEnOrden
+  ventana  100,  32 · banda (0.357, 0.260) · predicción ±245 px · más cerca de Sge a  63 px · trasFigura 0.10  · tercio der. 0.02 %✗ · banda 4.72 %· · campo 4.54 % · Δ — · c1campoDerecho c1bandaDetras pasaTodo pasaEnOrden
+  ventana  100,  56 · banda (0.382, 0.179) · predicción ±173 px · más cerca de Cyg a  63 px · trasFigura 0.01  · tercio der. 0.02 %✗ · banda 4.44 %· · campo 4.45 % · Δ — · c1campoDerecho c1bandaDetras pasaTodo pasaEnOrden
+  ventana  100,  80 · banda (0.280, 0.154) · predicción ±383 px · más cerca de Sge a 209 px · trasFigura 0.00  · tercio der. 0.02 %✗ · banda 5.99 %✓ · campo 4.32 % · Δ — · c1campoDerecho c1bandaDetras pasaTodo pasaEnOrden
+  ventana  124, -88 · banda (0.396, 0.617) · predicción ±463 px · más cerca de Lyr a 249 px · trasFigura 0.31  · tercio der. 0.28 %✗ · banda 3.28 %· · campo 4.56 % · Δ — · c1campoDerecho c1bandaDetras pasaTodo pasaEnOrden
+  ventana  124, -64 · banda (0.393, 0.538) · predicción ±381 px · más cerca de Sge a 202 px · trasFigura 0.30  · tercio der. 0.28 %✗ · banda 3.35 %· · campo 4.57 % · Δ — · c1campoDerecho c1bandaDetras pasaTodo pasaEnOrden
+  ventana  124, -40 · banda (0.358, 0.467) · predicción ±350 px · más cerca de Sge a 143 px · trasFigura 0.23  · tercio der. 0.22 %✗ · banda 3.69 %· · campo 4.57 % · Δ — · c1campoDerecho c1bandaDetras pasaTodo pasaEnOrden
+  ventana  124, -16 · banda (0.340, 0.400) · predicción ±331 px · más cerca de Sge a 101 px · trasFigura 0.24  · tercio der. 0.19 %✗ · banda 4.04 %· · campo 4.55 % · Δ — · c1campoDerecho c1bandaDetras pasaTodo pasaEnOrden
+  ventana  124,   8 · banda (0.366, 0.316) · predicción ±232 px · más cerca de Sge a  27 px · trasFigura 0.22  · tercio der. 0.02 %✗ · banda 3.93 %· · campo 4.53 % · Δ — · c1campoDerecho c1bandaDetras c3separacion pasaTodo pasaEnOrden
+  ventana  124,  32 · banda (0.349, 0.248) · predicción ±243 px · más cerca de Sge a  79 px · trasFigura 0.11  · tercio der. 0.01 %✗ · banda 4.25 %· · campo 4.49 % · Δ — · c1campoDerecho c1bandaDetras pasaTodo pasaEnOrden
+  ventana  124,  56 · banda (0.332, 0.179) · predicción ±225 px · más cerca de Cyg a 135 px · trasFigura 0.00  · tercio der. 0.01 %✗ · banda 4.44 %· · campo 4.41 % · Δ — · c1campoDerecho c1bandaDetras pasaTodo pasaEnOrden
+  ventana  124,  80 · banda (0.234, 0.151) · predicción ±339 px · más cerca de Sge a 262 px · trasFigura 0.00  · tercio der. 0.01 %✗ · banda 5.97 %✓ · campo 4.28 % · Δ — · c1campoDerecho c1bandaDetras pasaTodo pasaEnOrden
+
+## ranking (criterio 1 primero, luego campo en el tercio derecho)
+       C1:no ·    4, -40 · tercio 0.78 % · banda 4.91 % · campo 4.67 % · sep 31 px · Δ —
+       C1:no ·    4, -16 · tercio 0.77 % · banda 4.89 % · campo 4.67 % · sep 99 px · Δ —
+       C1:no ·    4, -64 · tercio 0.76 % · banda 4.14 % · campo 4.67 % · sep 71 px · Δ —
+       C1:no ·    4, -88 · tercio 0.74 % · banda 4.80 % · campo 4.64 % · sep 116 px · Δ —
+       C1:no ·   28, -40 · tercio 0.74 % · banda 4.72 % · campo 4.68 % · sep 82 px · Δ —
+       C1:no ·   28, -16 · tercio 0.74 % · banda 4.00 % · campo 4.67 % · sep 90 px · Δ —
+       C1:no ·   28, -64 · tercio 0.73 % · banda 4.07 % · campo 4.67 % · sep 27 px · Δ —
+       C1:no ·   28, -88 · tercio 0.72 % · banda 4.65 % · campo 4.65 % · sep 137 px · Δ —
+       C1:no ·    4,   8 · tercio 0.68 % · banda 4.21 % · campo 4.66 % · sep 118 px · Δ —
+       C1:no ·   52, -88 · tercio 0.58 % · banda 4.43 % · campo 4.64 % · sep 170 px · Δ —
+       C1:no ·   52, -64 · tercio 0.58 % · banda 4.04 % · campo 4.65 % · sep 76 px · Δ —
+       C1:no ·   52, -40 · tercio 0.58 % · banda 4.46 % · campo 4.66 % · sep 139 px · Δ —

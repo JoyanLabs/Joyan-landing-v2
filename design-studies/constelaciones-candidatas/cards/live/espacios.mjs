@@ -1,5 +1,5 @@
 /**
- * LOS ESPACIOS — una plantilla, seis cielos.
+ * LOS ESPACIOS — una plantilla, siete cielos.
  * ============================================================================
  * 《docs/PROCESO-ESCENAS.md》, §Validación de la dirección, camino recomendado
  * paso 1: la escena viva aprobada es una PLANTILLA y «la atmósfera importada
@@ -60,10 +60,11 @@ export const CLIMA_MEDIA_MAX = 48;
 export const CLIMA_MEDIA_MIN = 10;
 
 /**
- * LOS SEIS ESPACIOS. Cada uno dice dónde está su banda y qué aire tiene.
- * Las ventanas están repartidas por la hoja a propósito: la pareja más cercana
- * de este registro deja la banda a más de 300 px de la otra en el cuadro, y el
- * caso 2b del chequeo lo exige (mínimo 48 px).
+ * LOS SIETE ESPACIOS. Cada uno dice dónde está su banda y qué aire tiene. Las
+ * ventanas están repartidas por la hoja a propósito: la pareja más cercana de
+ * este registro deja la banda a 112 px de la otra en el cuadro (Ori–Lyr, medido
+ * por el caso 2c de `check-escenas-variantes`), que es el que exige 48 px entre
+ * cada par.
  */
 export const ESPACIOS = Object.freeze({
   /** Orión, el Cazador: la banda baja a la derecha y él queda sobre el agua. */
@@ -101,6 +102,43 @@ export const ESPACIOS = Object.freeze({
     nombre: 'el polvo',
     ventana: Object.freeze({ x: -108, y: -48 }),
     clima: '#211A16',
+  }),
+  /**
+   * Boyero, en el surco: la banda entra desde la derecha y cruza POR DETRÁS de la
+   * figura, así que el tercio derecho del cuadro está lleno.
+   *
+   * Declarado en la prueba de reproducción (`design-studies/reproduccion-flujo/`)
+   * y CORREGIDO tras el veredicto de la dirección (`REPRODUCCION.md` §6). La
+   * primera ventana, 124,-84, fue rechazada con visión por dos cosas que el número
+   * ya decía: de x ≈ 72 % hacia la derecha no había campo (la figura entera
+   * flotaba sobre negro: 0,28 % de tinta en el tercio derecho contra 1,09 % de
+   * Ori) y la banda estaba flaca en su propio pico (3,35 % de tinta en el recorte
+   * 240 × 160 contra 5,34 % de Ori).
+   *
+   * La ventana nueva salió del barrido de 202 ventanas de
+   * `design-studies/reproduccion-flujo/medir-espacio.mjs` (dominio completo
+   * ±140 × ±88 a paso 24, refinado a paso 8; `evidencia/barrido-*.txt`), elegida
+   * en el orden de criterios que pidió la dirección y medida con el mismo
+   * instrumento sobre las siete:
+   *
+   *   centro de banda (0,737 / 0,432), dentro del bolsillo de la figura
+   *     (`FIGURA` x 0,50–0,96 · y 0,12–0,86) con el 89 % de la región de banda
+   *     cruzando por detrás de ella;
+   *   campo del tercio derecho (x 70–95 %, y 12–86 % del cuadro) 1,58 % de tinta
+   *     contra la barra de Ori en el mismo recorte, 1,09 %;
+   *   recorte 240 × 160 de la banda 5,88 % de tinta contra 5,34 % de Ori;
+   *   campo compuesto 4,49 % (acordado 4–6 %) · Δ del clima tomado solo 0,93 %
+   *     (cota 6 %) · peldaños del cielo 0/1/2/3 (la escalera del material intacta);
+   *   la banda registrada más cercana queda a 139 px (Sco), medida con este
+   *     instrumento; el caso 2c de la casa la deja en 137 px, sobre una cota de 48.
+   *
+   * El clima sigue siendo el tinte de tierra aprobado, y la receta del material no
+   * se tocó: la variante es de encuadre, no de receta.
+   */
+  Boo: Object.freeze({
+    nombre: 'el surco',
+    ventana: Object.freeze({ x: -132, y: 0 }),
+    clima: '#1B2118',
   }),
 });
 

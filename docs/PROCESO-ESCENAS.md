@@ -165,13 +165,22 @@ importado ES el material de la vara, byte a byte.
 ### Paso 1 ejecutado: variantes de espacio (2026-11-26)
 
 La plantilla ahora tiene **espacios**: registro `espacios.mjs` con ventana (dónde mira la hoja sobremuestreada
-del material importado) y clima (tinte del ground al 14 %) para Ori, Lyr, Cru, Sge, Cyg y Sco. La receta del
+del material importado) y clima (tinte del ground al 14 %) para Ori, Lyr, Cru, Sge, Cyg, Sco y Boo. La receta del
 material no se toca — la variante es de encuadre y clima, no de receta. Medido: seis bandas en posiciones
 distintas (pareja más cercana a 112 px), siete hashes de cielo distintos para la misma figura, campo
-4,52–4,66 % (dentro de 4–6 %), climas con Δ 0,67–1,30 % (un clima fuerte de prueba da 9,31 % y el caso lo
+4,49–4,66 % (dentro de 4–6 %), climas con Δ 0,67–1,30 % (un clima fuerte de prueba da 9,31 % y el caso lo
 detecta). Reproducibilidad por espacio en dos procesos; el espacio por defecto reproduce la escena anterior
 byte a byte. El runner `check-cards-live` se re-ancló a hornear con el espacio real de la constelación
 (26/26). Las 88 capturas viejas se regeneraron.
+
+**Boo entró por la prueba de reproducción, y su primera ventana fue rechazada.** El worker que siguió el
+documento lo declaró en (124,−84); el revisor con visión encontró el tercio derecho muerto (tinta 0,28 %
+contra la barra de Ori en 1,09 %) y la banda flaca en su propio pico. La corrección salió de un barrido
+**medido** de 202 ventanas, no de gusto: **−132, 0**, donde la banda entra desde la derecha, cruza por detrás
+de la figura y llena el tercio derecho (tinta 1,58 %, banda detrás de la figura 0,89, campo 4,49 %,
+separación 139 px sobre la cota de 48). El dominio derecho de la hoja **no alcanza la barra de Ori en ningún
+encuadre**: ahí la vara no tiene polvo que dar. Lección para el motor: **la ventana no se puede elegir en
+analítico, hay que hornear para verla** — ese instrumento es código, no documentación.
 
 **Nota de dirección pendiente:** el clima es muy discreto a simple vista (Δ 0,67–1,30 %). La palanca es
 `CLIMA_MEZCLA` en `bake.mjs` (0,14 → ~0,22); registrado como issue E-4 del motor, no se movió sin medición

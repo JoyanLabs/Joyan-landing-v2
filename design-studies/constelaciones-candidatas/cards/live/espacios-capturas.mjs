@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 /**
- * LAS SEIS CAPTURAS DE LOS ESPACIOS — seis cuadros de 1440 × 900 y su rejilla 3×2.
+ * LAS CAPTURAS DE LOS ESPACIOS — un cuadro de 1440 × 900 por espacio declarado y su rejilla.
  * ============================================================================
- * Sirve para la pregunta que el número no contesta: ¿se distinguen los seis
+ * Sirve para la pregunta que el número no contesta: ¿se distinguen los declarados
  * espacios y siguen siendo la MISMA familia? Un espacio cambia el lugar de la
  * banda y el aire del ground; no cambia la figura, ni la retícula, ni los
- * peldaños del material, así que las seis láminas tienen que parecer seis
+ * peldaños del material, así que todas las láminas tienen que parecer
  * lugares de un mismo cielo.
  *
  *   timeout 300 node design-studies/constelaciones-candidatas/cards/live/espacios-capturas.mjs \
@@ -13,7 +13,7 @@
  *
  * NO reimplementa la captura: lanza `capture.mjs` una vez por id —el navegador
  * real, `?id=<id>&still=1`, el instante de la pieza, cero interacción— y con los
- * seis PNG compone `rejilla-3x2.png` (tres columnas, dos filas, en el orden de
+ * PNG de la familia compone la rejilla (tres columnas, las filas que hagan falta, en el orden de
  * `IDS_ESPACIOS`, con un separador de 2 px para que la junta se vea). Los seis
  * PNG y la rejilla van a `../capturas/espacios/`.
  *
