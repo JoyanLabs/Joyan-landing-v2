@@ -154,7 +154,7 @@ El mismo campo debe producir PNG de alta para usar como asset, sin segunda recet
 ### E-7 · El cometa de los enlaces: velocidad y fluidez — **abierta, pide la dirección 2026-11-26**
 Texto de la dirección: «el cometa va muy rápido y no es fluido». El cometa es el sub-segmento que viaja por
 cada arista (`cards/live/live.mjs:279`, `:432`, en fracciones 0..1 como en v1), con su respaldo oscuro y el
-punto de paso. Hay que trabajar su cadencia, su curva y su相位 por enlace — y probar variantes: más lento, con
+punto de paso. Hay que trabajar su cadencia, su curva y su fase por enlace — y probar variantes: más lento, con
 arranque y frenado, desfasado entre enlaces para que no marchen todos a la vez, y opcionalmente sobre la capa
 horneada en vez de SVG. Es un efecto, no un contrato: se puede reemplazar entero.
 
