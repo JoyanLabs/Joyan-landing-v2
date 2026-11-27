@@ -282,9 +282,13 @@ try {
   // bolsillo de la copia— llena, el RESTO del campo limpio, y la separación
   // entre los dos. Un campo uniforme da 1,0 de separación y falla.
   const { buildField, planeSheets } = await import(`file://${ROOT}/${CARDS}/field.mjs`);
-  const { material } = await import(`file://${ROOT}/${CARDS}/live/bake.mjs`);
+  // La capa de atmósfera se hornea con el material de la vara desde la disposición
+  // del 2026-11-26, así que `material()` se importa de donde vive — no de la escena
+  // viva, que dejó de tener una receta propia. `VARA` (la clave del ground) sigue
+  // teniendo una sola fuente: `cards/live/bake.mjs`.
+  const { VARA } = await import(`file://${ROOT}/${CARDS}/live/bake.mjs`);
   const { washRegion } = await import(`file://${ROOT}/scripts/scene-src/constellation.mjs`);
-  const { EMISSIONS } = await import(`file://${ROOT}/design-studies/v1/hero-field.mjs`);
+  const { EMISSIONS, material } = await import(`file://${ROOT}/design-studies/v1/hero-field.mjs`);
   const dataOri = constellationFor('Ori');
   const field = buildField(dataOri);
   check('peldaños de punto', field.stats.distinctSteps >= 3, `${field.stats.distinctSteps} pasos no nulos`);
@@ -304,7 +308,7 @@ try {
    * mezclaría dos materiales en un solo número. */
   const atmosphere = (c) => {
     const wash = planeSheets(c).lavado;
-    return material(c, CARD.cols, CARD.rows, CARD.cell, (x, y) => wash[y * CARD.cols + x], true).steps;
+    return material(VARA, CARD.cols, CARD.rows, CARD.cell, (x, y) => wash[y * CARD.cols + x], true).steps;
   };
 
   /** Cobertura dentro y fuera de la región, y la separación entre las dos. */
@@ -350,7 +354,7 @@ try {
   // cobertura y no estructura.
   const wash = planeSheets(dataOri.constellation).lavado;
   const flatTone = wash.reduce((sum, value) => sum + value, 0) / wash.length;
-  const flatSteps = material(dataOri.constellation, CARD.cols, CARD.rows, CARD.cell, () => flatTone, true).steps;
+  const flatSteps = material(VARA, CARD.cols, CARD.rows, CARD.cell, () => flatTone, true).steps;
   const flatBand = structureOf(region.mask, flatSteps);
   const rejected = structureRules(flatBand).filter((rule) => !rule.ok).map((rule) => rule.name);
   check('un campo uniforme no pasa (caso negativo)', rejected.length > 0,
