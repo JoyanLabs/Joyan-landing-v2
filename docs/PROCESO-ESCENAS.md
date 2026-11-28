@@ -216,6 +216,37 @@ mismo proceso determinista.
 3. **Salida asset**: el mismo campo a PNG de alta.
 4. **Variante por constelación**: las 88, cada una con su espacio.
 
+## El grafo declarativo de capas (contrato de escena)
+
+A partir del fallo de la capa de estrellas (`7858597`: puntos discretos sin soporte espacial sobre fondo oscuro, leídos como confeti fuera del lenguaje de `v1`), el proceso deja de describirse como una lista de pasos sueltos y se fija como un **grafo acíclico (DAG) de nodos puros**. Este grafo es tanto el contrato para autorar nuevas escenas aquí como la especificación de **T6 (`./layers`)** en `@joyanlabs/motion`.
+
+```mermaid
+flowchart LR
+  D["0 · Dato (catálogo / imagen)"] --> G["1 · Geometría (nodos, planos, bolsillo)"]
+  E["Espacio (ventana, clima, semilla)"] --> Sky["Campo Cielo (baseTone)"]
+  E --> Stars["Campo Estrellas / Cúmulos (continuo)"]
+  E --> Dyn["Campo Emisión 12 Hz (WANDER / eventos)"]
+  Sky --> Mat["Material v1 (varaMaterial + bayer4 + escalera)"]
+  Stars --> Mat
+  Dyn --> Mat
+  G --> Vig["Viñeta (hueco texto + clima)"]
+  G --> Fig["Figura SVG (planos far/mid/near + enlaces)"]
+  Mat --> Comp["Compositor (paralaje + foco + cámara)"]
+  Vig --> Comp
+  Fig --> Comp
+  Comp --> Check["Verificación (invariantes + capturas + vara)"]
+```
+
+### Contrato obligatorio para añadir cualquier capa nueva al grafo
+
+Ninguna capa visual nueva entra al código sin declarar antes sus **cinco propiedades de nodo**:
+
+1. **Campo continuo `(x, y, t) → tono` con soporte espacial.** El dithering `bayer4` sólo produce su estética cuando cuantiza una caída espacial suave (como la banda láctea, las nebulosas o la luz viajera `WANDER`). Celdas aisladas rodeadas de ceros no tienen gradiente que cuantizar y se leen como ruido o confeti, aunque usen la paleta de la vara.
+2. **Puerta única de material.** La capa entra por `varaMaterial` / LUT del motor (cero gradientes vectoriales, cero `filter` CSS sobre hojas horneadas, cero `Math.random`).
+3. **Techo de peldaño derivado de la escalera.** El límite superior de `amount` se deriva de `sceneMetrics(VARA_SCENE).ladder[s]` por bisección, nunca calibrado a ojo.
+4. **Zonas de exclusión y plano de cámara.** Declara su cámara/paralaje (`sky 0,18`, `stars 0,34`, `wash 0,52`, `figure 1,00`) y respeta explícitamente los huecos de tipografía (`.copy`, créditos, `.hint`) y el bolsillo de la figura.
+5. **Cierre del ciclo y respuesta al foco.** Toda animación usa ciclos enteros dentro de `CYCLE_SECONDS = 12 s` (sin corte al cerrar el loop), declara su tratamiento al enfocar (desaturación/opacidad) y se valida visualmente en captura antes de promoverla a `bake.mjs`.
+
 ## Log
 - **L5 (2026-11-26) — incidente propio.** Una edición mía de este documento reconstruyó el archivo desde un desplazamiento y borró todo lo anterior a la ancla (200 líneas → 52). Restaurado desde `cbaa398` y re-insertado el bloque del paso 1 con reemplazo anclado. Lección registrada: editar este documento con `find`+corte de índice está prohibido; sólo reemplazos exactos o reescritura completa con el contenido leído antes.
 
@@ -240,3 +271,13 @@ mismo proceso determinista.
   `desplazarHoja` montaba un tercio del cuadro y ninguna captura `still=1` lo mostraba; (2) mover un `export` de
   un módulo horneado rompe a otro runner que nadie corrió (`check-cards`, roto desde `aa030fb`). Los cuatro
   corredores son los cuatro, no los que dan ganas.
+
+- **L7 (2026-11-27) — rediseño de `#stars` como campo continuo + grafo declarativo + paralaje `0,34` + E-7.**
+  La dirección rechazó la estética de `7858597` (puntos discretos de `constellationLayers().sky` leídos como
+  confeti fuera del lenguaje de `v1`). Se formalizó el proceso como un **grafo declarativo de capas** con 5 reglas
+  de nodo y se reemplazó `#stars` por una capa de campo continuo (estrellas con caída inversa cuadrática y destello
+  axial de 4 puntas + 3 cúmulos periféricos `bell·fbm` + eco sutil de grafo en 3 pares de estrellas profundas +
+  segundo evento viajero periférico `derivaExteriorEn`), todo horneado por `varaMaterial` bajo `ladder[3]` y con
+  su propio plano de paralaje intermedio `.stars-camera` (`0,34`). En paralelo se suavizó la cadencia del cometa
+  de enlaces (`E-7`, `organicPulse` en `depth.mjs`: ciclo 24 s, ventana 44 %, curva quíntica `ease` y envolvente
+  `sin(πq)`, sin tocar `v1/link-behaviours.mjs`). Se retiró el huérfano `Ori-transicion.png`.
