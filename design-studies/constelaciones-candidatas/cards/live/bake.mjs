@@ -44,7 +44,7 @@
 import {
   compensate, hashNoise, hexToRgb, luma, rasterize, sceneMetrics, stepFor, tone,
 } from '../../../../scripts/scene-src/engine.mjs';
-import { constellationLayers } from '../../../../scripts/scene-src/constellation.mjs';
+import { constellationLayers, figurePocket } from '../../../../scripts/scene-src/constellation.mjs';
 import {
   EMISSIONS,
   HERO_BASES,
@@ -240,30 +240,271 @@ export const STARS = Object.freeze({
  * peldaño propios.
  */
 export const ESTRELLAS_TECHO = amountDeLaBanda(STARS.peldano);
+/** Techo de corona y cúmulos (peldaño 2 de la escalera): atmósfera suave sin competir con nodos. */
+const ESTRELLAS_TECHO_HALO = amountDeLaBanda(2);
 
-/**
- * El polvo que va a la hoja, leído de la capa `sky` del modelo ya construido (la
- * MISMA llamada que hace `bakeLayers` para la viñeta: mismo objeto, misma
- * retícula, ninguna segunda simulación del campo). `pico` es el tope de su
- * escalera de polvo: las celdas que lo alcanzan son las que titilan, el
- * equivalente del tier 3 de la vara (`scene-constelacion2.mjs:109-115`), y son
- * ~0,2 % del cuadro, no una quinta parte del campo parpadeando.
- */
-function polvoDeEstrellas(layers) {
-  const { cols, rows, sky } = layers;
-  let pico = 0;
-  for (let at = 0; at < sky.length; at += 1) if (sky[at] > pico) pico = sky[at];
-  const indices = [];
-  for (let at = 0; at < sky.length; at += 1) if (sky[at] > 0) indices.push(at);
-  return { cols, rows, sky, pico, indices: Int32Array.from(indices) };
+const smoothstep = (e0, e1, v) => {
+  const k = clamp01((v - e0) / (e1 - e0));
+  return k * k * (3 - 2 * k);
+};
+
+function vnoiseEstrellas(x, y, seed) {
+  const xi = Math.floor(x);
+  const yi = Math.floor(y);
+  const xf = x - xi;
+  const yf = y - yi;
+  const u = xf * xf * (3 - 2 * xf);
+  const v = yf * yf * (3 - 2 * yf);
+  const s = (a, b) => hashNoise(a, b, seed);
+  return (s(xi, yi) * (1 - u) + s(xi + 1, yi) * u) * (1 - v)
+    + (s(xi, yi + 1) * (1 - u) + s(xi + 1, yi + 1) * u) * v;
+}
+
+function fbmEstrellas(x, y, seed) {
+  return 0.55 * vnoiseEstrellas(x, y, seed)
+    + 0.28 * vnoiseEstrellas(x * 2.1 + 7, y * 2.1 + 3, seed + 17)
+    + 0.17 * vnoiseEstrellas(x * 4.3 + 13, y * 4.3 + 11, seed + 31);
+}
+
+/** Máscara declarativa de exclusión: protege copia, créditos, hint y atenúa el bolsillo. */
+function mascaraEstrellas(u, v, pocket) {
+  const copyBox = 1 - (1 - smoothstep(0.28, 0.38, u)) * (1 - smoothstep(0.38, 0.48, v));
+  const creditBox = 1 - (1 - smoothstep(0.32, 0.42, u)) * smoothstep(0.74, 0.84, v);
+  const hintBox = 1 - smoothstep(0.64, 0.74, u) * smoothstep(0.80, 0.90, v);
+  const border = smoothstep(0.015, 0.055, u) * smoothstep(0.015, 0.055, 1 - u)
+    * smoothstep(0.02, 0.07, v) * smoothstep(0.02, 0.07, 1 - v);
+  const pd = Math.hypot((u - pocket.cx) / (pocket.rx * 1.15), (v - pocket.cy) / (pocket.ry * 1.15));
+  return copyBox * creditBox * hintBox * border * (0.22 + 0.78 * smoothstep(0.55, 1.25, pd));
+}
+
+/** Tres cúmulos nebulosos periféricos (estilo 2b/2c de v1) desplazables por la ventana del espacio. */
+const CUMULOS_ESTRELLAS = Object.freeze([
+  Object.freeze({ u: 0.20, v: 0.67, ru: 0.125, rv: 0.095, amp: 0.20, seed: 9101 }),
+  Object.freeze({ u: 0.79, v: 0.19, ru: 0.115, rv: 0.088, amp: 0.19, seed: 9203 }),
+  Object.freeze({ u: 0.85, v: 0.72, ru: 0.100, rv: 0.080, amp: 0.16, seed: 9307 }),
+]);
+
+/** Genera el conjunto determinista de micro-emisiones (estrellas con caída continua + cruz axial). */
+function crearCampoEstrellas(c) {
+  const [cols, rows] = [STARS.cols, STARS.rows];
+  const pocket = figurePocket(c);
+  const gx = 8;
+  const gy = 5;
+  const cellW = cols / gx;
+  const cellH = rows / gy;
+  const seed = 20261128;
+  const list = [];
+  for (let iy = 0; iy < gy; iy += 1) {
+    for (let ix = 0; ix < gx; ix += 1) {
+      if (hashNoise(ix * 13 + 5, iy * 17 + 3, seed) < 0.34) continue;
+      const cx = (ix + 0.18 + 0.64 * hashNoise(ix * 7 + 1, iy * 11 + 9, seed + 1)) * cellW;
+      const cy = (iy + 0.18 + 0.64 * hashNoise(ix * 19 + 3, iy * 5 + 7, seed + 2)) * cellH;
+      const mask = mascaraEstrellas(cx / cols, cy / rows, pocket);
+      if (mask < 0.35) continue;
+      const tier = hashNoise(ix * 23 + 2, iy * 29 + 4, seed + 3);
+      const major = tier > 0.66;
+      const sigma = major ? 3.0 + (tier - 0.66) * 3.8 : 1.7 + tier * 1.3;
+      const amp = (major ? 0.50 : 0.34) * (0.88 + 0.20 * mask);
+      const spike = major ? 3.4 + (tier - 0.66) * 4.5 : 0;
+      const cycles = 1 + Math.floor(hashNoise(ix + 31, iy + 41, seed + 4) * 3);
+      const phase = hashNoise(ix + 53, iy + 61, seed + 5) * TAU;
+      list.push({ cx, cy, sigma, amp, major, spike, cycles, phase });
+    }
+  }
+  // Eco de grafo en el cielo profundo: hasta 3 pares cercanos de estrellas principales
+  // fuera de las zonas protegidas, unidos por filamentos dithered ultra-tenues.
+  const mayores = list.filter((s) => s.major);
+  const candidatos = [];
+  for (let i = 0; i < mayores.length; i += 1) {
+    for (let j = i + 1; j < mayores.length; j += 1) {
+      const a = mayores[i];
+      const b = mayores[j];
+      const len = Math.hypot(b.cx - a.cx, b.cy - a.cy);
+      if (len < 26 || len > 110) continue;
+      const mx = (a.cx + b.cx) / 2;
+      const my = (a.cy + b.cy) / 2;
+      if (mascaraEstrellas(mx / cols, my / rows, pocket) < 0.42) continue;
+      candidatos.push({ a, b, len, phase: (a.phase + b.phase) * 0.5 });
+    }
+  }
+  candidatos.sort((p, q) => p.len - q.len);
+  const pares = [];
+  const usadas = new Set();
+  for (const par of candidatos) {
+    if (pares.length >= 3) break;
+    if (usadas.has(par.a) || usadas.has(par.b)) continue;
+    usadas.add(par.a);
+    usadas.add(par.b);
+    pares.push(par);
+  }
+  return { list, pares, pocket };
 }
 
 /**
- * El titileo de una estrella: la curva de `twinkleTone` de la vara —puerta 0,25,
- * amplitud 0,35 + 0,9·tw— con ciclos ENTEROS por loop (2..5, los de la vara), de
- * modo que en `t = 0` y en `t = 12 s` la estrella está en el mismo punto. La
- * cadencia y la fase salen de `hashNoise` del motor: el motor no tiene
- * `Math.random` y esta capa tampoco.
+ * Segundo evento viajero periférico (hermano de WANDER, sobre los cúmulos exteriores):
+ * camino cerrado 2π-periódico en el ciclo de 12 s, con dirección analítica para la estela.
+ */
+function derivaExteriorEn(p) {
+  const a = TAU * p;
+  const u = 0.74 + 0.12 * Math.sin(a + 0.45) + 0.025 * Math.sin(2 * a + 1.8);
+  const v = 0.24 + 0.08 * Math.cos(a + 0.45) + 0.018 * Math.sin(2 * a + 0.7);
+  const du = (0.12 * Math.cos(a + 0.45) + 0.05 * Math.cos(2 * a + 1.8)) * STARS.cols;
+  const dv = (-0.08 * Math.sin(a + 0.45) + 0.036 * Math.cos(2 * a + 0.7)) * STARS.rows;
+  const speed = Math.hypot(du, dv) || 1;
+  return { x: u * STARS.cols, y: v * STARS.rows, dx: du / speed, dy: dv / speed };
+}
+
+/**
+ * Evalúa el nodo de campo continuo `(x, y, t) → tono` de la capa de estrellas, cúmulos,
+ * eco de grafo y deriva periférica (contrato del grafo declarativo). Cero `Math.random`.
+ */
+function evaluarCampoEstrellas(ctx, seconds, ventana, target = new Float32Array(STARS.cols * STARS.rows)) {
+  const [cols, rows] = [STARS.cols, STARS.rows];
+  const { list, pares, pocket } = ctx;
+  target.fill(0);
+  const pCiclo = ((seconds / CYCLE_SECONDS) % 1 + 1) % 1;
+  for (let i = 0; i < list.length; i += 1) {
+    const s = list[i];
+    const sx = s.cx - ventana.x;
+    const sy = s.cy - ventana.y;
+    const breath = 0.50 + 0.50 * Math.sin(TAU * s.cycles * pCiclo + s.phase);
+    const sigma = s.sigma * (0.88 + 0.20 * breath);
+    const s2 = sigma * sigma;
+    const peak = s.amp * (0.58 + 0.42 * breath);
+    const spikeLen = s.spike > 0 ? s.spike * (0.78 + 0.34 * breath) : 0;
+    const r = Math.ceil(Math.max(sigma * 3.1, spikeLen * 2.1));
+    const x0 = Math.max(0, Math.floor(sx - r));
+    const x1 = Math.min(cols - 1, Math.ceil(sx + r));
+    const y0 = Math.max(0, Math.floor(sy - r));
+    const y1 = Math.min(rows - 1, Math.ceil(sy + r));
+    for (let y = y0; y <= y1; y += 1) {
+      const dy = y - sy;
+      const dy2 = dy * dy;
+      for (let x = x0; x <= x1; x += 1) {
+        const dx = x - sx;
+        const d2 = dx * dx + dy2;
+        if (d2 > r * r) continue;
+        const env = 1 - smoothstep(r * r * 0.45, r * r, d2);
+        const aura = peak * 0.56 * (1 / (1 + d2 / s2)) * env;
+        const core = peak * 0.54 * Math.exp(-d2 / 1.9);
+        let cross = 0;
+        if (spikeLen > 0) {
+          cross = peak * 0.42 * (
+            Math.exp(-Math.abs(dx) / spikeLen) * Math.exp(-dy2 / 0.85)
+            + Math.exp(-Math.abs(dy) / spikeLen) * Math.exp(-(dx * dx) / 0.85)
+          ) * env;
+        }
+        const val = aura + core + cross;
+        if (val > 0.012) {
+          const at = y * cols + x;
+          const cap = d2 <= 4.2 ? ESTRELLAS_TECHO : ESTRELLAS_TECHO_HALO;
+          target[at] = Math.min(cap, target[at] + val);
+        }
+      }
+    }
+  }
+  // Eco de grafo en el cielo profundo: filamentos tenues en peldaño 1 que respiran en fase
+  const techoEco = ESTRELLAS_TECHO_HALO * 0.55;
+  for (let i = 0; i < pares.length; i += 1) {
+    const par = pares[i];
+    const wave = 0.5 + 0.5 * Math.sin(TAU * pCiclo + par.phase);
+    const gate = smoothstep(0.22, 0.92, wave);
+    if (gate <= 0.02) continue;
+    const ax = par.a.cx - ventana.x;
+    const ay = par.a.cy - ventana.y;
+    const bx = par.b.cx - ventana.x;
+    const by = par.b.cy - ventana.y;
+    const vx = bx - ax;
+    const vy = by - ay;
+    const len2 = vx * vx + vy * vy || 1;
+    const pad = 3;
+    const x0 = Math.max(0, Math.floor(Math.min(ax, bx) - pad));
+    const x1 = Math.min(cols - 1, Math.ceil(Math.max(ax, bx) + pad));
+    const y0 = Math.max(0, Math.floor(Math.min(ay, by) - pad));
+    const y1 = Math.min(rows - 1, Math.ceil(Math.max(ay, by) + pad));
+    for (let y = y0; y <= y1; y += 1) {
+      for (let x = x0; x <= x1; x += 1) {
+        const t = ((x - ax) * vx + (y - ay) * vy) / len2;
+        if (t <= 0.04 || t >= 0.96) continue;
+        const px = ax + vx * t;
+        const py = ay + vy * t;
+        const dp2 = (x - px) ** 2 + (y - py) ** 2;
+        if (dp2 > 9) continue;
+        const taper = Math.sin(Math.PI * t) ** 0.7;
+        const val = 0.16 * gate * taper * Math.exp(-dp2 / 1.45);
+        if (val > 0.012) {
+          const at = y * cols + x;
+          target[at] = Math.min(techoEco, target[at] + val);
+        }
+      }
+    }
+  }
+  const drift = 0.92 + 0.08 * Math.sin(TAU * pCiclo);
+  for (const cum of CUMULOS_ESTRELLAS) {
+    const cx = cum.u * cols - ventana.x;
+    const cy = cum.v * rows - ventana.y;
+    const rx = cum.ru * cols;
+    const ry = cum.rv * rows;
+    const x0 = Math.max(0, Math.floor(cx - rx * 2.2));
+    const x1 = Math.min(cols - 1, Math.ceil(cx + rx * 2.2));
+    const y0 = Math.max(0, Math.floor(cy - ry * 2.2));
+    const y1 = Math.min(rows - 1, Math.ceil(cy + ry * 2.2));
+    for (let y = y0; y <= y1; y += 1) {
+      for (let x = x0; x <= x1; x += 1) {
+        const d = Math.hypot((x - cx) / rx, (y - cy) / ry);
+        if (d > 2.2) continue;
+        const m = mascaraEstrellas(x / cols, y / rows, pocket);
+        if (m <= 0.02) continue;
+        const cloud = fbmEstrellas((x + ventana.x) * 0.055, (y + ventana.y) * 0.055, cum.seed);
+        const val = cum.amp * drift * m * Math.exp(-0.5 * d * d) * (0.35 + 0.9 * cloud);
+        if (val > 0.012) {
+          const at = y * cols + x;
+          target[at] = Math.min(ESTRELLAS_TECHO_HALO, target[at] + val);
+        }
+      }
+    }
+  }
+  // Segundo evento viajero periférico (hermano de WANDER) sobre el cuadrante exterior
+  const ev = derivaExteriorEn(pCiclo);
+  const hx = ev.x - ventana.x;
+  const hy = ev.y - ventana.y;
+  const evBreath = 0.62 + 0.38 * Math.sin(TAU * pCiclo + 0.9);
+  const tailLen = 18;
+  const tx = hx - ev.dx * tailLen;
+  const ty = hy - ev.dy * tailLen;
+  const padEv = 8;
+  const ex0 = Math.max(0, Math.floor(Math.min(hx, tx) - padEv));
+  const ex1 = Math.min(cols - 1, Math.ceil(Math.max(hx, tx) + padEv));
+  const ey0 = Math.max(0, Math.floor(Math.min(hy, ty) - padEv));
+  const ey1 = Math.min(rows - 1, Math.ceil(Math.max(hy, ty) + padEv));
+  for (let y = ey0; y <= ey1; y += 1) {
+    for (let x = ex0; x <= ex1; x += 1) {
+      const rx = x - hx;
+      const ry = y - hy;
+      const along = -(rx * ev.dx + ry * ev.dy); // positivo detrás de la cabeza
+      const perp = rx * -ev.dy + ry * ev.dx;
+      const d2 = rx * rx + ry * ry;
+      let val = 0;
+      if (d2 < 36) val += 0.28 * evBreath * Math.exp(-d2 / 6.5);
+      if (along >= 0 && along <= tailLen) {
+        const w = 1.6 + 0.14 * along;
+        val += 0.22 * evBreath * Math.exp(-along / 11) * Math.exp(-(perp * perp) / (2 * w * w));
+      }
+      if (val > 0.014) {
+        const m = mascaraEstrellas(x / cols, y / rows, pocket);
+        const scaled = val * m;
+        if (scaled > 0.012) {
+          const at = y * cols + x;
+          target[at] = Math.min(ESTRELLAS_TECHO_HALO, target[at] + scaled);
+        }
+      }
+    }
+  }
+  return target;
+}
+
+/**
+ * El titileo periódico de la vara con ciclos ENTEROS por loop (2..5).
  * @returns {number} 0 (apagada) o el factor que multiplica el tono de la estrella
  */
 export function titileo(x, y, seconds) {
@@ -275,74 +516,35 @@ export function titileo(x, y, seconds) {
   return tw > STARS.puerta ? STARS.base + STARS.ganancia * tw : 0;
 }
 
-/**
- * El tono que el motor va a convertir en peldaño para una celda de la hoja:
- * el polvo del modelo en (x+vx, y+vy) — la MISMA lectura desplazada con la que
- * `washSheetAt` lleva el campo del espacio al cuadro — y, en las celdas del tope
- * de la escalera, multiplicado por el titileo de la vara. El titileo se mide en
- * la coordenada de ORIGEN de la estrella: la ventana desplaza el campo, no le
- * cambia a cada estrella su fase.
- */
-function tonoEstrella(polvo, x, y, seconds, ventana) {
-  const sx = x + ventana.x;
-  const sy = y + ventana.y;
-  if (sx < 0 || sy < 0 || sx >= polvo.cols || sy >= polvo.rows) return 0;
-  return amountEstrella(polvo, sx, sy, seconds);
-}
-
-/**
- * El `amount` que la hoja le pide al motor por una celda de polvo: el valor del
- * modelo en su coordenada de ORIGEN, con el titileo de la vara puesto sólo en la
- * celda más cargada de la escalera de polvo, y recortado a `ESTRELLAS_TECHO` —
- * la banda 3 de la escalera del material (§EL TECHO DE LA CAPA). Es UNA sola
- * función para las dos puertas de la capa (`starsSheetAt`, que hornea con
- * `varaMaterial`, y `dynamicStars`, que pinta la LUT del worker): los dos
- * cuadros tienen que ser los mismos píxeles y los dos tienen que respetar el
- * mismo techo, o el caso `a` de `check-cards-live` los encuentra distintos.
- *
- * El recorte es sobre el `amount`, no sobre el peldaño: el peldaño lo sigue
- * eligiendo el motor con su nivel, su bayer4 y su máscara.
- */
-function amountEstrella(polvo, sx, sy, seconds) {
-  const dust = polvo.sky[sy * polvo.cols + sx];
-  if (!(dust > 0)) return 0;
-  return Math.min(dust === polvo.pico ? dust * titileo(sx, sy, seconds) : dust, ESTRELLAS_TECHO);
-}
-
-/** El alfa de una estrella: el mismo smoothstep continuo del lavado sobre el
- * umbral del material (`VARA_WASH_FLOOR`), aplicado al tono del polvo. No hay
- * una escalera de opacidad propia: la escalera la pone el peldaño del motor. */
+/** El alfa de una estrella: el mismo smoothstep continuo del lavado sobre `VARA_WASH_FLOOR`. */
 function alfaEstrella(tono) {
   const a = Math.min(1, tono / VARA_WASH_FLOOR);
   return a * a * (3 - 2 * a);
 }
 
 /**
- * La hoja de estrellas del espacio, en un instante. La construye ENTERA el motor
- * (`varaMaterial`, la puerta con la que la vara hornea su cielo y su lavado):
- * `steps`, `indices` e `histogram` son las decisiones de la escalera de la vara
- * sobre el tono del polvo, y los colores son las paradas de su paleta.
- *
- * @param {object} c la constelación del catálogo (de ella sale el polvo)
- * @param {number} [seconds] el instante del ciclo
- * @param {{x:number, y:number}} [ventana] la ventana del espacio, en celdas
- * @param {object} [polvo] el polvo ya leído, para no volver a construir el layout
+ * La hoja de estrellas + cúmulos del espacio, en un instante. La construye ENTERA
+ * el motor (`varaMaterial`, la puerta con la que la vara hornea su cielo y su lavado).
  */
-export function starsSheetAt(c, seconds = stillSeconds(), ventana = SIN_ESPACIO.ventana, polvo = polvoDeEstrellas(
-  constellationLayers(c, { cols: STARS.cols, rows: STARS.rows, index: stillIndex(c) }),
-)) {
-  const tone = (x, y) => tonoEstrella(polvo, x, y, seconds, ventana);
-  return varaMaterial(VARA, polvo.cols, polvo.rows, STARS.cell, tone, true, (x, y) => alfaEstrella(tone(x, y)));
+export function starsSheetAt(c, seconds = stillSeconds(), ventana = SIN_ESPACIO.ventana, ctx = crearCampoEstrellas(c)) {
+  const [cols, rows] = [STARS.cols, STARS.rows];
+  const field = evaluarCampoEstrellas(ctx, seconds, ventana);
+  return varaMaterial(
+    VARA, cols, rows, STARS.cell,
+    (x, y) => {
+      const e = field[y * cols + x];
+      return e > 0 ? Math.min(ESTRELLAS_TECHO, vara.baseTone(x + ventana.x, y + ventana.y) + e) : 0;
+    },
+    true,
+    (x, y) => {
+      const e = field[y * cols + x];
+      return e > 0 ? alfaEstrella(e) : 0;
+    },
+  );
 }
 
 /**
- * Las máscaras de cobertura de la escalera, rasterizadas por el motor a la celda
- * pedida: la MISMA construcción que hace `material` de la vara por dentro
- * (`hero-field.mjs:118-124`) — la escalera la aporta `sceneMetrics` de la ESCENA
- * del material (no la de una escena blanca y negra: el número de peldaños y su
- * cobertura pertenecen a la paleta de la vara) y el raster lo produce
- * `rasterize` sobre una escena de dos paradas, que es lo que devuelve la máscara.
- * Se calculan una vez por hoja viva, no por celda ni por cuadro.
+ * Las máscaras de cobertura de la escalera, rasterizadas por el motor a la celda pedida.
  */
 function mascarasPeldano(cell, metrics) {
   const blancoYNegro = { palette: ['#000000', '#ffffff'], ground: 0 };
@@ -352,16 +554,8 @@ function mascarasPeldano(cell, metrics) {
 }
 
 /**
- * El cuadro de 12 Hz de la capa de estrellas: la prima de `dynamicWash`. Pinta
- * las celdas del polvo con las puertas del motor (`toneColor` → `stepFor` →
- * `compensate` + la máscara del peldaño) — byte a byte lo que `material` escribe
- * por dentro, por eso el cuadro del worker y la lámina horneada del mismo
- * instante son los mismos píxeles — y monta el resultado sobre el cuadro con
- * `desplazarHoja`, la misma regla con la que `dynamicWash` lleva su campo a la
- * ventana del espacio.
- *
- * @param {object} c la constelación del catálogo
- * @param {{cols?:number, rows?:number, cell?:number, ventana?:{x:number, y:number}}} [options]
+ * El cuadro de 12 Hz de la capa de estrellas + cúmulos: exactamente el mismo material
+ * que `starsSheetAt` (cero píxeles distintos en el mismo instante y ventana).
  */
 export function dynamicStars(c, options = {}) {
   const { ventana = SIN_ESPACIO.ventana, ...reticula } = options;
@@ -373,7 +567,7 @@ export function dynamicStars(c, options = {}) {
   }
   const errores = ventanaValida(ventana, { x: STARS.cols, y: STARS.rows });
   if (errores.length) throw new Error(`dynamicStars: ${errores.join(' | ')}`);
-  const polvo = polvoDeEstrellas(constellationLayers(c, { cols: STARS.cols, rows: STARS.rows, index: stillIndex(c) }));
+  const ctx = crearCampoEstrellas(c);
   const [cols, rows, cell] = [grid.cols, grid.rows, grid.cell];
   const width = cols * cell;
   const height = rows * cell;
@@ -384,9 +578,12 @@ export function dynamicStars(c, options = {}) {
     return ink.map((value) => Math.round(value * (1 - BAKE.desaturate) + l * BAKE.desaturate));
   });
   const masks = mascarasPeldano(cell, metrics);
-  const block = cell * cell;
   const ground = inks[VARA_SCENE.ground];
-  const scratch = new Uint8ClampedArray(width * height * 4);
+  const base = new Float32Array(cols * rows);
+  for (let y = 0; y < rows; y += 1) {
+    for (let x = 0; x < cols; x += 1) base[y * cols + x] = vara.baseTone(x + ventana.x, y + ventana.y);
+  }
+  const field = new Float32Array(cols * rows);
   const pixels = new Uint8ClampedArray(width * height * 4);
   return {
     pixels,
@@ -396,43 +593,39 @@ export function dynamicStars(c, options = {}) {
     rows,
     cell,
     ventana: { ...ventana },
-    /** Cuántas celdas del cuadro llevan estrella (el densidad del modelo, medida). */
-    estrellas: polvo.indices.length,
-    /** Pinta el instante. `focused` usa la tinta desaturada de la vara, la misma
-     * mezcla del lavado enfocado. */
+    estrellas: ctx.list.length,
     update(seconds, focused = false) {
       const tabla = focused ? inksFocadas : inks;
-      for (let at = 0; at < scratch.length; at += 4) {
-        scratch[at] = ground[0];
-        scratch[at + 1] = ground[1];
-        scratch[at + 2] = ground[2];
-        scratch[at + 3] = 0;
+      for (let at = 0; at < pixels.length; at += 4) {
+        pixels[at] = ground[0];
+        pixels[at + 1] = ground[1];
+        pixels[at + 2] = ground[2];
+        pixels[at + 3] = 0;
       }
-      for (const at of polvo.indices) {
-        const sx = at % cols;
-        const sy = (at - sx) / cols;
-        // La MISMA función que usa la lámina horneada: mismo amount, mismo nivel,
-        // mismo peldaño, mismo techo de la banda 3.
-        const amount = amountEstrella(polvo, sx, sy, seconds);
-        if (!(amount > 0)) continue;
+      evaluarCampoEstrellas(ctx, seconds, ventana, field);
+      for (let at = 0; at < field.length; at += 1) {
+        const e = field[at];
+        if (!(e > 0)) continue;
+        const x = at % cols;
+        const y = (at - x) / cols;
+        const amount = Math.min(ESTRELLAS_TECHO, base[at] + e);
         const color = vara.toneColor(amount);
-        const step = stepFor(nivelDelMaterial(amount), sx, sy, 'bayer4');
+        const step = stepFor(nivelDelMaterial(amount), x, y, 'bayer4');
         if (!step) continue;
         const ink = tabla[compensate(VARA_SCENE, color[0], color[1], color[2], step, metrics)];
         const mask = masks[step];
-        const alpha = alfaEstrella(amount);
+        const alpha = alfaEstrella(e);
         for (let yy = 0; yy < cell; yy += 1) {
           for (let xx = 0; xx < cell; xx += 1) {
-            const p = ((sy * cell + yy) * width + sx * cell + xx) * 4;
-            const m = mask[((yy * cell) + xx) * 4];
-            scratch[p] = ink[0];
-            scratch[p + 1] = ink[1];
-            scratch[p + 2] = ink[2];
-            scratch[p + 3] = Math.round(m * alpha);
+            const p = ((y * cell + yy) * width + x * cell + xx) * 4;
+            const m = mask[(yy * cell + xx) * 4];
+            pixels[p] = ink[0];
+            pixels[p + 1] = ink[1];
+            pixels[p + 2] = ink[2];
+            pixels[p + 3] = Math.round(m * alpha);
           }
         }
       }
-      desplazarHoja(scratch, pixels, cols, rows, cell, ventana.x, ventana.y);
       return this;
     },
   };
@@ -697,10 +890,9 @@ export function bakeLayers(c, { width, height, espacio = SIN_ESPACIO } = {}) {
   const seconds = stillSeconds();
   const sky = skySheetAt(width, height, ventana);
   const wash = washSheetAt(seconds, undefined, ventana);
-  // La capa de estrellas, en la misma retícula que el lavado y con el polvo del
-  // modelo: la hoja la hornea el motor, acá sólo se le da el tono.
-  const polvo = polvoDeEstrellas(layers);
-  const stars = starsSheetAt(c, seconds, ventana, polvo);
+  // La capa de estrellas + cúmulos, en la misma retícula que el lavado (campo continuo,
+  // contrato del grafo declarativo): la hoja la hornea el motor.
+  const stars = starsSheetAt(c, seconds, ventana);
   return {
     sky: { ...sky, transparent: false, base: VARA_GROUND_RGB, ground: VARA_GROUND_TONE },
     wash: { ...wash, transparent: true, base: VARA_GROUND_RGB, ground: VARA_GROUND_TONE },

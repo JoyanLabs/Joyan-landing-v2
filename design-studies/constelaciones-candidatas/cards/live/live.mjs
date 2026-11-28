@@ -51,11 +51,11 @@ import { BAKE, bakeLayers, dynamicStars, dynamicWash } from './bake.mjs';
 import { espacioPara, tieneEspacio } from './espacios.mjs';
 import {
   CYCLE_SECONDS, EMISSION_MS, FOCUS_ZOOM, FRAMES, NODE_PLANES, NODE_RATES, PARALLAX, RETURN_MS,
-  STILL_FRAME, TRANSITION_MS, backPlaneOf, destination, ease, figureTransform, glowFor,
-  groupOf, planeCamera, regionFor, stillSeconds, traceEdgeOf, treatmentsFor, wrap01,
+  STILL_FRAME, TRANSITION_MS, backPlaneOf, blurProfileOf, destination, ease, figureTransform, glowFor,
+  groupOf, organicPulse, planeCamera, regionFor, stillSeconds, traceEdgeOf, treatmentsFor, wrap01,
 } from './depth.mjs';
 import {
-  LINK_CYCLE_MS, PULSE, cyclePosition, linkPhase, linkStyle, traceWindow,
+  LINK_CYCLE_MS, PLANE_LINK, PULSE, cyclePosition, linkPhase, linkStyle, traceWindow,
 } from '../../../v1/link-behaviours.mjs';
 
 const NS = 'http://www.w3.org/2000/svg';
@@ -92,6 +92,8 @@ if (initialFocus !== -1 && (!Number.isInteger(initialFocus) || initialFocus < 0 
   throw new Error(`focus tiene que ser un índice de nodo (0..${data.constellation.nodes.length - 1}): ${focusParam}`);
 }
 const still = params.get('still') === '1';
+const blurName = params.get('blur') || 'sutil';
+const blurCfg = blurProfileOf(blurName);
 const reducedFlag = params.get('reduced') === '1';
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 let reduced = reducedFlag || motion.matches;
@@ -167,6 +169,12 @@ const bakeMs = performance.now() - bakeStarted;
 // El ground de la página es el del espacio: el del material teñido por el clima.
 // Con `clima: null` el valor es el de siempre y la variable no se enteró.
 document.documentElement.style.setProperty('--ground', `rgb(${leaves.tinte.rgb.join(', ')})`);
+document.documentElement.style.setProperty('--focus-sky-opacity', String(blurCfg.skyOpacity));
+document.documentElement.style.setProperty('--focus-wash-opacity', String(blurCfg.washOpacity));
+document.documentElement.style.setProperty('--focus-stars-base', String(blurCfg.starsBaseOpacity));
+document.documentElement.style.setProperty('--focus-stars-focus', String(blurCfg.starsFocusOpacity));
+document.documentElement.style.setProperty('--focus-middle-blur', `${blurCfg.middleBlurPx}px`);
+document.documentElement.style.setProperty('--focus-back-blur', `${blurCfg.backBlurPx}px`);
 
 const sheet = (source) => {
   const canvas = document.createElement('canvas');
@@ -208,6 +216,7 @@ const frozenStars = (() => {
 // ------------------------------------------------------------------- el DOM
 const stage = document.getElementById('stage');
 const skyCamera = document.querySelector('.sky-camera');
+const starsCamera = document.querySelector('.stars-camera');
 const washCamera = document.querySelector('.wash-camera');
 const skyCanvas = document.getElementById('sky');
 const washCanvas = document.getElementById('wash');
@@ -236,6 +245,8 @@ function focusCopy(el) {
 }
 const skyFocus = focusCopy(skyCanvas);
 const skyFocusCtx = skyFocus.getContext('2d', { alpha: false, willReadFrequently: true });
+const starsFocus = focusCopy(starsCanvas);
+const starsFocusCtx = starsFocus.getContext('2d', { willReadFrequently: true });
 const washCtx = washCanvas.getContext('2d');
 const starsCtx = starsCanvas.getContext('2d');
 const vignetteCtx = vignetteCanvas.getContext('2d');
@@ -432,7 +443,7 @@ function paintSky() {
   blurred.width = skySheet.width;
   blurred.height = skySheet.height;
   const c = blurred.getContext('2d');
-  c.filter = 'blur(6px)';
+  c.filter = `blur(${blurCfg.skyBlurPx}px)`;
   c.drawImage(skySheet, 0, 0);
   skyFocusCtx.drawImage(blurred, cropX, cropY, sw, sh, 0, 0, skyFocus.width, skyFocus.height);
   // Fuerza el raster diferido de Canvas 2D dentro de la medición del horneado.
@@ -451,6 +462,27 @@ function paintWash(source = frozenSheet ?? (active < 0 ? washSheet : focusedShee
 function paintStars(source = frozenStars ?? (active < 0 ? starsSheet : focusedStarsSheet)) {
   starsCtx.clearRect(0, 0, starsCanvas.width, starsCanvas.height);
   starsCtx.drawImage(source, 0, 0);
+}
+
+/** Copia enfocada horneada de la capa de estrellas/cúmulos: blur(3px) + downsample ×2
+ * (proporcional a su paralaje 0,34 entre cielo 6 px y plano lejano 0,8 px). Sin filter vivo. */
+function paintStarsFocus() {
+  const sw = starsCanvas.width;
+  const sh = starsCanvas.height;
+  starsFocus.width = Math.ceil(sw / 2);
+  starsFocus.height = Math.ceil(sh / 2);
+  starsFocus.style.width = `${sw}px`;
+  starsFocus.style.height = `${sh}px`;
+  starsFocus.style.left = starsCanvas.style.left;
+  starsFocus.style.top = starsCanvas.style.top;
+  const blurred = document.createElement('canvas');
+  blurred.width = sw;
+  blurred.height = sh;
+  const c = blurred.getContext('2d');
+  c.filter = `blur(${blurCfg.starsBlurPx}px)`;
+  c.drawImage(focusedStarsSheet, 0, 0);
+  starsFocusCtx.clearRect(0, 0, starsFocus.width, starsFocus.height);
+  starsFocusCtx.drawImage(blurred, 0, 0, sw, sh, 0, 0, starsFocus.width, starsFocus.height);
 }
 
 /** El cometa: el sub-segmento del enlace, en fracciones 0..1, como en v1. */
@@ -489,8 +521,16 @@ function paintLinks(p = cyclePosition(clock)) {
       setLink(el, cache, 'stroke-dasharray', dash);
       setLink(el, cache, 'stroke-dashoffset', offset);
     }
+    const pulse = style.behaviour === 'pulse'
+      ? organicPulse(
+        PLANE_LINK[link.plane] ?? PLANE_LINK.mid,
+        clock,
+        link.phase,
+        style.opacity / ((PLANE_LINK[link.plane] ?? PLANE_LINK.mid).opacity || 1),
+      )
+      : style.pulse;
     for (let k = 0; k < PULSE.copies.length; k++) {
-      const copy = style.pulse?.copies[k];
+      const copy = pulse?.copies[k];
       const el = pulsePaths[index][k];
       const cache = pulseCache[index][k];
       setLink(el, cache, 'opacity', copy ? copy.opacity.toFixed(4) : '0');
@@ -555,7 +595,7 @@ function setOptics(to, instant = false) {
     const rate = i ? PARALLAX.wash : PARALLAX.sky;
     const from = layerCamera(rate);
     const end = layerCamera(rate, to);
-    const focus = i ? (active < 0 ? 1 : 0.94) : (active < 0 ? 0 : 0.5);
+    const focus = i ? (active < 0 ? 1 : blurCfg.washOpacity) : (active < 0 ? 0 : blurCfg.skyOpacity);
     const keys = Array.from({ length: 61 }, (_, k) => {
       const p = ease(k / 60);
       const value = (key) => from[key] + (end[key] - from[key]) * p;
@@ -574,6 +614,34 @@ function setOptics(to, instant = false) {
     if (!canRun() && !instant) pair.forEach((a) => a.pause());
     return pair;
   });
+  // Plano intermedio de estrellas/cúmulos (paralaje 0,34): cámara + cruce de blur horneado
+  const starsFrom = layerCamera(PARALLAX.stars);
+  const starsEnd = layerCamera(PARALLAX.stars, to);
+  const starsBaseOp = Number(getComputedStyle(starsCanvas).opacity);
+  const starsFocusOp = Number(getComputedStyle(starsFocus).opacity);
+  const starsBaseEnd = active < 0 ? 1 : blurCfg.starsBaseOpacity;
+  const starsFocusEnd = active < 0 ? 0 : blurCfg.starsFocusOpacity;
+  const starsCamKeys = Array.from({ length: 61 }, (_, k) => {
+    const p = ease(k / 60);
+    const val = (key) => starsFrom[key] + (starsEnd[key] - starsFrom[key]) * p;
+    return { offset: k / 60, transform: `translate(${val('x')}px,${val('y')}px) scale(${val('zoom')})` };
+  });
+  const starsBaseKeys = Array.from({ length: 61 }, (_, k) => ({
+    offset: k / 60, opacity: starsBaseOp + (starsBaseEnd - starsBaseOp) * ease(k / 60),
+  }));
+  const starsFocusKeys = Array.from({ length: 61 }, (_, k) => ({
+    offset: k / 60, opacity: starsFocusOp + (starsFocusEnd - starsFocusOp) * ease(k / 60),
+  }));
+  const optStars = { duration: instant ? 0 : TRANSITION_MS, fill: 'both' };
+  const pick = (list) => (instant ? [list.at(-1), list.at(-1)] : list);
+  const starsAnims = [
+    starsCamera.animate(pick(starsCamKeys), optStars),
+    starsCanvas.animate(pick(starsBaseKeys), optStars),
+    starsFocus.animate(pick(starsFocusKeys), optStars),
+  ];
+  if (active < 0) starsAnims.forEach((a) => { a.onfinish = () => a.cancel(); });
+  if (!canRun() && !instant) starsAnims.forEach((a) => a.pause());
+  animations.push(...starsAnims);
 }
 
 function canRun() {
@@ -723,6 +791,8 @@ function activate(index) {
     return;
   }
   skyFocus.style.opacity = '';
+  starsCanvas.style.opacity = '';
+  starsFocus.style.opacity = '';
   washCanvas.style.opacity = '';
   active = next;
   generation += 1;
@@ -766,8 +836,10 @@ function seekFocus(index, p = 0.5) {
   animations.forEach((a) => a.cancel());
   animations = [];
   stage.dataset.focused = 'true';
-  skyFocus.style.opacity = String(0.5 * e);
-  washCanvas.style.opacity = String(1 - 0.06 * e);
+  skyFocus.style.opacity = String(blurCfg.skyOpacity * e);
+  starsCanvas.style.opacity = String(1 - (1 - blurCfg.starsBaseOpacity) * e);
+  starsFocus.style.opacity = String(blurCfg.starsFocusOpacity * e);
+  washCanvas.style.opacity = String(1 - (1 - blurCfg.washOpacity) * e);
   paintWash(frozenSheet ?? (e > 0.02 ? focusedSheet : washSheet));
   paintStars(frozenStars ?? (e > 0.02 ? focusedStarsSheet : starsSheet));
   paint();
@@ -795,6 +867,7 @@ function rebuild() {
   starsCanvas.style.left = `${f.x}px`;
   starsCanvas.style.top = `${f.y}px`;
   paintStars();
+  paintStarsFocus();
   paintWash();
   vignetteCanvas.width = leaves.vignette.width;
   vignetteCanvas.height = leaves.vignette.height;
@@ -926,6 +999,7 @@ const live = {
     };
     return {
       skyCamera: read(skyCamera),
+      starsCamera: read(starsCamera),
       washCamera: read(washCamera),
       sky: read(skyCanvas),
       skyFocus: read(skyFocus),
@@ -952,7 +1026,10 @@ const live = {
         const role = target === skyFocus ? 'cielo-foco'
           : target === washCanvas ? 'lavado'
             : target === skyCamera ? 'camara-cielo'
-              : target === washCamera ? 'camara-lavado' : 'otro';
+              : target === starsCamera ? 'camara-estrellas'
+                : target === starsCanvas ? 'estrellas'
+                  : target === starsFocus ? 'estrellas-foco'
+                    : target === washCamera ? 'camara-lavado' : 'otro';
         return {
           role,
           duration: animation.effect.getTiming().duration,

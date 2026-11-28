@@ -85,6 +85,7 @@ body {
 
 /* ------------------------------------------------------- el fondo horneado */
 .sky-camera,
+.stars-camera,
 .wash-camera {
   position: absolute;
   inset: 0;
@@ -114,9 +115,9 @@ body {
   opacity: 0;
   image-rendering: auto;
 }
-.stage[data-focused='true'] .sky.focus-copy { opacity: 0.5; }
+.stage[data-focused='true'] .sky.focus-copy { opacity: var(--focus-sky-opacity, 0.5); }
 
-/* El lavado vivo nunca se desvanece: baja a 0,94 al enfocar. */
+/* El lavado vivo nunca se desvanece: baja a 0,94 al enfocar (configurable). */
 .wash {
   position: absolute;
   display: block;
@@ -124,12 +125,11 @@ body {
   pointer-events: none;
   filter: none;
 }
-.stage[data-focused='true'] .wash { opacity: 0.94; }
+.stage[data-focused='true'] .wash { opacity: var(--focus-wash-opacity, 0.94); }
 
 /* La capa de estrellas: el polvo del modelo impreso con la escalera del material.
-   Vive en la cámara del cielo —el mismo paralaje 0,18 de la vara—, debajo de
-   `.lines` (que está en el escenario, por encima de la cámara entera). No lleva
-   ningún `filter`: la hoja llega horneada y el dither tiene que verse. */
+   Vive en su propio plano intermedio (paralaje 0,34), debajo de `.lines`. No lleva
+   ningún `filter` CSS vivo: su desenfoque al enfocar llega horneado en `.focus-copy`. */
 .stars {
   position: absolute;
   display: block;
@@ -138,6 +138,12 @@ body {
   filter: none;
   image-rendering: pixelated;
 }
+.stars.focus-copy {
+  opacity: 0;
+  image-rendering: auto;
+}
+.stage[data-focused='true'] .stars:not(.focus-copy) { opacity: var(--focus-stars-base, 0.25); }
+.stage[data-focused='true'] .stars.focus-copy { opacity: var(--focus-stars-focus, 0.85); }
 
 .vignette {
   position: absolute;
@@ -194,8 +200,8 @@ body {
   transition: filter 260ms ease-out;
 }
 .node-plane[data-treatment='focus'] { --plane-ink: 1; --plane-tone: 1; --plane-blur: 0px; }
-.node-plane[data-treatment='middle'] { --plane-ink: 0.96; --plane-tone: 0.6; }
-.node-plane[data-treatment='back'] { --plane-ink: 0.9; --plane-tone: 0.42; --plane-blur: 0.8px; }
+.node-plane[data-treatment='middle'] { --plane-ink: 0.96; --plane-tone: 0.6; --plane-blur: var(--focus-middle-blur, 0px); }
+.node-plane[data-treatment='back'] { --plane-ink: 0.9; --plane-tone: 0.42; --plane-blur: var(--focus-back-blur, 0.8px); }
 
 /* El peso de la tinta escalona con la profundidad, sobre el cuerpo de la
    estrella. El grupo NO lleva opacidad: un hijo no puede cancelar la de su

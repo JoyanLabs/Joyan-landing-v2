@@ -468,7 +468,7 @@ const isolate = (page, { planes = [], hide = [] } = {}) => page.evaluate((option
   // así que el `blur(0,8px)` de la hoja vectorial no los toca y su energía de alta
   // frecuencia — 205 de los 210 de varianza medidos — diluía la caída del plano.
   // El piso del caso (≥ 0,10) no se tocó: se completó el aislamiento.
-  const nothing = ['#sky', '#stars', '.sky.focus-copy', '#wash', '#vignette', '.copy', '.series', '.credit', '.hint', '.utility', '#lines'];
+  const nothing = ['#sky', '#stars', '.sky.focus-copy', '.stars.focus-copy', '#wash', '#vignette', '.copy', '.series', '.credit', '.hint', '.utility', '#lines'];
   for (const selector of [...nothing, ...options.hide]) {
     for (const el of document.querySelectorAll(selector)) el.style.visibility = 'hidden';
   }

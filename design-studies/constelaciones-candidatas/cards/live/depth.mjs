@@ -30,8 +30,35 @@
 export const NODE_PLANES = Object.freeze(['far', 'mid', 'near']);
 /** La respuesta de cada plano a la cámara, la de v1. */
 export const NODE_RATES = Object.freeze([0.78, 0.89, 1]);
-/** El paralaje de v1: sólo lo lee la cámara de foco, nunca el puntero. */
-export const PARALLAX = Object.freeze({ sky: 0.18, wash: 0.52, figure: 1 });
+/** El paralaje del grafo de capas: cielo 0,18 · estrellas/cúmulos 0,34 · lavado 0,52 · figura 1. */
+export const PARALLAX = Object.freeze({ sky: 0.18, stars: 0.34, wash: 0.52, figure: 1 });
+/** Perfiles configurables de profundidad de campo al enfocar (`?blur=sutil|medio|fuerte`).
+ * `sutil` conserva el contrato de v1 (cielo 0,5 · lavado 0,94 · back 0,8 px) con el blur
+ * horneado de `#stars` (5 px) bien legible; `medio` y `fuerte` acentúan el bokeh por plano. */
+export const FOCUS_BLUR = Object.freeze({
+  sutil: Object.freeze({
+    skyOpacity: 0.5, skyBlurPx: 6,
+    starsBlurPx: 5, starsBaseOpacity: 0.25, starsFocusOpacity: 0.85,
+    washOpacity: 0.94,
+    middleBlurPx: 0, backBlurPx: 0.8,
+  }),
+  medio: Object.freeze({
+    skyOpacity: 0.78, skyBlurPx: 8,
+    starsBlurPx: 7, starsBaseOpacity: 0.14, starsFocusOpacity: 0.92,
+    washOpacity: 0.78,
+    middleBlurPx: 0.6, backBlurPx: 1.8,
+  }),
+  fuerte: Object.freeze({
+    skyOpacity: 0.92, skyBlurPx: 10,
+    starsBlurPx: 10, starsBaseOpacity: 0.08, starsFocusOpacity: 0.96,
+    washOpacity: 0.66,
+    middleBlurPx: 1.1, backBlurPx: 2.8,
+  }),
+});
+
+/** Resuelve el perfil de desenfoque pedido por URL o configuración; cae en `sutil`. */
+export const blurProfileOf = (name) => FOCUS_BLUR[name] ?? FOCUS_BLUR.sutil;
+
 /** La transición de foco, la de v1. */
 export const TRANSITION_MS = 1200;
 /** La vuelta automática a la vista completa, la de v1. */
@@ -219,4 +246,47 @@ export function glowFor(index, seconds) {
   const p = wrap01(seconds / CYCLE_SECONDS + nodePhase(index));
   const brightness = clamp01(0.5 - 0.5 * Math.cos(TAU * p));
   return { brightness };
+}
+
+/**
+ * Cadencia orgánica del cometa de enlace (E-7): más lento (superciclo 24 s),
+ * desfasado por arista (ventana activa 44 %, calma 56 %), curva quíntica
+ * de arranque/frenado (`ease`) y envolvente `sin(πq)` sin cortes.
+ * No toca `design-studies/v1/link-behaviours.mjs` (solo lectura).
+ */
+export const ORGANIC_COMET = Object.freeze({
+  cycleMs: 24000,
+  window: 0.44,
+  head: 0.09,
+  step: 0.07,
+  copies: Object.freeze([
+    Object.freeze({ width: 2.50, opacity: 0.92, extra: 0 }),
+    Object.freeze({ width: 1.85, opacity: 0.60, extra: 1 }),
+    Object.freeze({ width: 1.30, opacity: 0.36, extra: 2 }),
+    Object.freeze({ width: 0.92, opacity: 0.20, extra: 3 }),
+  ]),
+});
+const ORGANIC_REACH = ORGANIC_COMET.head + (ORGANIC_COMET.copies.length - 1) * ORGANIC_COMET.step;
+
+export function organicPulse(plane, clockMs, phase, fade = 1) {
+  const slot = wrap01(clockMs / ORGANIC_COMET.cycleMs + phase);
+  if (slot >= ORGANIC_COMET.window) return null;
+  const q = slot / ORGANIC_COMET.window;
+  const head = -ORGANIC_REACH + ease(q) * (1 + 2 * ORGANIC_REACH);
+  const env = Math.sin(Math.PI * q);
+  const tip = Math.min(1, Math.max(0, head));
+  return Object.freeze({
+    head,
+    copies: Object.freeze(ORGANIC_COMET.copies.map((copy) => {
+      const length = ORGANIC_COMET.head + copy.extra * ORGANIC_COMET.step;
+      const from = Math.max(0, head - length);
+      return Object.freeze({
+        length,
+        from,
+        to: tip,
+        width: plane.width * copy.width,
+        opacity: tip > from ? Math.min(1, plane.opacity * copy.opacity * env * fade) : 0,
+      });
+    })),
+  });
 }
